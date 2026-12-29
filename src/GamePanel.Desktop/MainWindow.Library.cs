@@ -11,7 +11,7 @@ internal sealed partial class MainWindow
 {
     private readonly GameLibrary _libraryStore = new(GameLibrary.DefaultFolder);
     private LibrarySnapshot _library = new(1, null, []);
-    private string _libraryMessage = "I giochi importati restano salvati su questo account Windows.";
+    private string _libraryMessage = UiLanguage.Text("SavedGames");
     private string _libraryQuery = "";
     private string? _relinkId;
     private ResponsiveLibraryPanel? _libraryCards;
@@ -31,47 +31,54 @@ internal sealed partial class MainWindow
     {
         try { _library = _libraryStore.Load(); }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException)
-        { _libraryMessage = "Libreria non leggibile. Il file esistente è conservato: " + e.Message; }
+        { _libraryMessage = UiLanguage.Text("LibraryReadError") + e.Message; }
     }
     private void RememberGame(GameReport report)
     {
         try
         {
             _library = _libraryStore.Remember(report, _relinkId);
-            _libraryMessage = "Gioco salvato. Lo ritrovi qui anche dopo aver chiuso GamePanel.";
+            _libraryMessage = UiLanguage.Text("GameSaved");
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException)
-        { _libraryMessage = "Analisi riuscita, ma la libreria non è stata aggiornata: " + e.Message; }
+        { _libraryMessage = UiLanguage.Text("LibraryWriteError") + e.Message; }
     }
     private void RenderLibrary()
     {
+        if (_library.Games.Count == 0)
+        {
+            _libraryCards = null;
+            RenderLibraryOnboarding();
+            return;
+        }
+
         _libraryVariantGroups = ReadLibraryVariantGroups();
         if (AppDistribution.HasPackageIdentity && ReadRecoveryDestination() is null)
         {
-            Card("Proteggi la tua libreria", "I dati interni dell'app Store possono essere eliminati con disinstallazione o reset. In Backup e ripristino puoi scegliere una copia esterna e importare i dati della copia portatile.");
-            var protect = Button("Apri protezione dati e backup", (_, _) => { _page = 3; Render(); _pageScroll.ScrollToTop(); });
-            SmallAction(protect, "Apri protezione dati e backup", "backup"); protect.IsEnabled = !_busy;
+            Card(UiLanguage.Text("ProtectLibrary"), UiLanguage.Text("ProtectLibraryHint"));
+            var protect = Button(UiLanguage.Text("OpenBackups"), (_, _) => { _page = 3; Render(); _pageScroll.ScrollToTop(); });
+            SmallAction(protect, UiLanguage.Text("OpenBackups"), "backup"); protect.IsEnabled = !_busy;
             protect.Margin = new Thickness(0, 0, 0, 20); _content.Children.Add(protect);
         }
         var hero = new Grid { Margin = new Thickness(0, 0, 0, 22) };
         hero.ColumnDefinitions.Add(new ColumnDefinition()); hero.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        var intro = new StackPanel(); intro.Children.Add(Text("La tua libreria.", 32, Ink, FontWeights.Bold));
-        var subtitle = Text($"{_libraryVariantGroups.Count} giochi · pronti da ritrovare, senza reinserire il percorso.", 13, Muted); subtitle.Margin = new Thickness(0, 6, 12, 0); intro.Children.Add(subtitle); hero.Children.Add(intro);
-        var add = Button("+  Importa gioco", async (_, _) => await SelectAsync()); add.IsEnabled = !_busy;
+        var intro = new StackPanel(); intro.Children.Add(Text(UiLanguage.Text("YourLibrary"), 32, Ink, FontWeights.Bold));
+        var subtitle = Text(UiLanguage.Format("GameCount", _libraryVariantGroups.Count), 13, Muted); subtitle.Margin = new Thickness(0, 6, 12, 0); intro.Children.Add(subtitle); hero.Children.Add(intro);
+        var add = Button(UiLanguage.Text("ImportGameIcon"), async (_, _) => await SelectAsync()); add.IsEnabled = !_busy;
         add.Background = Accent; add.Foreground = BackgroundBrush; add.Margin = new Thickness(0); add.VerticalAlignment = VerticalAlignment.Center;
         System.Windows.Automation.AutomationProperties.SetAutomationId(add, "ImportLibraryGame"); var tools = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        var deselect = Button("Deseleziona gioco", (_, _) => DeselectLibraryGame()); SmallAction(deselect, "Deseleziona gioco", "unmount"); SmallAction(add, "Importa gioco", "plus", primary: true);
+        var deselect = Button(UiLanguage.Text("DeselectGame"), (_, _) => DeselectLibraryGame()); SmallAction(deselect, UiLanguage.Text("DeselectGame"), "unmount"); SmallAction(add, UiLanguage.Text("ImportGameLabel"), "plus", primary: true);
         deselect.IsEnabled = !_busy && (_report is not null || _library.SelectedId is not null);
         deselect.Margin = new Thickness(0, 0, 10, 0); deselect.VerticalAlignment = VerticalAlignment.Center;
         System.Windows.Automation.AutomationProperties.SetAutomationId(deselect, "DeselectLibraryGame");
         tools.Children.Add(deselect); tools.Children.Add(add); Grid.SetColumn(tools, 1); hero.Children.Add(tools); _content.Children.Add(hero);
         var message = Text(_libraryMessage, 12, Muted); message.Margin = new Thickness(0, 0, 0, 18); _content.Children.Add(message);
         System.Windows.Automation.AutomationProperties.SetAutomationId(message, "LibraryStatus");
-        var label = Text("CERCA NELLA LIBRERIA", 10, Muted, FontWeights.SemiBold); label.Margin = new Thickness(0, 0, 0, 8); _content.Children.Add(label);
+        var label = Text(UiLanguage.Text("SearchLibrary"), 10, Muted, FontWeights.SemiBold); label.Margin = new Thickness(0, 0, 0, 8); _content.Children.Add(label);
         var search = new TextBox { Text = _libraryQuery, FontSize = 14, Foreground = Ink, CaretBrush = Accent, Background = Surface,
             BorderBrush = DesignSystem.Line, Padding = new Thickness(12), Margin = new Thickness(0, 0, 0, 22), IsEnabled = !_busy };
         System.Windows.Automation.AutomationProperties.SetAutomationId(search, "LibrarySearch");
-        System.Windows.Automation.AutomationProperties.SetName(search, "Cerca giochi per nome o percorso");
+        System.Windows.Automation.AutomationProperties.SetName(search, UiLanguage.Text("SearchLibraryHint"));
         var searchBox = new Grid(); search.Padding = new Thickness(12, 12, 45, 12); search.Margin = new Thickness(0);
         searchBox.Children.Add(search);
         var searchIcon = DesignSystem.Icon("search", Accent, 19); searchIcon.HorizontalAlignment = HorizontalAlignment.Right; searchIcon.VerticalAlignment = VerticalAlignment.Center;
@@ -82,19 +89,14 @@ internal sealed partial class MainWindow
         {
             var sortRow = new Grid { Margin = new Thickness(0, 0, 0, 16) };
             var sort = new ComboBox { MinWidth = 215, MinHeight = 38, FontSize = 11, Foreground = Accent, HorizontalAlignment = HorizontalAlignment.Right,
-                ItemsSource = new[] { "Mostra recenti", "Mostra meno recenti", "Ordine alfabetico" }, SelectedIndex = _librarySort };
+                ItemsSource = new[] { UiLanguage.Text("Newest"), UiLanguage.Text("Oldest"), UiLanguage.Text("Alphabetical") }, SelectedIndex = _librarySort };
             System.Windows.Automation.AutomationProperties.SetAutomationId(sort, "LibrarySort");
-            System.Windows.Automation.AutomationProperties.SetName(sort, "Ordina i giochi della libreria");
+            System.Windows.Automation.AutomationProperties.SetName(sort, UiLanguage.Text("SortGames"));
             sort.SelectionChanged += (_, _) => { if (sort.SelectedIndex >= 0) { _librarySort = sort.SelectedIndex; RenderLibraryCards(); } };
             sortRow.Children.Add(sort); _content.Children.Add(sortRow);
         }
         _libraryCards = new ResponsiveLibraryPanel();
         _content.Children.Add(_libraryCards); RenderLibraryCards();
-        if (_library.Games.Count == 0)
-        {
-            Card("Il prossimo gioco parte da qui", "Importa un EXE con il pulsante in alto. L'analisi riuscita lo salva automaticamente; l'importazione non avvia il gioco e non installa mod.");
-            Details("Percorso manuale e giochi spostati", "Per incollare un percorso apri Panoramica. Se un gioco viene spostato, usa Ricollega EXE dalla sua scheda nella libreria. Backup e profili restano legati ai percorsi originari e non sono spostati automaticamente.");
-        }
     }
     private void DeselectLibraryGame()
     {
@@ -104,7 +106,7 @@ internal sealed partial class MainWindow
             _library = _libraryStore.ClearSelection(); _report = null; _path.Text = "";
             ResetBackups(); _export.IsEnabled = false; _analyze.IsEnabled = false;
             _libraryMessage = "Gioco deselezionato. Libreria, profili e file restano conservati.";
-            _status.Text = "Nessun gioco selezionato"; _page = 5;
+            _status.Text = UiLanguage.Text("NoGame"); _page = 5;
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException)
         { _libraryMessage = e.Message; }
@@ -130,19 +132,19 @@ internal sealed partial class MainWindow
             var art = new Grid { Height = 180, ClipToBounds = true };
             art.Children.Add(DesignSystem.HeroArtwork());
             AddLibraryCover(art, original);
-            var badge = DesignSystem.Chip(available ? "GIOCO IMPORTATO" : "PERCORSO DA VERIFICARE", available ? Accent : DesignSystem.Amber);
+            var badge = DesignSystem.Chip(available ? UiLanguage.Text("ImportedBadge") : UiLanguage.Text("MissingBadge"), available ? Accent : DesignSystem.Amber);
             badge.Margin = new Thickness(16); badge.VerticalAlignment = VerticalAlignment.Top; art.Children.Add(badge); body.Children.Add(art);
             var details = new StackPanel { Margin = new Thickness(16) };
             var title = Text(original.Title, 20, Ink, FontWeights.SemiBold); title.MaxHeight = 58; title.TextTrimming = TextTrimming.CharacterEllipsis; title.ToolTip = original.Title; details.Children.Add(title);
             if (group.Variants.Count > 1)
             {
-                var variantLabel = Text("VERSIONE DA AVVIARE", 10, Muted, FontWeights.SemiBold); variantLabel.Margin = new Thickness(0, 10, 0, 6); details.Children.Add(variantLabel);
+                var variantLabel = Text(UiLanguage.Text("SelectVersion"), 10, Muted, FontWeights.SemiBold); variantLabel.Margin = new Thickness(0, 10, 0, 6); details.Children.Add(variantLabel);
                 var selector = new ComboBox { Foreground = Ink, Background = Surface, BorderBrush = DesignSystem.Line,
                     IsEnabled = !_busy, Margin = new Thickness(0, 0, 0, 8), HorizontalAlignment = HorizontalAlignment.Stretch };
                 foreach (var variant in group.Variants)
                 {
-                    var label = variant.Id == original.Id ? "Originale" : group.Variants.Count == 2 ? "Remix" : "Remix · " + variant.Title;
-                    selector.Items.Add(new ComboBoxItem { Content = label + (File.Exists(variant.ExecutablePath) ? "" : " · percorso mancante"),
+                    var label = variant.Id == original.Id ? UiLanguage.Text("OriginalVariant") : group.Variants.Count == 2 ? "Remix" : "Remix · " + variant.Title;
+                    selector.Items.Add(new ComboBoxItem { Content = label + (File.Exists(variant.ExecutablePath) ? "" : UiLanguage.Text("MissingPath")),
                         Tag = variant.Id, ToolTip = variant.ExecutablePath });
                 }
                 selector.SelectedIndex = group.Variants.ToList().FindIndex(g => g.Id == game.Id);
@@ -164,32 +166,32 @@ internal sealed partial class MainWindow
                 details.Children.Add(selector);
             }
             var version = game.Version?.ProductVersion ?? game.Version?.FileVersion;
-            var versionLabel = version is null ? "Versione EXE · non dichiarata" : "Versione EXE · " + version;
+            var versionLabel = version is null ? UiLanguage.Text("VersionMissing") : UiLanguage.Text("VersionPrefix") + version;
             details.Children.Add(LibraryFact("version", versionLabel));
             details.Children.Add(LibraryFact("folder", game.ExecutablePath));
-            details.Children.Add(LibraryFact("clock", game.LastPlayedAt is null ? "Mai avviato da GamePanel" : "Ultimo avvio · " + game.LastPlayedAt.Value.LocalDateTime.ToString("dd MMM · HH:mm")));
-            var play = Button("Avvia", async (_, _) => await OpenLibraryGameAsync(game, true)); play.IsEnabled = !_busy && available;
-            play.Background = Accent; play.Foreground = BackgroundBrush; SmallAction(play, "Avvia", "play", primary: true);
+            details.Children.Add(LibraryFact("clock", game.LastPlayedAt is null ? UiLanguage.Text("NeverLaunched") : UiLanguage.Text("LastLaunched") + game.LastPlayedAt.Value.LocalDateTime.ToString("dd MMM · HH:mm")));
+            var play = Button(UiLanguage.Text("LaunchGame"), async (_, _) => await OpenLibraryGameAsync(game, true)); play.IsEnabled = !_busy && available;
+            play.Background = Accent; play.Foreground = BackgroundBrush; SmallAction(play, UiLanguage.Text("LaunchGame"), "play", primary: true);
             System.Windows.Automation.AutomationProperties.SetAutomationId(play, "LibraryPlay-" + original.Id);
-            var open = Button("Analizza", async (_, _) => await OpenLibraryGameAsync(game, false)); open.IsEnabled = !_busy;
-            SmallAction(open, "Analizza", "search"); System.Windows.Automation.AutomationProperties.SetAutomationId(open, "LibraryOpen-" + original.Id);
+            var open = Button(UiLanguage.Text("Analyze"), async (_, _) => await OpenLibraryGameAsync(game, false)); open.IsEnabled = !_busy;
+            SmallAction(open, UiLanguage.Text("Analyze"), "search"); System.Windows.Automation.AutomationProperties.SetAutomationId(open, "LibraryOpen-" + original.Id);
             var actions = EqualActions(play, open); actions.Margin = new Thickness(0, 7, 0, 0); details.Children.Add(actions);
             details.Children.Add(new Border { Height = 1, Background = DesignSystem.Line, Margin = new Thickness(0, 16, 0, 12) });
             var edit = new StackPanel();
-            var rename = Button("Rinomina", (_, _) => RenameLibraryGame(original)); rename.IsEnabled = !_busy;
-            var relink = Button("Ricollega EXE", async (_, _) => await RelinkLibraryGameAsync(game)); relink.IsEnabled = !_busy;
-            var remove = Button(group.Variants.Count > 1 ? "Rimuovi versione selezionata" : "Rimuovi dalla libreria", (_, _) => EditLibrary(() => _libraryStore.Remove(game.Id), "Voce rimossa. I file del gioco, i backup e i profili sono conservati.")); remove.IsEnabled = !_busy;
-            SmallAction(rename, "Rinomina", "edit"); SmallAction(relink, "Ricollega EXE", "link");
-            SmallAction(remove, group.Variants.Count > 1 ? "Rimuovi versione selezionata" : "Rimuovi dalla libreria", "trash");
+            var rename = Button(UiLanguage.Text("Rename"), (_, _) => RenameLibraryGame(original)); rename.IsEnabled = !_busy;
+            var relink = Button(UiLanguage.Text("Relink"), async (_, _) => await RelinkLibraryGameAsync(game)); relink.IsEnabled = !_busy;
+            var remove = Button(group.Variants.Count > 1 ? UiLanguage.Text("RemoveVersion") : UiLanguage.Text("RemoveGame"), (_, _) => EditLibrary(() => _libraryStore.Remove(game.Id), "Voce rimossa. I file del gioco, i backup e i profili sono conservati.")); remove.IsEnabled = !_busy;
+            SmallAction(rename, UiLanguage.Text("Rename"), "edit"); SmallAction(relink, UiLanguage.Text("Relink"), "link");
+            SmallAction(remove, group.Variants.Count > 1 ? UiLanguage.Text("RemoveVersion") : UiLanguage.Text("RemoveGame"), "trash");
             var editRow = EqualActions(rename, relink); editRow.Margin = new Thickness(0, 0, 0, 10); edit.Children.Add(editRow); edit.Children.Add(remove);
             if (_library.Variants?.Any(v => v.VariantId == game.Id) == true)
             {
-                var unlink = Button("Separa variante", (_, _) => EditLibrary(() => _libraryStore.UnlinkRemixVariant(game.Id), "Variante separata. I file e i profili sono conservati."));
-                SmallAction(unlink, "Separa variante", "unmount"); unlink.IsEnabled = !_busy; System.Windows.Automation.AutomationProperties.SetAutomationId(unlink, "LibraryUnlinkVariant-" + game.Id); edit.Children.Add(unlink);
+                var unlink = Button(UiLanguage.Text("Unlink"), (_, _) => EditLibrary(() => _libraryStore.UnlinkRemixVariant(game.Id), "Variante separata. I file e i profili sono conservati."));
+                SmallAction(unlink, UiLanguage.Text("Unlink"), "unmount"); unlink.IsEnabled = !_busy; System.Windows.Automation.AutomationProperties.SetAutomationId(unlink, "LibraryUnlinkVariant-" + game.Id); edit.Children.Add(unlink);
             }
             else if (group.Variants.Count == 1 && _library.Games.Count > 1)
             {
-                var link = Button("Collega come Remix", (_, _) => LinkLibraryVariant(game)); SmallAction(link, "Collega come Remix", "link"); link.IsEnabled = !_busy;
+                var link = Button(UiLanguage.Text("LinkRemix"), (_, _) => LinkLibraryVariant(game)); SmallAction(link, UiLanguage.Text("LinkRemix"), "link"); link.IsEnabled = !_busy;
                 System.Windows.Automation.AutomationProperties.SetAutomationId(link, "LibraryLinkVariant-" + game.Id); edit.Children.Add(link);
             }
             foreach (var button in edit.Children.OfType<Button>()) { button.FontSize = 11; button.Padding = new Thickness(8, 7, 8, 7); button.Background = Brushes.Transparent; button.Margin = new Thickness(0, 0, 0, 10); }
@@ -198,7 +200,7 @@ internal sealed partial class MainWindow
                 BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(14), Margin = new Thickness(0, 0, 18, 18), Child = body, ClipToBounds = true };
             System.Windows.Automation.AutomationProperties.SetAutomationId(card, "LibraryCard-" + original.Id); _libraryCards.Children.Add(card);
         }
-        if (groups.Length == 0 && _library.Games.Count > 0) _libraryCards.Children.Add(Text("Nessun gioco corrisponde alla ricerca.", 14, Muted));
+        if (groups.Length == 0 && _library.Games.Count > 0) _libraryCards.Children.Add(Text(UiLanguage.Text("NoSearchResults"), 14, Muted));
     }
     private IReadOnlyList<GameVariantGroup> ReadLibraryVariantGroups()
     {
@@ -221,7 +223,7 @@ internal sealed partial class MainWindow
     }
     private async Task RelinkLibraryGameAsync(LibraryGame game)
     {
-        var picker = new OpenFileDialog { Title = "Ricollega " + game.Title + " al suo EXE", Filter = "Eseguibili Windows (*.exe)|*.exe", CheckFileExists = true };
+        var picker = new OpenFileDialog { Title = "Ricollega " + game.Title + " al suo EXE", Filter = UiLanguage.Text("ExecutableFilter"), CheckFileExists = true };
         if (picker.ShowDialog(this) != true) return;
         _relinkId = game.Id;
         try { await InspectAsync(picker.FileName); }

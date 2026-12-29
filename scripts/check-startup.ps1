@@ -37,6 +37,7 @@ $fixtureRoot = Join-Path ([IO.Path]::GetTempPath()) ('GamePanel-UI-' + [Guid]::N
 $fixtureGame = [IO.Path]::GetFullPath((Join-Path $fixtureRoot 'Program Files (x86)/Test Game'))
 $fixtureData = Join-Path $fixtureRoot 'data'
 $previousDataRoot = [Environment]::GetEnvironmentVariable('GAMEPANEL_DATA_ROOT')
+[IO.Directory]::CreateDirectory($fixtureData) | Out-Null
 [Environment]::SetEnvironmentVariable('GAMEPANEL_DATA_ROOT', $fixtureData)
 [IO.Directory]::CreateDirectory($fixtureGame) | Out-Null
 $fixtureExe = [IO.Path]::GetFullPath((Join-Path $fixtureGame 'gamepanel-fixture.exe'))
@@ -106,6 +107,27 @@ function Has-Heading([string]$Name) {
     return $null -ne $window.FindFirst([Windows.Automation.TreeScope]::Descendants, $condition)
 }
 try {
+    $languageFile = Join-Path $fixtureData 'UiLanguage.txt'
+    [IO.File]::WriteAllText($languageFile, 'en')
+    $process = Start-Process -FilePath $executable -WorkingDirectory (Split-Path -Parent $executable) -PassThru
+    Wait-Until { $process.MainWindowHandle -ne [IntPtr]::Zero } 'English startup'
+    $window = [Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
+    Wait-Until { (Find-Element 'ImportLibraryGame').Current.Name -eq 'Import a game' } 'English onboarding from published resources'
+    Invoke-Button 'RestoreExistingLibrary'
+    Wait-Until { (Find-Element 'ImportUserData').Current.Name -eq 'Import a data archive' } 'onboarding opens archive import'
+    Invoke-Button 'SettingsPage'
+    Wait-Until { $null -ne (Find-Element 'InterfaceLanguage') } 'language selector'
+    if ($PreviewDirectory) {
+        [GamePanelCapture]::Save($process.MainWindowHandle, [IO.Path]::GetFullPath((Join-Path $PreviewDirectory '00-language-settings.png')))
+        Invoke-Button 'LibraryPage'
+        Wait-Until { $null -ne (Find-Element 'RestoreExistingLibrary') } 'English onboarding preview'
+        [GamePanelCapture]::Save($process.MainWindowHandle, [IO.Path]::GetFullPath((Join-Path $PreviewDirectory '00-library-en.png')))
+    }
+    $process.CloseMainWindow() | Out-Null
+    if (-not $process.WaitForExit(10000)) { throw 'English preview did not close.' }
+    $process.Dispose()
+    [IO.File]::WriteAllText($languageFile, 'it-IT')
+    Write-Host 'PASS English localization, onboarding recovery, and language settings'
     $process = Start-Process -FilePath $executable -WorkingDirectory (Split-Path -Parent $executable) -PassThru
     Wait-Until { $process.MainWindowHandle -ne [IntPtr]::Zero -and $process.MainWindowTitle -like 'GamePanel*' } 'main window'
     $window = [Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)

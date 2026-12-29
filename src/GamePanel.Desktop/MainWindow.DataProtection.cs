@@ -8,7 +8,7 @@ namespace GamePanel.Desktop;
 
 internal sealed partial class MainWindow
 {
-    private string _dataTransferMessage = "L'archivio contiene libreria, copertine, preferenze e backup di GamePanel. Non include una copia completa dei giochi o tutti i loro salvataggi.";
+    private string _dataTransferMessage = UiLanguage.Text("ArchiveScope");
     private bool _dataProtectionReadFailed;
     private bool _externalCopyFailed;
     private string? ReadRecoveryDestination()
@@ -21,27 +21,27 @@ internal sealed partial class MainWindow
     private void RenderUserDataProtection()
     {
         var destination = ReadRecoveryDestination();
-        Card("Conserva libreria e backup",
+        Card(UiLanguage.Text("KeepData"),
             (AppDistribution.HasPackageIdentity
-                ? "Disinstallare o reimpostare l'app Store può eliminare i dati interni, inclusi i backup. "
-                : "Conserva una copia indipendente prima di cambiare PC o passare alla versione Store. ")
-            + "Scegli una copia ZIP fuori da AppData e dalla cartella dell'app: viene aggiornata dopo i nuovi backup e alla chiusura regolare. "
-            + "Non eliminare l'app prima di aver completato e verificato l'esportazione.");
-        var state = Text(destination is null ? "COPIA ESTERNA NON CONFIGURATA" : "Copia esterna: " + destination, 12, Accent);
+                ? UiLanguage.Text("KeepDataStore")
+                : UiLanguage.Text("KeepDataPortable"))
+            + UiLanguage.Text("PickExternalZip")
+            + UiLanguage.Text("VerifyZipFirst"));
+        var state = Text(destination is null ? UiLanguage.Text("CopyNotConfigured") : UiLanguage.Text("CopyLocation") + destination, 12, Accent);
         state.TextWrapping = TextWrapping.Wrap; state.Margin = new Thickness(0, 0, 0, 12);
         System.Windows.Automation.AutomationProperties.SetAutomationId(state, "DataProtectionStatus"); _content.Children.Add(state);
-        var export = Button("Esporta dati e backup", async (_, _) => await ExportUserDataAsync());
-        SmallAction(export, "Esporta dati e backup", "backup", primary: true); export.IsEnabled = !_busy;
+        var export = Button(UiLanguage.Text("ExportData"), async (_, _) => await ExportUserDataAsync());
+        SmallAction(export, UiLanguage.Text("ExportData"), "backup", primary: true); export.IsEnabled = !_busy;
         System.Windows.Automation.AutomationProperties.SetAutomationId(export, "ExportUserData");
-        var import = Button("Importa archivio dati", async (_, _) => await ImportUserDataAsync());
-        SmallAction(import, "Importa archivio dati", "folder"); import.IsEnabled = !_busy;
+        var import = Button(UiLanguage.Text("ImportData"), async (_, _) => await ImportUserDataAsync());
+        SmallAction(import, UiLanguage.Text("ImportData"), "folder"); import.IsEnabled = !_busy;
         System.Windows.Automation.AutomationProperties.SetAutomationId(import, "ImportUserData");
         var actions = EqualActions(export, import); actions.Margin = new Thickness(0, 0, 0, 12); _content.Children.Add(actions);
-        var migrate = Button("Importa dati della copia portatile", async (_, _) => await MigratePortableDataAsync());
-        SmallAction(migrate, "Importa dati della copia portatile", "folder"); migrate.IsEnabled = !_busy;
+        var migrate = Button(UiLanguage.Text("MigrateData"), async (_, _) => await MigratePortableDataAsync());
+        SmallAction(migrate, UiLanguage.Text("MigrateData"), "folder"); migrate.IsEnabled = !_busy;
         System.Windows.Automation.AutomationProperties.SetAutomationId(migrate, "MigratePortableData");
-        var configure = Button("Scegli copia esterna", async (_, _) => await ConfigureRecoveryAsync());
-        SmallAction(configure, "Scegli copia esterna", "backup"); configure.IsEnabled = !_busy;
+        var configure = Button(UiLanguage.Text("ChooseCopy"), async (_, _) => await ConfigureRecoveryAsync());
+        SmallAction(configure, UiLanguage.Text("ChooseCopy"), "backup"); configure.IsEnabled = !_busy;
         System.Windows.Automation.AutomationProperties.SetAutomationId(configure, "ConfigureExternalRecovery");
         var second = EqualActions(migrate, configure); second.Margin = new Thickness(0, 0, 0, 16); _content.Children.Add(second);
         var note = Text(_dataTransferMessage + "\n\nImportazione senza sovrascrittura: dati identici vengono mantenuti, dati diversi bloccano l'operazione. Le copie originali non vengono eliminate. Gli archivi possono contenere percorsi personali e copie di EXE: conservarli privatamente.", 12, Muted);
@@ -51,7 +51,7 @@ internal sealed partial class MainWindow
     private bool ChooseRecoveryDestination()
     {
         var dialog = new SaveFileDialog { Title = "Scegli la copia ZIP esterna, conservata anche dopo la disinstallazione",
-            Filter = "Archivio dati GamePanel (*.zip)|*.zip", DefaultExt = ".zip", AddExtension = true,
+            Filter = UiLanguage.Text("ArchiveZipFilter"), DefaultExt = ".zip", AddExtension = true,
             FileName = "GamePanel-recupero-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".zip", InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), OverwritePrompt = true };
         if (dialog.ShowDialog(this) != true) return false;
         try
@@ -111,7 +111,7 @@ internal sealed partial class MainWindow
     {
         if (_busy) return;
         var dialog = new SaveFileDialog { Title = "Esporta libreria, preferenze e backup fuori dall'app",
-            Filter = "Archivio dati GamePanel (*.zip)|*.zip", DefaultExt = ".zip", AddExtension = true,
+            Filter = UiLanguage.Text("ArchiveZipFilter"), DefaultExt = ".zip", AddExtension = true,
             FileName = "GamePanel-dati-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".zip", OverwritePrompt = true };
         if (dialog.ShowDialog(this) != true) return;
         try { UserDataArchive.ValidateExternalPath(GamePanelPaths.Root, dialog.FileName, durable: true); }
@@ -124,28 +124,28 @@ internal sealed partial class MainWindow
     private async Task ImportUserDataAsync()
     {
         if (_busy) return;
-        var dialog = new OpenFileDialog { Title = "Importa un archivio dati GamePanel", Filter = "Archivio dati GamePanel (*.zip)|*.zip", CheckFileExists = true, Multiselect = false };
+        var dialog = new OpenFileDialog { Title = UiLanguage.Text("PickImportZip"), Filter = UiLanguage.Text("ArchiveZipFilter"), CheckFileExists = true, Multiselect = false };
         if (dialog.ShowDialog(this) != true) return;
-        if (MessageBox.Show(this, "Importare libreria e backup da questo archivio? I file esistenti diversi non verranno sovrascritti. L'operazione non avvia giochi né modifica le loro cartelle. Importa solo archivi di cui conosci la provenienza.", "GamePanel · importa dati", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
+        if (MessageBox.Show(this, UiLanguage.Text("ConfirmImportZip"), UiLanguage.Text("ImportDataTitle"), MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
         await RunBackupTaskAsync((token, progress) =>
         {
             var result = UserDataArchive.Import(dialog.FileName, GamePanelPaths.Root, token, progress);
             return (Result: result, Protection: PreserveData(token, progress));
-        }, result => FinishUserDataImport(result.Result, result.Protection), "Verifica e importazione dati");
+        }, result => FinishUserDataImport(result.Result, result.Protection), UiLanguage.Text("ImportDataProgress"));
     }
 
     private async Task MigratePortableDataAsync()
     {
         if (_busy) return;
-        var dialog = new OpenFolderDialog { Title = "Seleziona la cartella dati della copia portatile (contiene Library e Backups)",
+        var dialog = new OpenFolderDialog { Title = UiLanguage.Text("PickPortableData"),
             InitialDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GamePanel"), Multiselect = false };
         if (dialog.ShowDialog(this) != true) return;
-        if (MessageBox.Show(this, "Chiudi l'altra copia di GamePanel. Importeremo i dati senza cancellare la sorgente e senza sovrascrivere file diversi. Se hai già una libreria differente, l'importazione si fermerà per conservarla.", "GamePanel · copia portatile", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
+        if (MessageBox.Show(this, UiLanguage.Text("ConfirmPortableImport"), UiLanguage.Text("PortableDataTitle"), MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
         await RunBackupTaskAsync((token, progress) =>
         {
             var result = UserDataArchive.ImportDirectory(dialog.FolderName, GamePanelPaths.Root, token, progress);
             return (Result: result, Protection: PreserveData(token, progress));
-        }, result => FinishUserDataImport(result.Result, result.Protection), "Importazione dalla copia portatile");
+        }, result => FinishUserDataImport(result.Result, result.Protection), UiLanguage.Text("PortableImportProgress"));
     }
 
     private void FinishUserDataImport(UserDataTransferResult result, string protection)

@@ -14,6 +14,7 @@ internal static class Program
     [STAThread]
     public static void Main()
     {
+        UiLanguage.Initialize();
         var app = new Application();
         app.Run(new MainWindow());
     }
@@ -33,9 +34,9 @@ internal sealed partial class MainWindow : Window
         Padding = new Thickness(12), AcceptsReturn = false, AcceptsTab = false,
         HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
         VerticalContentAlignment = VerticalAlignment.Center,
-        ToolTip = "Incolla il percorso completo dell'EXE, anche con le virgolette di Windows."
+        ToolTip = UiLanguage.Text("PasteFullPath")
     };
-    private readonly TextBlock _status = Text("Pronto · analisi locale", 13, Muted);
+    private readonly TextBlock _status = Text(UiLanguage.Text("Ready"), 13, Muted);
     private readonly StackPanel _content = new() { Margin = new Thickness(32) };
     private Button _select = null!;
     private Button _analyze = null!;
@@ -66,7 +67,7 @@ internal sealed partial class MainWindow : Window
             if (!_busy && _report is not null)
             {
                 _report = null; _export.IsEnabled = false;
-                _status.Text = "Percorso modificato · Premi Analizza percorso";
+                _status.Text = UiLanguage.Text("ChangedPath");
                 Render();
             }
             else if (!_busy && _page == 3) Render();
@@ -91,13 +92,13 @@ internal sealed partial class MainWindow : Window
                 await InspectAsync(paths[0]);
         };
         InitializeDataProtection();
-        Loaded += (_, _) => { InitializeDisplays(); if (_page != 5) _path.Focus(); };
+        Loaded += (_, _) => { InitializeDisplays(); if (_page is not (5 or 9)) _path.Focus(); };
         Render();
     }
 
     private async Task SelectAsync()
     {
-        var picker = new OpenFileDialog { Title = "Seleziona l'eseguibile reale del gioco", Filter = "Eseguibili Windows (*.exe)|*.exe", CheckFileExists = true, Multiselect = false };
+        var picker = new OpenFileDialog { Title = UiLanguage.Text("PickGameExe"), Filter = UiLanguage.Text("ExecutableFilter"), CheckFileExists = true, Multiselect = false };
         if (picker.ShowDialog(this) == true) await InspectAsync(picker.FileName);
     }
 
@@ -110,7 +111,7 @@ internal sealed partial class MainWindow : Window
         _report = null; _page = 0;
         ResetBackups();
         _path.Text = path;
-        _status.Text = "Analisi in corso · Nessuna esecuzione del gioco";
+        _status.Text = UiLanguage.Text("Analyzing");
         _cancellation = new CancellationTokenSource();
         Render();
         _pageScroll.ScrollToTop();
@@ -127,28 +128,28 @@ internal sealed partial class MainWindow : Window
             await RefreshScreenAsync(report.ExecutablePath);
             await RefreshAssetsAsync(report.ExecutablePath);
             await RefreshRemixManagedAsync(report.ExecutablePath);
-            _status.Text = "Analisi completata · File letti senza modifiche";
+            _status.Text = UiLanguage.Text("Analyzed");
         }
-        catch (OperationCanceledException) { if (!_closing) _status.Text = "Analisi annullata"; }
+        catch (OperationCanceledException) { if (!_closing) _status.Text = UiLanguage.Text("AnalysisCanceled"); }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or BadImageFormatException or ArgumentException or InvalidOperationException)
         {
             if (!_closing)
             {
                 var title = e switch
                 {
-                    FileNotFoundException or DirectoryNotFoundException => "File non trovato",
-                    UnauthorizedAccessException => "Accesso al file negato",
-                    BadImageFormatException => "File trovato, formato non leggibile",
-                    _ => "Analisi non completata"
+                    FileNotFoundException or DirectoryNotFoundException => UiLanguage.Text("FileNotFound"),
+                    UnauthorizedAccessException => UiLanguage.Text("FileDenied"),
+                    BadImageFormatException => UiLanguage.Text("UnknownExe"),
+                    _ => UiLanguage.Text("AnalysisFailed")
                 };
                 var detail = e switch
                 {
-                    FileNotFoundException or DirectoryNotFoundException => "Controlla che il percorso indichi il file reale del gioco. Puoi sceglierlo con Seleziona gioco .exe.",
-                    UnauthorizedAccessException => "Windows ha negato la lettura. Controlla i permessi del file selezionato.",
+                    FileNotFoundException or DirectoryNotFoundException => UiLanguage.Text("CheckGamePath"),
+                    UnauthorizedAccessException => UiLanguage.Text("CheckGamePermission"),
                     _ => e.Message
                 };
                 _status.Text = title;
-                MessageBox.Show(this, detail + "\n\nPercorso inserito:\n" + path, title, MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(this, detail + UiLanguage.Text("EnteredPath") + path, title, MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
         finally
@@ -170,7 +171,7 @@ internal sealed partial class MainWindow : Window
         _gameContext.Text = GameName();
         _inputHint.Visibility = _path.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         _content.Children.Clear();
-        _gamePathExpander.Visibility = _page == 5 ? Visibility.Collapsed : Visibility.Visible;
+        _gamePathExpander.Visibility = _page is 5 or 9 ? Visibility.Collapsed : Visibility.Visible;
         if (_hadAnalyzedGame != (_report is not null)) { _hadAnalyzedGame = _report is not null; _gamePathExpander.IsExpanded = !_hadAnalyzedGame; }
         foreach (var (i, navigation) in _navigation)
         {
@@ -189,6 +190,7 @@ internal sealed partial class MainWindow : Window
             case 6: RenderScreen(); break;
             case 7: RenderAssets(); break;
             case 8: RenderHdrOptions(); break;
+            case 9: RenderLanguageSettings(); break;
         }
         DesignSystem.SpaceActions(_content);
     }
@@ -352,7 +354,7 @@ internal sealed partial class MainWindow : Window
             {
                 _path.IsReadOnly = false; _select.IsEnabled = true;
                 _analyze.IsEnabled = !string.IsNullOrWhiteSpace(_path.Text); _export.IsEnabled = _report is not null;
-                _cancel.Content = "Annulla analisi"; _cancel.Visibility = Visibility.Collapsed; Render();
+                _cancel.Content = UiLanguage.Text("CancelAnalysis"); _cancel.Visibility = Visibility.Collapsed; Render();
             }
         }
     }
