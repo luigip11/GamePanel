@@ -1,0 +1,13 @@
+NOME
+GamePanel
+
+DESCRIZIONE BREVE
+Organizza i giochi installati su Windows e gestisci profili grafici, backup e ripristino.
+
+DESCRIZIONE
+GamePanel raccoglie in un’unica libreria i tuoi giochi già installati. Importa un eseguibile per analizzare la copia locale e ritrovarla senza reinserire il percorso. Consulta le opzioni grafiche compatibili con il gioco, il renderer e l’hardware rilevati.
+
+Puoi organizzare copie originali e varianti Remix, esportare i dati della libreria e conservare una copia esterna dei backup. I giochi, i salvataggi e le mod di terze parti si acquistano o installano separatamente.
+
+NOVITÀ DELLA VERSIONE 1.0.0
+Interfaccia disponibile in italiano e inglese. La nuova schermata iniziale facilita l’importazione di un gioco o il recupero di una libreria esistente. Il menu Grafica avanzata riunisce DLSS, ReShade / SDR, HDR e Schermo.

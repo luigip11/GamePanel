@@ -1,0 +1,13 @@
+NAME
+GamePanel
+
+SHORT DESCRIPTION
+Organize installed Windows games and manage graphics settings, backups, and recovery.
+
+DESCRIPTION
+GamePanel brings your installed games together in one library. Import a game executable to inspect the local installation and open it again without re-entering the path. Review the graphics options available for your game, renderer, and hardware.
+
+You can organize original installations and RTX Remix variants, export your library data, and keep an external copy of your backups. Games, save files, and third-party mods are supplied separately.
+
+WHAT'S NEW IN VERSION 1.0.0
+GamePanel is available in English and Italian. A new welcome screen helps you import a game or restore an existing library. The Advanced graphics menu groups DLSS, ReShade / SDR, HDR, and Display.
