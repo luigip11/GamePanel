@@ -12,14 +12,14 @@ internal sealed partial class MainWindow
     private readonly SmolModelPackBuilder _smolBuilder = new();
     private PreparedSmolModels? _preparedSmol;
     private AssetPlan? _smolPlan;
-    private string _smolMessage = "Smol parziale: correzioni ai modelli originali di Golf, IS300 e Sentra.";
+    private string _smolMessage = UiLanguage.Text("AutomaticAssetsPartialSmolFixesFor");
     private AssetFeedback _smolFeedback;
     private string _smolFeedbackTitle = "";
     private AssetFeedback _automaticTextureFeedback;
     private string _automaticTextureFeedbackTitle = "";
     private PreparedDirectXBatch? _preparedTextures;
     private bool _acceptLimitedTextures;
-    private string _automaticTextureMessage = "Le catture già salvate possono essere preparate tutte insieme, senza scegliere ogni hash.";
+    private string _automaticTextureMessage = UiLanguage.Text("AutomaticAssetsPrepareSavedCapturesTogether");
 
     private void ClearAutomaticAssetFeedback()
     {
@@ -31,26 +31,26 @@ internal sealed partial class MainWindow
     {
         _preparedTextures = null; _acceptLimitedTextures = false;
         _automaticTextureFeedback = AssetFeedback.None;
-        _automaticTextureMessage = "Le catture già salvate possono essere preparate tutte insieme, senza scegliere ogni hash.";
+        _automaticTextureMessage = UiLanguage.Text("AutomaticAssetsPrepareSavedCapturesTogether");
         ResetSmolModels();
     }
 
     private void RenderAutomaticTextures()
     {
         var body = new StackPanel();
-        body.Children.Add(DesignSystem.Chip("PREPARA · CONTROLLA · INSTALLA", Accent));
-        var title = Text("Texture automatiche dalle catture", 24, Ink, FontWeights.SemiBold);
+        body.Children.Add(DesignSystem.Chip(UiLanguage.Text("AutomaticAssetsPrepareReviewInstall"), Accent));
+        var title = Text(UiLanguage.Text("AutomaticAssetsAutomaticTexturesFromCaptures"), 24, Ink, FontWeights.SemiBold);
         title.Margin = new Thickness(0, 12, 0, 8); body.Children.Add(title);
-        body.Children.Add(Text("Ingrandimento 2× delle DDS catturate fino a 512 × 512, con uscita fino a 1024 × 1024. Conserva contenuto e trasparenza; è interpolazione, non AI, nuovi materiali o geometrie. Ogni hash viene associato alla propria cattura.", 13, Muted));
+        body.Children.Add(Text(UiLanguage.Text("AutomaticAssetsUpscalesCapturedDdsFiles"), 13, Muted));
         var status = Text(_automaticTextureMessage, 13, Ink); status.Margin = new Thickness(0, 12, 0, 12);
         System.Windows.Automation.AutomationProperties.SetAutomationId(status, "AutomaticTextureStatus");
         body.Children.Add(_automaticTextureFeedback == AssetFeedback.None ? status
             : AssetFeedbackCard(_automaticTextureFeedback, _automaticTextureFeedbackTitle, status));
         var installed = _directXState?.Installed == true;
-        if (!installed) body.Children.Add(Text("Installa prima il componente con «Prepara texture DirectX» nel riquadro seguente. Le catture già presenti restano disponibili.", 12, Muted));
+        if (!installed) body.Children.Add(Text(UiLanguage.Text("AutomaticAssetsInstallTheComponentWith"), 12, Muted));
         if (_preparedTextures is { } prepared)
         {
-            var summary = Text($"{prepared.FilesCount} texture pronte · {prepared.OutputBytes / (1024d * 1024d):0.0} MiB · {prepared.SkippedCount} escluse" + (prepared.WasLimited ? " · PREPARAZIONE PARZIALE" : ""), 14, Ink, FontWeights.SemiBold);
+            var summary = Text(UiLanguage.Format("AutomaticAssetsPreparedFilescountTexturesReady", prepared.FilesCount, prepared.OutputBytes / (1024d * 1024d), prepared.SkippedCount) + (prepared.WasLimited ? UiLanguage.Text("AutomaticAssetsPartialPreparation") : ""), 14, Ink, FontWeights.SemiBold);
             summary.Margin = new Thickness(0, 8, 0, 8); body.Children.Add(summary);
             System.Windows.Automation.AutomationProperties.SetAutomationId(summary, "AutomaticTextureSummary");
             if (prepared.Warnings.Count > 0)
@@ -60,7 +60,7 @@ internal sealed partial class MainWindow
             }
             if (prepared.WasLimited)
             {
-                var accept = new CheckBox { Content = "Accetto il lotto parziale; le sostituzioni non verranno attivate automaticamente.", IsChecked = _acceptLimitedTextures, Foreground = Ink, Margin = new Thickness(0, 10, 0, 10), IsEnabled = !_busy };
+                var accept = new CheckBox { Content = UiLanguage.Text("AutomaticAssetsAcceptThePartialBatch"), IsChecked = _acceptLimitedTextures, Foreground = Ink, Margin = new Thickness(0, 10, 0, 10), IsEnabled = !_busy };
                 System.Windows.Automation.AutomationProperties.SetAutomationId(accept, "AcceptLimitedAutomaticTextures");
                 accept.Checked += (_, _) => { _acceptLimitedTextures = true; Render(); };
                 accept.Unchecked += (_, _) => { _acceptLimitedTextures = false; Render(); };
@@ -68,10 +68,10 @@ internal sealed partial class MainWindow
             }
         }
         var actions = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
-        actions.Children.Add(FxButton("Prepara tutte le texture", "PrepareAllDirectXTextures", async (_, _) => await PrepareAllDirectXTexturesAsync(), CanPrepareDirectX && installed));
-        var install = FxButton("Installa texture preparate", "InstallAllDirectXTextures", async (_, _) => await InstallAllDirectXTexturesAsync(), CanPrepareDirectX && installed && _preparedTextures is { FilesCount: > 0 } && (!_preparedTextures.WasLimited || _acceptLimitedTextures));
+        actions.Children.Add(FxButton(UiLanguage.Text("AutomaticAssetsPrepareAllTextures"), "PrepareAllDirectXTextures", async (_, _) => await PrepareAllDirectXTexturesAsync(), CanPrepareDirectX && installed));
+        var install = FxButton(UiLanguage.Text("AutomaticAssetsInstallPreparedTextures"), "InstallAllDirectXTextures", async (_, _) => await InstallAllDirectXTexturesAsync(), CanPrepareDirectX && installed && _preparedTextures is { FilesCount: > 0 } && (!_preparedTextures.WasLimited || _acceptLimitedTextures));
         install.Background = Accent; install.Foreground = BackgroundBrush; install.BorderBrush = Accent; actions.Children.Add(install); body.Children.Add(actions);
-        var hint = Text("La preparazione usa la cache di GamePanel e non modifica il gioco. Controlla quantità, spazio ed esclusioni, poi chiudi il gioco e installa. Un lotto completo viene anche attivato; l'annullamento conserva le texture già installate e permette di riprendere.", 12, Muted);
+        var hint = Text(UiLanguage.Text("AutomaticAssetsPreparationUsesGamepanelS"), 12, Muted);
         hint.Margin = new Thickness(0, 10, 0, 0); body.Children.Add(hint);
         _content.Children.Add(AssetPanel(body, 20));
     }
@@ -82,13 +82,13 @@ internal sealed partial class MainWindow
         if (!CanPrepareDirectX || report is null || state?.Installed != true) return;
         ClearAssetAndDirectXPlans(); _preparedTextures = null; _acceptLimitedTextures = false;
         _automaticTextureFeedback = AssetFeedback.None;
-        _automaticTextureMessage = "Preparazione delle catture in corso.";
+        _automaticTextureMessage = UiLanguage.Text("AutomaticAssetsPreparingCaptures");
         await RunFxTaskAsync((token, progress) => Task.FromResult(_automaticTextures.Prepare(report, state.ResourceRoot, token, progress)), prepared =>
         {
             _preparedTextures = prepared;
-            _automaticTextureMessage = prepared.FilesCount == 0 ? "Nessuna cattura compatibile da preparare. Controlla le esclusioni e la cartella dump."
-                : "Texture pronte in cache. Controlla il riepilogo prima di installarle tutte.";
-        }, "Preparazione di tutte le texture catturate · nessuna modifica al gioco");
+            _automaticTextureMessage = prepared.FilesCount == 0 ? UiLanguage.Text("AutomaticAssetsNoCompatibleCapturesTo")
+                : UiLanguage.Text("AutomaticAssetsTexturesCachedReviewThe");
+        }, UiLanguage.Text("AutomaticAssetsPreparingCapturedTexturesGame"));
     }
 
     private async Task InstallAllDirectXTexturesAsync()
@@ -97,7 +97,7 @@ internal sealed partial class MainWindow
         if (!CanPrepareDirectX || report is null || state?.Installed != true || prepared is null || prepared.FilesCount == 0 || (prepared.WasLimited && !_acceptLimitedTextures)) return;
         ClearAssetAndDirectXPlans();
         _automaticTextureFeedback = AssetFeedback.None;
-        _automaticTextureMessage = "Installazione delle texture in corso.";
+        _automaticTextureMessage = UiLanguage.Text("AutomaticAssetsInstallingTextures");
         var succeeded = false;
         await RunFxTaskAsync((token, progress) =>
         {
@@ -115,17 +115,17 @@ internal sealed partial class MainWindow
             succeeded = true;
             ApplyDirectXUiSnapshot(completed.Snapshot);
             _automaticTextureFeedback = completed.Activated ? AssetFeedback.Success : AssetFeedback.Attention;
-            _automaticTextureFeedbackTitle = completed.Activated ? "Texture installate e attive"
-                : completed.Result.Cancelled ? "Installazione interrotta" : "Installazione parziale o da completare";
+            _automaticTextureFeedbackTitle = completed.Activated ? UiLanguage.Text("AutomaticAssetsTexturesInstalledAndEnabled")
+                : completed.Result.Cancelled ? UiLanguage.Text("AutomaticAssetsInstallationInterrupted") : UiLanguage.Text("AutomaticAssetsPartialOrIncompleteInstallation");
             _automaticTextureMessage = completed.Result.Cancelled
-                ? $"Operazione interrotta: {completed.Result.InstalledCount} installate, {completed.Result.AlreadyInstalledCount} già presenti. Premi Installa per riprendere; nessuna attivazione automatica."
-                : $"{completed.Result.InstalledCount} texture installate · {completed.Result.AlreadyInstalledCount} già presenti. " + (completed.Activated ? "Sostituzioni attive: avvia il gioco per verificarle." : prepared.WasLimited ? "Lotto parziale salvato; attivazione automatica non eseguita." : "Attivazione non completata; controlla lo stato DirectX prima di riprendere.");
+                ? UiLanguage.Format("AutomaticAssetsInterruptedCompletedResultInstalledcount", completed.Result.InstalledCount, completed.Result.AlreadyInstalledCount)
+                : UiLanguage.Format("AutomaticAssetsCompletedResultInstalledcountTextures", completed.Result.InstalledCount, completed.Result.AlreadyInstalledCount) + (completed.Activated ? UiLanguage.Text("AutomaticAssetsReplacementsEnabledLaunchThe") : prepared.WasLimited ? UiLanguage.Text("AutomaticAssetsPartialBatchSavedActivate") : UiLanguage.Text("AutomaticAssetsActivationIncompleteCheckDirectx"));
             _assetMessage = _automaticTextureMessage;
-        }, "Installazione di tutte le texture preparate · chiudi il gioco", preserveUserData: true);
+        }, UiLanguage.Text("AutomaticAssetsInstallingPreparedTexturesClose"), preserveUserData: true);
         if (!succeeded && !_closing)
         {
             _automaticTextureFeedback = AssetFeedback.Attention;
-            _automaticTextureFeedbackTitle = "Installazione non completata";
+            _automaticTextureFeedbackTitle = UiLanguage.Text("AutomaticAssetsInstallationCouldNotBe");
             _automaticTextureMessage = _assetMessage;
             Render();
         }
@@ -135,40 +135,40 @@ internal sealed partial class MainWindow
     {
         _preparedSmol = null; _smolPlan = null;
         _smolFeedback = AssetFeedback.None;
-        _smolMessage = "Smol parziale: correzioni ai modelli originali di Golf, IS300 e Sentra.";
+        _smolMessage = UiLanguage.Text("AutomaticAssetsPartialSmolFixesFor");
     }
 
     private void RenderSmolModels()
     {
-        var body = new StackPanel(); body.Children.Add(DesignSystem.Chip("SMOL PARZIALE · TRE AUTO", Accent));
-        var title = Text("Correzioni ai modelli auto", 23, Ink, FontWeights.SemiBold);
+        var body = new StackPanel(); body.Children.Add(DesignSystem.Chip(UiLanguage.Text("AutomaticAssetsPartialSmolThreeCars"), Accent));
+        var title = Text(UiLanguage.Text("AutomaticAssetsCarModelFixes"), 23, Ink, FontWeights.SemiBold);
         title.Margin = new Thickness(0, 12, 0, 8); body.Children.Add(title);
-        body.Children.Add(Text("Golf · Lexus IS300 · Nissan Sentra. Correzioni mirate alle geometrie originali, con le texture locali conservate. Nessun pacchetto high poly, città o personaggi. Gli altri contenuti dell'archivio Smol non vengono installati.", 13, Muted));
+        body.Children.Add(Text(UiLanguage.Text("AutomaticAssetsGolfLexusIsNissan"), 13, Muted));
         var status = Text(_smolMessage, 13, Ink); status.Margin = new Thickness(0, 12, 0, 12);
         System.Windows.Automation.AutomationProperties.SetAutomationId(status, "SmolModelStatus");
         body.Children.Add(_smolFeedback == AssetFeedback.None ? status
             : AssetFeedbackCard(_smolFeedback, _smolFeedbackTitle, status));
         if (_smolPlan is { } plan)
         {
-            var summary = Text($"Anteprima · {plan.Changes.Count(c => c.BeforeSha256 != c.AfterSha256)} modifiche · tre auto", 14, Ink, FontWeights.SemiBold);
+            var summary = Text(UiLanguage.Format("AutomaticAssetsPreviewPlanChangesCount", plan.Changes.Count(c => c.BeforeSha256 != c.AfterSha256)), 14, Ink, FontWeights.SemiBold);
             summary.Margin = new Thickness(0, 0, 0, 8); body.Children.Add(summary);
             var files = Text(string.Join("\n", plan.Changes.Select(c => c.Path)), 12, Muted);
             body.Children.Add(new ScrollViewer { Content = files, MaxHeight = 130, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
         }
         var actions = new WrapPanel();
-        actions.Children.Add(FxButton("Scarica e prepara correzioni auto", "PrepareSmolModels", async (_, _) => await PrepareSmolModelsAsync(null), CanPrepareAssets));
-        actions.Children.Add(FxButton("Scegli archivio Smol", "SelectSmolArchive", async (_, _) => await SelectSmolArchiveAsync(), CanPrepareAssets));
-        var install = FxButton("Installa correzioni auto", "InstallSmolModels", async (_, _) => await InstallSmolModelsAsync(), CanPrepareAssets && _preparedSmol is not null && _smolPlan is not null);
+        actions.Children.Add(FxButton(UiLanguage.Text("AutomaticAssetsDownloadAndPreviewCar"), "PrepareSmolModels", async (_, _) => await PrepareSmolModelsAsync(null), CanPrepareAssets));
+        actions.Children.Add(FxButton(UiLanguage.Text("AutomaticAssetsChooseSmolArchive"), "SelectSmolArchive", async (_, _) => await SelectSmolArchiveAsync(), CanPrepareAssets));
+        var install = FxButton(UiLanguage.Text("AutomaticAssetsInstallCarFixes"), "InstallSmolModels", async (_, _) => await InstallSmolModelsAsync(), CanPrepareAssets && _preparedSmol is not null && _smolPlan is not null);
         install.Background = Accent; install.Foreground = BackgroundBrush; install.BorderBrush = Accent; actions.Children.Add(install); body.Children.Add(actions);
-        body.Children.Add(FxButton("Fonte autore · Smol Model Fix", "OpenSmolModelSource", (_, _) => OpenAssetSource(SmolModelSource.SourceUrl), !_busy));
-        var hint = Text("Se il download non è disponibile, seleziona il RAR originale già scaricato: dimensione e SHA-256 devono coincidere con la versione verificata. La preparazione non modifica il gioco. Dopo aver controllato l'anteprima, chiudi il gioco e installa; gli originali vengono salvati per il ripristino.", 12, Muted);
+        body.Children.Add(FxButton(UiLanguage.Text("AutomaticAssetsAuthorSSourceSmol"), "OpenSmolModelSource", (_, _) => OpenAssetSource(SmolModelSource.SourceUrl), !_busy));
+        var hint = Text(UiLanguage.Text("AutomaticAssetsIfTheDownloadIs"), 12, Muted);
         hint.Margin = new Thickness(0, 10, 0, 0); body.Children.Add(hint); _content.Children.Add(AssetPanel(body, 20));
     }
 
     private async Task SelectSmolArchiveAsync()
     {
         if (!CanPrepareAssets) return;
-        var picker = new OpenFileDialog { Title = "Seleziona il RAR originale Smol Model Fix", Filter = "Archivio Smol (*.rar)|*.rar", CheckFileExists = true, Multiselect = false };
+        var picker = new OpenFileDialog { Title = UiLanguage.Text("AutomaticAssetsSelectTheOriginalSmol"), Filter = UiLanguage.Text("AutomaticAssetsSmolArchiveRarRar"), CheckFileExists = true, Multiselect = false };
         if (picker.ShowDialog(this) == true) await PrepareSmolModelsAsync(picker.FileName);
     }
 
@@ -177,7 +177,7 @@ internal sealed partial class MainWindow
         var report = _report; if (!CanPrepareAssets || report is null) return;
         ClearAssetAndDirectXPlans(); _preparedSmol = null; _smolPlan = null;
         _smolFeedback = AssetFeedback.None;
-        _smolMessage = "Preparazione delle correzioni auto in corso.";
+        _smolMessage = UiLanguage.Text("AutomaticAssetsPreparingCarFixes");
         await RunFxTaskAsync(async (token, progress) =>
         {
             var archive = archivePath ?? await _smolSource.PrepareAsync(token, progress);
@@ -188,8 +188,8 @@ internal sealed partial class MainWindow
         }, result =>
         {
             _preparedSmol = result.Prepared; _smolPlan = result.Plan;
-            _smolMessage = "Archivio e originali verificati. Controlla i file delle tre auto prima di installare le correzioni.";
-        }, "Preparazione correzioni Smol · nessuna modifica al gioco");
+            _smolMessage = UiLanguage.Text("AutomaticAssetsArchiveAndOriginalsVerified");
+        }, UiLanguage.Text("AutomaticAssetsPreparingSmolFixesGame"));
     }
 
     private async Task InstallSmolModelsAsync()
@@ -198,7 +198,7 @@ internal sealed partial class MainWindow
         if (!CanPrepareAssets || report is null || prepared is null || plan is null) return;
         ClearAssetAndDirectXPlans();
         _smolFeedback = AssetFeedback.None;
-        _smolMessage = "Installazione delle correzioni auto in corso.";
+        _smolMessage = UiLanguage.Text("AutomaticAssetsInstallingCarFixes");
         var succeeded = false;
         await RunFxTaskAsync((token, progress) =>
         {
@@ -210,15 +210,15 @@ internal sealed partial class MainWindow
         {
             succeeded = true;
             _smolFeedback = AssetFeedback.Success;
-            _smolFeedbackTitle = "Correzioni auto installate";
+            _smolFeedbackTitle = UiLanguage.Text("AutomaticAssetsCarFixesInstalled");
             _assetState = new(state, false, ""); _preparedSmol = null; _smolPlan = null;
-            _smolMessage = "Correzioni Smol installate e verificate per Golf, IS300 e Sentra. Avvia il gioco per controllarle; il pacchetto è gestibile in I tuoi componenti.";
+            _smolMessage = UiLanguage.Text("AutomaticAssetsSmolFixesVerifiedFor");
             _assetMessage = _smolMessage;
-        }, "Installazione correzioni delle tre auto · copie degli originali verificate", preserveUserData: true);
+        }, UiLanguage.Text("AutomaticAssetsInstallingThreeCarFixes"), preserveUserData: true);
         if (!succeeded && !_closing)
         {
             _smolFeedback = AssetFeedback.Attention;
-            _smolFeedbackTitle = "Installazione non completata";
+            _smolFeedbackTitle = UiLanguage.Text("AutomaticAssetsInstallationCouldNotBe");
             _smolMessage = _assetMessage;
             Render();
         }

@@ -9,7 +9,7 @@ internal sealed partial class MainWindow
     // Small explanatory diagrams, never a preview of a game's actual rendered output.
     private static void DrawDlssSketch(Canvas canvas, string kind, int? value)
     {
-        canvas.Children.Clear(); canvas.ToolTip = "Schema illustrativo del parametro, non un'anteprima del gioco o una misura delle prestazioni.";
+        canvas.Children.Clear(); canvas.ToolTip = UiLanguage.Text("DlssSketchIllustrationOfTheSetting");
         void Line(double x, double y, double a, double b, double opacity = 1)
             => canvas.Children.Add(new Line { X1 = x, Y1 = y, X2 = a, Y2 = b, Stroke = Accent, StrokeThickness = 1.5, Opacity = opacity });
         void Box(double x, double y, double w, double h, double opacity = 1)

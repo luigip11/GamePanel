@@ -17,7 +17,7 @@ internal sealed partial class MainWindow
     private bool _resolutionPending;
     private Border? _resolutionPreview;
     private Button? _resolutionApply;
-    private string _resolutionMessage = "Scegli una risoluzione del monitor e il metodo adatto al gioco.";
+    private string _resolutionMessage = UiLanguage.Text("ResolutionChooseADisplayResolution");
     private sealed record ResolutionChoice(ResolutionMethod? Method, string Label)
     {
         public override string ToString() => Label;
@@ -28,7 +28,7 @@ internal sealed partial class MainWindow
         _resolutionState = null; _resolutionPlan = null; _resolutionDraft = null; _resolutionMethod = null;
         _resolutionGame = null; _resolutionDisplay = null; _resolutionReadError = null; _resolutionPending = false;
         _resolutionPreview = null; _resolutionApply = null;
-        _resolutionMessage = "Scegli una risoluzione del monitor e il metodo adatto al gioco.";
+        _resolutionMessage = UiLanguage.Text("ResolutionChooseADisplayResolution");
     }
     private async Task RefreshResolutionAsync(string executable)
     {
@@ -49,19 +49,19 @@ internal sealed partial class MainWindow
     private void RenderResolutionProfile(DetectedDisplay? display)
     {
         _resolutionPreview = null; _resolutionApply = null;
-        if (_report is null) { Card("Risoluzione per gioco", "Analizza un gioco per salvare una richiesta di risoluzione o applicarla con un metodo compatibile."); return; }
-        if (_resolutionReadError is not null) { Card("Profilo risoluzione da verificare", _resolutionReadError); return; }
+        if (_report is null) { Card(UiLanguage.Text("ResolutionPerGameResolution"), UiLanguage.Text("ResolutionAnalyzeAGameTo")); return; }
+        if (_resolutionReadError is not null) { Card(UiLanguage.Text("ResolutionCheckResolutionProfile"), _resolutionReadError); return; }
         if (_resolutionPending)
         {
-            Card("Operazione risoluzione interrotta", "Chiudi il gioco, poi completa l'applicazione oppure ripristina i file precedenti.");
-            _content.Children.Add(FxButton("Completa risoluzione", "ResumeResolution", async (_, _) => await RecoverResolutionAsync(false), !_busy));
-            _content.Children.Add(FxButton("Annulla e ripristina", "RollbackResolution", async (_, _) => await RecoverResolutionAsync(true), !_busy));
+            Card(UiLanguage.Text("ResolutionResolutionOperationInterrupted"), UiLanguage.Text("ResolutionCloseTheGameThen"));
+            _content.Children.Add(FxButton(UiLanguage.Text("ResolutionCompleteResolutionChange"), "ResumeResolution", async (_, _) => await RecoverResolutionAsync(false), !_busy));
+            _content.Children.Add(FxButton(UiLanguage.Text("ResolutionCancelAndRestore"), "RollbackResolution", async (_, _) => await RecoverResolutionAsync(true), !_busy));
             return;
         }
         var body = new StackPanel();
-        body.Children.Add(Text("Metodo di applicazione", 22, Ink, FontWeights.SemiBold));
-        body.Children.Add(Text("Le impostazioni seguono il monitor selezionato. Il metodo applica impostazioni o parametri del gioco; non cambia la risoluzione di Windows e non sposta automaticamente la finestra su un altro monitor.", 12, Muted));
-        if (display is null) { body.Children.Add(Text("Rileva prima uno schermo attivo.", 13, Muted)); _content.Children.Add(AssetPanel(body, 20)); return; }
+        body.Children.Add(Text(UiLanguage.Text("ResolutionApplicationMethod"), 22, Ink, FontWeights.SemiBold));
+        body.Children.Add(Text(UiLanguage.Text("ResolutionTheSelectedDisplaySupplies"), 12, Muted));
+        if (display is null) { body.Children.Add(Text(UiLanguage.Text("ResolutionDetectAnActiveDisplay"), 13, Muted)); _content.Children.Add(AssetPanel(body, 20)); return; }
         var modes = DisplayCatalog.Modes(display);
         if (_resolutionGame != _report.ExecutablePath)
         {
@@ -92,41 +92,41 @@ internal sealed partial class MainWindow
             ?? modes.FirstOrDefault(m => m.Width == display.TargetWidth && m.Height == display.TargetHeight) ?? modes[0];
         _resolutionDraft = _resolutionDraft! with { Width = selected.Width, Height = selected.Height, DisplayId = display.Id };
         _screenResolutionHost!.Children.Clear();
-        _screenResolutionHost.Children.Add(Text("RISOLUZIONE DEL GIOCO", 10, Muted, FontWeights.SemiBold));
+        _screenResolutionHost.Children.Add(Text(UiLanguage.Text("ResolutionGameResolution"), 10, Muted, FontWeights.SemiBold));
         var mode = new ComboBox { ItemsSource = modes, SelectedItem = selected, IsEnabled = !_busy, Margin = new Thickness(0, 8, 0, 0) };
         System.Windows.Automation.AutomationProperties.SetAutomationId(mode, "GameResolutionSize");
         UpdateMonitorResolution(selected.Width, selected.Height);
         mode.SelectionChanged += (_, _) => { if (mode.SelectedItem is DisplayCatalog.ResolutionSize value) { _resolutionDraft = _resolutionDraft! with { Width = value.Width, Height = value.Height }; UpdateMonitorResolution(value.Width, value.Height); InvalidateResolution(); } };
         _screenResolutionHost.Children.Add(mode);
-        var choices = new List<ResolutionChoice> { new(null, "Scegli il metodo compatibile") };
-        if (_report.Sha256 == Underground1DisplayFix.ExecutableSha256 && !SelectedIsRemix) choices.Add(new(ResolutionMethod.Underground1, "Underground 1 · fix verificato"));
-        choices.AddRange([new(ResolutionMethod.Unity, "Unity · parametri di avvio"), new(ResolutionMethod.Unreal, "Unreal · parametri di avvio"), new(ResolutionMethod.Ini, "Configurazione INI/CFG · personalizzata")]);
-        var methodHost = new StackPanel(); methodHost.Children.Add(Text("METODO DI APPLICAZIONE", 10, Muted, FontWeights.SemiBold));
+        var choices = new List<ResolutionChoice> { new(null, UiLanguage.Text("ResolutionChooseACompatibleMethod")) };
+        if (_report.Sha256 == Underground1DisplayFix.ExecutableSha256 && !SelectedIsRemix) choices.Add(new(ResolutionMethod.Underground1, UiLanguage.Text("ResolutionUndergroundVerifiedFix")));
+        choices.AddRange([new(ResolutionMethod.Unity, UiLanguage.Text("ResolutionUnityLaunchArguments")), new(ResolutionMethod.Unreal, UiLanguage.Text("ResolutionUnrealLaunchArguments")), new(ResolutionMethod.Ini, UiLanguage.Text("ResolutionCustomIniCfgConfiguration"))]);
+        var methodHost = new StackPanel(); methodHost.Children.Add(Text(UiLanguage.Text("ResolutionApplicationMethod18"), 10, Muted, FontWeights.SemiBold));
         var methodRow = new Grid { Margin = new Thickness(0, 16, 0, 0) }; methodRow.ColumnDefinitions.Add(new ColumnDefinition());
         methodRow.Children.Add(methodHost); body.Children.Add(methodRow);
         var method = new ComboBox { ItemsSource = choices, DisplayMemberPath = nameof(ResolutionChoice.Label), SelectedIndex = Math.Max(0, choices.FindIndex(c => c.Method == _resolutionMethod)), IsEnabled = !_busy, Margin = new Thickness(0, 8, 0, 14) };
         System.Windows.Automation.AutomationProperties.SetAutomationId(method, "GameResolutionMethod");
         method.SelectionChanged += (_, _) => { if (method.SelectedItem is ResolutionChoice value) { _resolutionMethod = value.Method; InvalidateResolution(); Render(); } };
         methodHost.Children.Add(method);
-        if (SelectedIsUnderground1 && SelectedIsRemix) body.Children.Add(Text("UG1 Remix usa il proprio Widescreen Fix: vengono aggiornate soltanto ResX e ResY nell'INI esistente. Non viene installato il fix del gioco originale. Per conservare una risoluzione già funzionante, non applicare un nuovo profilo.", 12, Muted));
+        if (SelectedIsUnderground1 && SelectedIsRemix) body.Children.Add(Text(UiLanguage.Text("ResolutionUgRemixUsesIts"), 12, Muted));
         if (_resolutionMethod == ResolutionMethod.Underground1)
-            body.Children.Add(Text("Installa il Widescreen Fix UG1 verificato e salva le dimensioni in RES.cfg2. EXE, ReShade, lingua e salvataggi restano separati. La combinazione sul tuo PC richiede una prova nel gioco.", 12, Muted));
+            body.Children.Add(Text(UiLanguage.Text("ResolutionInstallsTheVerifiedUg"), 12, Muted));
         else if (_resolutionMethod is ResolutionMethod.Unity or ResolutionMethod.Unreal)
-            body.Children.Add(Text("Il motore e il gioco devono accettare questi parametri. La richiesta viene usata solo quando avvii questo EXE da GamePanel; il gioco può ignorarla o limitarla.", 12, Muted));
+            body.Children.Add(Text(UiLanguage.Text("ResolutionTheGameEngineMust"), 12, Muted));
         else if (_resolutionMethod == ResolutionMethod.Ini)
         {
             var advanced = body;
             methodRow.ColumnDefinitions.Add(new ColumnDefinition()); methodHost.Margin = new Thickness(0, 0, 8, 0);
             var configHost = new StackPanel { Margin = new Thickness(8, 0, 0, 0) }; Grid.SetColumn(configHost, 1); methodRow.Children.Add(configHost);
-            configHost.Children.Add(Text("FILE DI CONFIGURAZIONE", 10, Muted, FontWeights.SemiBold));
-            var chooseConfig = FxButton("Seleziona configurazione", "ChooseResolutionIni", (_, _) =>
+            configHost.Children.Add(Text(UiLanguage.Text("ResolutionConfigurationFile"), 10, Muted, FontWeights.SemiBold));
+            var chooseConfig = FxButton(UiLanguage.Text("ResolutionSelectAConfigurationFile"), "ChooseResolutionIni", (_, _) =>
             {
-                var picker = new OpenFileDialog { Title = "Configurazione di risoluzione del gioco", Filter = "Configurazioni (*.ini;*.cfg)|*.ini;*.cfg", CheckFileExists = true };
+                var picker = new OpenFileDialog { Title = UiLanguage.Text("ResolutionGameResolutionConfiguration"), Filter = UiLanguage.Text("ResolutionConfigurationFilesIniCfg"), CheckFileExists = true };
                 if (picker.ShowDialog(this) == true) { _resolutionDraft = _resolutionDraft with { ConfigPath = picker.FileName }; InvalidateResolution(); Render(); }
             }, !_busy);
-            SmallAction(chooseConfig, _resolutionDraft.ConfigPath is null ? "Seleziona configurazione" : Path.GetFileName(_resolutionDraft.ConfigPath), "folder");
-            chooseConfig.ToolTip = _resolutionDraft.ConfigPath ?? "Scegli un file INI o CFG già presente"; chooseConfig.Margin = new Thickness(0, 8, 0, 14); configHost.Children.Add(chooseConfig);
-            advanced.Children.Add(Text("Scegli il file che contiene già le chiavi della risoluzione. I nomi variano tra giochi; la sezione può restare vuota per le chiavi senza sezione.", 12, Muted));
+            SmallAction(chooseConfig, _resolutionDraft.ConfigPath is null ? UiLanguage.Text("ResolutionSelectAConfigurationFile") : Path.GetFileName(_resolutionDraft.ConfigPath), "folder");
+            chooseConfig.ToolTip = _resolutionDraft.ConfigPath ?? UiLanguage.Text("ResolutionChooseAnExistingIni"); chooseConfig.Margin = new Thickness(0, 8, 0, 14); configHost.Children.Add(chooseConfig);
+            advanced.Children.Add(Text(UiLanguage.Text("ResolutionChooseAFileThat"), 12, Muted));
             var fields = new System.Windows.Controls.Primitives.UniformGrid { Columns = 3, Margin = new Thickness(-6, 8, -6, 0) }; advanced.Children.Add(fields);
             void Field(string caption, string value, string id, Action<string> change)
             {
@@ -136,35 +136,35 @@ internal sealed partial class MainWindow
                 System.Windows.Automation.AutomationProperties.SetAutomationId(input, id);
                 input.TextChanged += (_, _) => { change(input.Text.Trim()); InvalidateResolution(); }; field.Children.Add(input);
             }
-            Field("Sezione", _resolutionDraft.Section, "ResolutionIniSection", v => _resolutionDraft = _resolutionDraft with { Section = v });
-            Field("Chiave larghezza", _resolutionDraft.WidthKey, "ResolutionIniWidth", v => _resolutionDraft = _resolutionDraft with { WidthKey = v });
-            Field("Chiave altezza", _resolutionDraft.HeightKey, "ResolutionIniHeight", v => _resolutionDraft = _resolutionDraft with { HeightKey = v });
+            Field(UiLanguage.Text("ResolutionSection"), _resolutionDraft.Section, "ResolutionIniSection", v => _resolutionDraft = _resolutionDraft with { Section = v });
+            Field(UiLanguage.Text("ResolutionWidthKey"), _resolutionDraft.WidthKey, "ResolutionIniWidth", v => _resolutionDraft = _resolutionDraft with { WidthKey = v });
+            Field(UiLanguage.Text("ResolutionHeightKey"), _resolutionDraft.HeightKey, "ResolutionIniHeight", v => _resolutionDraft = _resolutionDraft with { HeightKey = v });
         }
         var status = Text(_resolutionMessage, 12, Muted); status.Margin = new Thickness(0, 12, 0, 12); body.Children.Add(status);
         System.Windows.Automation.AutomationProperties.SetAutomationId(status, "GameResolutionStatus");
         if (_resolutionState is not null)
-            body.Children.Add(Text($"Profilo salvato: {_resolutionState.Options.Width} × {_resolutionState.Options.Height}. È un'impostazione richiesta, non una misura del rendering in esecuzione.", 12, Ink));
+            body.Children.Add(Text(UiLanguage.Format("ResolutionSavedProfileResolutionstateOptions", _resolutionState.Options.Width, _resolutionState.Options.Height), 12, Ink));
         var peerPending = _fxState?.Pending == true || _screenState?.Pending == true || _assetState?.Pending == true;
-        if (peerPending) body.Children.Add(Text("Completa o annulla l'operazione grafica precedente prima di applicare la risoluzione.", 12, Muted));
+        if (peerPending) body.Children.Add(Text(UiLanguage.Text("ResolutionCompleteOrCancelThe"), 12, Muted));
         var actions = new StackPanel { Margin = new Thickness(0, 6, 0, 0) };
-        var prepareLabel = _resolutionMethod == ResolutionMethod.Underground1 ? "Prepara risoluzione e fix UG1" : "Prepara configurazione";
+        var prepareLabel = _resolutionMethod == ResolutionMethod.Underground1 ? UiLanguage.Text("ResolutionPreviewResolutionAndUg") : UiLanguage.Text("ResolutionPreviewConfiguration");
         var prepare = FxButton(prepareLabel, "PrepareGameResolution", async (_, _) => await PrepareResolutionAsync(false), !_busy && !peerPending && _resolutionMethod is not null);
         SmallAction(prepare, prepareLabel, "settings"); prepare.HorizontalAlignment = HorizontalAlignment.Stretch; prepare.Margin = new Thickness(0);
         actions.Children.Add(prepare);
         if (_resolutionMethod == ResolutionMethod.Underground1)
-            actions.Children.Add(FxButton("Scegli ZIP del fix UG1", "ChooseUg1DisplayZip", async (_, _) => await PrepareResolutionAsync(false, true), !_busy && !peerPending));
-        if (_resolutionState is not null) actions.Children.Add(FxButton("Prepara rimozione profilo", "RemoveGameResolution", async (_, _) => await PrepareResolutionAsync(true), !_busy && !peerPending));
+            actions.Children.Add(FxButton(UiLanguage.Text("ResolutionChooseUgFixZip"), "ChooseUg1DisplayZip", async (_, _) => await PrepareResolutionAsync(false, true), !_busy && !peerPending));
+        if (_resolutionState is not null) actions.Children.Add(FxButton(UiLanguage.Text("ResolutionPreviewProfileRemoval"), "RemoveGameResolution", async (_, _) => await PrepareResolutionAsync(true), !_busy && !peerPending));
         body.Children.Add(actions);
         var advancedPanel = AssetPanel(body, 22); advancedPanel.Margin = new Thickness(0);
-        var advancedSettings = new Expander { Header = "Avanzate · configurazione del gioco", Content = advancedPanel, IsExpanded = true, Foreground = Ink, Margin = new Thickness(0, 0, 0, 22) };
+        var advancedSettings = new Expander { Header = UiLanguage.Text("ResolutionAdvancedGameConfiguration"), Content = advancedPanel, IsExpanded = true, Foreground = Ink, Margin = new Thickness(0, 0, 0, 22) };
         System.Windows.Automation.AutomationProperties.SetAutomationId(advancedSettings, "ScreenAdvancedSettings"); StyleAdvanced(advancedSettings, roomy: true); _content.Children.Add(advancedSettings);
         if (_resolutionPlan is { } plan)
         {
-            var preview = new StackPanel(); preview.Children.Add(Text(plan.Removing ? "Ripristino della risoluzione" : $"Anteprima · {plan.Options.Width} × {plan.Options.Height}", 20, Ink, FontWeights.SemiBold));
-            preview.Children.Add(Text(plan.Changes.Count == 0 ? "Verrà salvato solo il profilo di avvio di questo gioco. Nessun file del gioco viene modificato."
-                : string.Join("\n", plan.Changes.Select(c => (c.After is null ? "Rimuovi / ripristina · " : "Configura · ") + c.Path)), 12, Muted));
-            if (plan.PreservedFiles.Count > 0) preview.Children.Add(Text("File cambiati fuori da GamePanel, che resteranno conservati:\n" + string.Join("\n", plan.PreservedFiles), 12, Muted));
-            _resolutionApply = FxButton(plan.Removing ? "Conferma rimozione e ripristino" : "Applica al gioco", "ApplyGameResolution", async (_, _) => await ApplyResolutionAsync(), !_busy);
+            var preview = new StackPanel(); preview.Children.Add(Text(plan.Removing ? UiLanguage.Text("ResolutionResolutionRecovery") : UiLanguage.Format("ResolutionPreviewPlanOptionsWidth", plan.Options.Width, plan.Options.Height), 20, Ink, FontWeights.SemiBold));
+            preview.Children.Add(Text(plan.Changes.Count == 0 ? UiLanguage.Text("ResolutionOnlyTheLaunchProfile")
+                : string.Join("\n", plan.Changes.Select(c => (c.After is null ? UiLanguage.Text("ResolutionRemoveOrRestore") : UiLanguage.Text("ResolutionConfigure")) + c.Path)), 12, Muted));
+            if (plan.PreservedFiles.Count > 0) preview.Children.Add(Text(UiLanguage.Text("ResolutionFilesModifiedOutsideGamepanel") + string.Join("\n", plan.PreservedFiles), 12, Muted));
+            _resolutionApply = FxButton(plan.Removing ? UiLanguage.Text("ResolutionConfirmRemovalAndRestore") : UiLanguage.Text("ResolutionApplyToGame"), "ApplyGameResolution", async (_, _) => await ApplyResolutionAsync(), !_busy);
             preview.Children.Add(_resolutionApply); _resolutionPreview = AssetPanel(preview, 20); _content.Children.Add(_resolutionPreview);
         }
     }
@@ -174,7 +174,7 @@ internal sealed partial class MainWindow
         var report = _report; var options = _resolutionDraft with { Method = _resolutionMethod.Value }; string? archive = null;
         if (local)
         {
-            var picker = new OpenFileDialog { Title = "Archivio ufficiale NFSUnderground.WidescreenFix.zip", Filter = "Archivio ZIP (*.zip)|*.zip", CheckFileExists = true };
+            var picker = new OpenFileDialog { Title = UiLanguage.Text("ResolutionOfficialNfsundergroundWidescreenfixZip"), Filter = UiLanguage.Text("ResolutionZipArchiveZipZip"), CheckFileExists = true };
             if (picker.ShowDialog(this) != true) return; archive = picker.FileName;
         }
         InvalidateResolution(); _screenPlan = null;
@@ -185,7 +185,7 @@ internal sealed partial class MainWindow
             if (options.Method == ResolutionMethod.Underground1) package = archive is null
                 ? await Underground1DisplayFix.DownloadAsync(ReShadePackageSource.DefaultCache, token) : Underground1DisplayFix.Read(archive);
             token.ThrowIfCancellationRequested(); return _resolutionProfiles.Prepare(report, options, package);
-        }, plan => { _resolutionPlan = plan; _resolutionMessage = "Anteprima pronta. Controlla le modifiche prima di applicare."; }, "Preparazione risoluzione del gioco");
+        }, plan => { _resolutionPlan = plan; _resolutionMessage = UiLanguage.Text("ResolutionPreviewReadyReviewChanges"); }, UiLanguage.Text("ResolutionPreparingGameResolution"));
     }
     private async Task ApplyResolutionAsync()
     {
@@ -193,16 +193,16 @@ internal sealed partial class MainWindow
         await RunFxTaskAsync((token, progress) => Task.FromResult(_resolutionProfiles.Execute(plan, token, progress)), state =>
         {
             _resolutionState = state; _resolutionPlan = null;
-            _resolutionMessage = state is null ? "Profilo rimosso. I file cambiati fuori da GamePanel sono stati conservati."
-                : "Profilo applicato. Avvia il gioco e verifica la risoluzione nelle sue opzioni video.";
-        }, "Applicazione risoluzione", preserveUserData: true);
+            _resolutionMessage = state is null ? UiLanguage.Text("ResolutionProfileRemovedFilesModified")
+                : UiLanguage.Text("ResolutionProfileAppliedLaunchThe");
+        }, UiLanguage.Text("ResolutionApplyingResolution"), preserveUserData: true);
         await RefreshResolutionAsync(report.ExecutablePath); if (!_closing) Render();
     }
     private async Task RecoverResolutionAsync(bool rollback)
     {
         var report = _report; if (report is null) return;
         await RunFxTaskAsync((token, progress) => Task.FromResult(_resolutionProfiles.Recover(report, rollback, token, progress)), state =>
-        { _resolutionState = state; _resolutionPlan = null; _resolutionMessage = rollback ? "Impostazioni precedenti ripristinate." : "Profilo risoluzione completato."; }, "Recupero risoluzione", preserveUserData: true);
+        { _resolutionState = state; _resolutionPlan = null; _resolutionMessage = rollback ? UiLanguage.Text("ResolutionPreviousSettingsRestored") : UiLanguage.Text("ResolutionResolutionProfileCompleted"); }, UiLanguage.Text("ResolutionRecoveringResolution"), preserveUserData: true);
         await RefreshResolutionAsync(report.ExecutablePath); if (!_closing) Render();
     }
 }

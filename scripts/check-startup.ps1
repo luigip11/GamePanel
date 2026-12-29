@@ -113,6 +113,9 @@ try {
     Wait-Until { $process.MainWindowHandle -ne [IntPtr]::Zero } 'English startup'
     $window = [Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
     Wait-Until { (Find-Element 'ImportLibraryGame').Current.Name -eq 'Import a game' } 'English onboarding from published resources'
+    Invoke-Button 'OverviewPage'
+    Wait-Until { Has-Heading 'Your hardware' } 'English game page'
+    Invoke-Button 'LibraryPage'
     Invoke-Button 'RestoreExistingLibrary'
     Wait-Until { (Find-Element 'ImportUserData').Current.Name -eq 'Import a data archive' } 'onboarding opens archive import'
     Invoke-Button 'SettingsPage'
@@ -135,6 +138,9 @@ try {
             ($null -ne $expander -and -not $expander.Current.IsOffscreen) -eq $expected
         } "executable control visibility on $entry"
     }
+    Invoke-Button 'ScreenPage'
+    Wait-Until { Has-Heading 'Per-game resolution' } 'English resolution page'
+    Invoke-Button 'SettingsPage'
     Write-Host 'PASS advanced graphics navigation and page-specific executable controls'
     if ($PreviewDirectory) {
         [GamePanelCapture]::Save($process.MainWindowHandle, [IO.Path]::GetFullPath((Join-Path $PreviewDirectory '00-language-settings.png')))
@@ -159,6 +165,11 @@ try {
     if ($PreviewDirectory) {
         Start-Sleep -Milliseconds 800
         [GamePanelCapture]::Save($process.MainWindowHandle, [IO.Path]::GetFullPath((Join-Path $PreviewDirectory '00-library.png')))
+        Invoke-Button 'SettingsPage'
+        Wait-Until { $null -ne (Find-Element 'InterfaceLanguage') } 'Italian settings preview'
+        [GamePanelCapture]::Save($process.MainWindowHandle, [IO.Path]::GetFullPath((Join-Path $PreviewDirectory '00-language-settings-it.png')))
+        Invoke-Button 'LibraryPage'
+        Wait-Until { (Find-Element 'ImportLibraryGame').Current.Name -eq 'Importa gioco' } 'Italian onboarding from published resources'
     }
     Invoke-Button 'CheckSoftwareUpdates'
     $updateCondition = [Windows.Automation.AndCondition]::new(

@@ -10,9 +10,9 @@ internal sealed partial class MainWindow
     private void RenderBackupPoints()
     {
         var body = new StackPanel(); var header = new Grid { Margin = new Thickness(0, 0, 0, 18) };
-        header.Children.Add(Text("I tuoi punti di ripristino", 21, Ink, FontWeights.SemiBold));
+        header.Children.Add(Text(UiLanguage.Text("BackupPresentationYourRestorePoints"), 21, Ink, FontWeights.SemiBold));
         var count = DesignSystem.Chip($"{_snapshots.Count} BACKUP", Accent); count.HorizontalAlignment = HorizontalAlignment.Right; header.Children.Add(count); body.Children.Add(header);
-        if (_snapshots.Count == 0) body.Children.Add(Text("Nessun backup caricato per questa copia. Crea un punto di ripristino oppure carica i backup del percorso selezionato.", 12, Muted));
+        if (_snapshots.Count == 0) body.Children.Add(Text(UiLanguage.Text("BackupPresentationNoBackupsAreLoaded"), 12, Muted));
         foreach (var snapshot in _snapshots)
         {
             var row = new Grid { Margin = new Thickness(0, 14, 0, 14) };
@@ -21,15 +21,15 @@ internal sealed partial class MainWindow
             var copy = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0) };
             copy.Children.Add(Text($"{snapshot.CreatedAt.LocalDateTime:dd MMM yyyy · HH:mm}", 14, Ink, FontWeights.SemiBold));
             var game = _library.Games.FirstOrDefault(g => string.Equals(g.ExecutablePath, _backupForPath, StringComparison.OrdinalIgnoreCase));
-            var path = _backupForPath ?? "Percorso non disponibile";
+            var path = _backupForPath ?? UiLanguage.Text("BackupPresentationPathUnavailable");
             copy.Children.Add(Text((game?.Title ?? System.IO.Path.GetFileNameWithoutExtension(path)) + $" · {snapshot.FileCount} file · {snapshot.Bytes / (1024d * 1024):F1} MB", 11, Muted));
             var pathLabel = Text(path, 10, Muted); pathLabel.TextWrapping = TextWrapping.NoWrap; pathLabel.TextTrimming = TextTrimming.CharacterEllipsis; pathLabel.ToolTip = path; copy.Children.Add(pathLabel);
             Grid.SetColumn(copy, 1); row.Children.Add(copy);
             var actions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-            var inspect = Button("Esamina", async (_, _) => { _selectedBackup = snapshot.Id; _restorePlan = null; await PreviewBackupAsync(); });
-            SmallAction(inspect, "Esamina", "search"); inspect.IsEnabled = !_busy;
+            var inspect = Button(UiLanguage.Text("BackupPresentationInspect"), async (_, _) => { _selectedBackup = snapshot.Id; _restorePlan = null; await PreviewBackupAsync(); });
+            SmallAction(inspect, UiLanguage.Text("BackupPresentationInspect"), "search"); inspect.IsEnabled = !_busy;
             System.Windows.Automation.AutomationProperties.SetAutomationId(inspect, snapshot.Id == _selectedBackup ? "VerifyBackup" : "InspectBackup-" + snapshot.Id); actions.Children.Add(inspect);
-            var delete = Button("Elimina", async (_, _) => await DeleteBackupAsync(snapshot)); SmallAction(delete, "Elimina", "trash"); delete.IsEnabled = !_busy;
+            var delete = Button(UiLanguage.Text("BackupPresentationDelete"), async (_, _) => await DeleteBackupAsync(snapshot)); SmallAction(delete, UiLanguage.Text("BackupPresentationDelete"), "trash"); delete.IsEnabled = !_busy;
             System.Windows.Automation.AutomationProperties.SetAutomationId(delete, "DeleteBackup-" + snapshot.Id); actions.Children.Add(delete);
             Grid.SetColumn(actions, 2); row.Children.Add(actions); body.Children.Add(row);
             body.Children.Add(new Border { Height = 1, Background = DesignSystem.Line });
@@ -49,8 +49,8 @@ internal sealed partial class MainWindow
     private async Task DeleteBackupAsync(BackupSummary snapshot)
     {
         if (_busy || _backupForPath is not { } path) return;
-        if (MessageBox.Show(this, $"Eliminare il backup del {snapshot.CreatedAt.LocalDateTime:dd MMM yyyy · HH:mm}?\n\nViene eliminata soltanto questa copia di ripristino. I file del gioco restano conservati. L'operazione non è annullabile.", "Elimina punto di ripristino", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+        if (MessageBox.Show(this, $"Eliminare il backup del {snapshot.CreatedAt.LocalDateTime:dd MMM yyyy · HH:mm}?\n\nViene eliminata soltanto questa copia di ripristino. I file del gioco restano conservati. L'operazione non è annullabile.", UiLanguage.Text("BackupPresentationDeleteRestorePoint"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
         await RunBackupTaskAsync((_, _) => { _backups.Delete(path, snapshot.Id); return _backups.List(path); }, snapshots =>
-        { _snapshots = snapshots; if (_selectedBackup == snapshot.Id) _selectedBackup = snapshots.FirstOrDefault()?.Id; _restorePlan = null; _backupMessage = "Punto di ripristino eliminato. I file del gioco sono conservati."; }, "Eliminazione del backup selezionato");
+        { _snapshots = snapshots; if (_selectedBackup == snapshot.Id) _selectedBackup = snapshots.FirstOrDefault()?.Id; _restorePlan = null; _backupMessage = UiLanguage.Text("BackupPresentationRestorePointDeletedYour"); }, UiLanguage.Text("BackupPresentationDeletingTheSelectedBackup"));
     }
 }

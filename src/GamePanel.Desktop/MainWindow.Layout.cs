@@ -198,14 +198,14 @@ internal sealed partial class MainWindow
         var hero = new Grid { Height = 235, ClipToBounds = true };
         hero.Children.Add(DesignSystem.HeroArtwork());
         var heroBody = new StackPanel { Margin = new Thickness(26, 24, 250, 26), VerticalAlignment = VerticalAlignment.Center };
-        heroBody.Children.Add(DesignSystem.Chip(_report is null ? "IL TUO PROSSIMO SETUP PARTE QUI" : "GIOCO ANALIZZATO", Accent, DesignSystem.Color("#24372C")));
-        var title = Text(_report is null ? "Il tuo gioco.\nIl tuo setup." : GameName(), _report is null ? 42 : 32, Ink, FontWeights.SemiBold);
+        heroBody.Children.Add(DesignSystem.Chip(_report is null ? UiLanguage.Text("LayoutSetUpYourNext") : UiLanguage.Text("LayoutGameAnalyzed"), Accent, DesignSystem.Color("#24372C")));
+        var title = Text(_report is null ? UiLanguage.Text("LayoutYourGameYourSetup") : GameName(), _report is null ? 42 : 32, Ink, FontWeights.SemiBold);
         title.MaxHeight = 96; title.TextTrimming = TextTrimming.CharacterEllipsis;
         title.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
         if (_report is not null) title.ToolTip = GameName();
         title.FontFamily = new FontFamily("Bahnschrift SemiCondensed"); title.LineHeight = _report is null ? 45 : 38; title.Margin = new Thickness(0, 14, 0, 10); heroBody.Children.Add(title);
-        var description = Text(_report is null ? "Seleziona un EXE per riconoscere i componenti e preparare un backup verificato."
-            : "La tua copia è stata letta. Controlla i componenti rilevati e salva uno stato di riferimento.", 13, Muted); description.LineHeight = 21; heroBody.Children.Add(description);
+        var description = Text(_report is null ? UiLanguage.Text("LayoutSelectAnExeTo")
+            : UiLanguage.Text("LayoutYourInstallationWasInspected"), 13, Muted); description.LineHeight = 21; heroBody.Children.Add(description);
         hero.Children.Add(heroBody);
         AddSelectedGameCover(hero, heroBody);
         _content.Children.Add(new Border
@@ -216,9 +216,9 @@ internal sealed partial class MainWindow
         });
         var stats = new Grid { Margin = new Thickness(0, 0, 0, 22) };
         for (var i = 0; i < 3; i++) stats.ColumnDefinitions.Add(new ColumnDefinition());
-        var architecture = _report?.Architecture.StartsWith("x86", StringComparison.Ordinal) == true ? "32 bit" : _report?.Architecture.StartsWith("x64", StringComparison.Ordinal) == true ? "64 bit" : _report?.Architecture ?? "Da rilevare";
-        var api = _report?.GraphicsApis.FirstOrDefault()?.Replace("Direct3D", "DirectX", StringComparison.Ordinal) ?? "Da rilevare";
-        var values = new[] { ("ARCHITETTURA", architecture, "chip"), ("API DICHIARATA", api, "scan"), ("COMPONENTI RILEVATI", _report?.Components.Count.ToString() ?? "—", "folder") };
+        var architecture = _report?.Architecture.StartsWith("x86", StringComparison.Ordinal) == true ? "32 bit" : _report?.Architecture.StartsWith("x64", StringComparison.Ordinal) == true ? "64 bit" : _report?.Architecture ?? UiLanguage.Text("LayoutNotDetected");
+        var api = _report?.GraphicsApis.FirstOrDefault()?.Replace("Direct3D", "DirectX", StringComparison.Ordinal) ?? UiLanguage.Text("LayoutNotDetected");
+        var values = new[] { ("ARCHITETTURA", architecture, "chip"), (UiLanguage.Text("LayoutDeclaredApi"), api, "scan"), (UiLanguage.Text("LayoutDetectedComponents"), _report?.Components.Count.ToString() ?? "—", "folder") };
         for (var i = 0; i < values.Length; i++)
         {
             var (label, value, icon) = values[i];
@@ -233,43 +233,43 @@ internal sealed partial class MainWindow
         {
             var version = _report.Version;
             var missing = version?.ProductVersion is null && version?.FileVersion is null;
-            Details("Versione dichiarata nell’EXE",
-                "Versione prodotto: " + (version?.ProductVersion ?? "Non dichiarata nel file")
-                + "\nVersione file: " + (version?.FileVersion ?? "Non dichiarata nel file")
-                + (missing ? "\n\nQuesto EXE non espone metadati di versione leggibili da Windows. La versione che appare nel menu può provenire da una stringa interna o dai dati del gioco; alcuni EXE modificati non conservano la risorsa VERSIONINFO." : "\n\nQuesti valori provengono dai metadati del file.")
-                + "\nLa versione mostrata nel gioco e la patch installata non vengono dedotte da nomi di file, DLL o semplici numeri trovati nell'EXE.");
+            Details(UiLanguage.Text("LayoutVersionDeclaredInThe"),
+                UiLanguage.Text("LayoutProductVersion") + (version?.ProductVersion ?? UiLanguage.Text("LayoutNotDeclaredInThe"))
+                + UiLanguage.Text("LayoutFileVersion") + (version?.FileVersion ?? UiLanguage.Text("LayoutNotDeclaredInThe"))
+                + (missing ? UiLanguage.Text("LayoutWindowsCouldNotRead") : UiLanguage.Text("LayoutTheseValuesComeFrom"))
+                + UiLanguage.Text("LayoutGamepanelDoesNotInfer"));
         }
         var section = new Grid { Margin = new Thickness(0, 0, 0, 12) }; section.ColumnDefinitions.Add(new ColumnDefinition()); section.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        section.Children.Add(Text("Prepara la prossima sessione", 20, Ink, FontWeights.SemiBold));
-        var mode = Text("ANALISI + RECUPERO", 9, Muted); mode.VerticalAlignment = VerticalAlignment.Center; Grid.SetColumn(mode, 1); section.Children.Add(mode); _content.Children.Add(section);
+        section.Children.Add(Text(UiLanguage.Text("LayoutPrepareYourNextSession"), 20, Ink, FontWeights.SemiBold));
+        var mode = Text(UiLanguage.Text("LayoutAnalysisAndRecovery"), 9, Muted); mode.VerticalAlignment = VerticalAlignment.Center; Grid.SetColumn(mode, 1); section.Children.Add(mode); _content.Children.Add(section);
         var steps = new Grid(); steps.ColumnDefinitions.Add(new ColumnDefinition()); steps.ColumnDefinitions.Add(new ColumnDefinition());
-        var backup = ActionTile("shield", "Prima metti al sicuro i file", "Una copia di riferimento verificata prima di qualsiasi futura modifica.", "Apri backup", (_, _) => { _page = 3; Render(); }, Accent);
+        var backup = ActionTile("shield", UiLanguage.Text("LayoutBackUpTheFiles"), UiLanguage.Text("LayoutKeepAVerifiedRestore"), UiLanguage.Text("LayoutOpenBackups"), (_, _) => { _page = 3; Render(); }, Accent);
         backup.Margin = new Thickness(0, 0, 7, 14); steps.Children.Add(backup);
-        var diagnosis = ActionTile("texture", "La grafica del tuo gioco", "Profili e componenti disponibili per il gioco selezionato, con anteprima e ripristino.", "Apri grafica", (_, _) => { _page = 7; Render(); _pageScroll.ScrollToTop(); }, DesignSystem.Blue);
+        var diagnosis = ActionTile("texture", UiLanguage.Text("LayoutGraphicsForYourGame"), UiLanguage.Text("LayoutReviewProfilesAndComponents"), UiLanguage.Text("LayoutOpenGraphics"), (_, _) => { _page = 7; Render(); _pageScroll.ScrollToTop(); }, DesignSystem.Blue);
         diagnosis.Margin = new Thickness(7, 0, 0, 14); Grid.SetColumn(diagnosis, 1); steps.Children.Add(diagnosis); _content.Children.Add(steps);
-        if (_report?.HasAntiCheatIndicators == true) Card("Da verificare", "Sono presenti possibili indicatori anti-cheat. Controlla la compatibilità prima delle future modifiche.");
+        if (_report?.HasAntiCheatIndicators == true) Card(UiLanguage.Text("LayoutNeedsReview"), UiLanguage.Text("LayoutPossibleAntiCheatIndicators"));
         if (_report is not null)
         {
-            var play = Button("Avvia il gioco", (_, _) => Launch()); play.IsEnabled = !_busy;
-            DecorateAction(play, "Avvia il gioco", "play", primary: true);
+            var play = Button(UiLanguage.Text("LayoutLaunchGame"), (_, _) => Launch()); play.IsEnabled = !_busy;
+            DecorateAction(play, UiLanguage.Text("LayoutLaunchGame"), "play", primary: true);
             System.Windows.Automation.AutomationProperties.SetAutomationId(play, "GamePlay");
-            play.ToolTip = "Avvia la variante selezionata con la configurazione attualmente presente.";
+            play.ToolTip = UiLanguage.Text("LayoutStartTheSelectedVersion");
             _content.Children.Add(play);
             if (UseExplorerForSelectedGame)
-                Details("Modalità di avvio", "Questa copia viene avviata tramite il desktop di Esplora file, con la cartella del gioco e senza parametri aggiunti. La configurazione resta conservata. Il report dell'ultimo tentativo è in " + LaunchReportPath);
+                Details(UiLanguage.Text("LayoutLaunchMethod"), UiLanguage.Text("LayoutThisCopyOpensThrough") + LaunchReportPath);
             else
             {
-                var explorer = Button("Avvia tramite Esplora file", (_, _) => Launch(viaExplorer: true)); explorer.IsEnabled = !_busy;
+                var explorer = Button(UiLanguage.Text("LayoutLaunchThroughFileExplorer"), (_, _) => Launch(viaExplorer: true)); explorer.IsEnabled = !_busy;
                 System.Windows.Automation.AutomationProperties.SetAutomationId(explorer, "LaunchThroughExplorer"); _content.Children.Add(explorer);
             }
         }
         if (_report is not null)
         {
-            var screen = Button("Schermo e risoluzione rilevata  →", (_, _) => { _page = 6; Render(); _pageScroll.ScrollToTop(); });
+            var screen = Button(UiLanguage.Text("LayoutDisplayAndDetectedResolution"), (_, _) => { _page = 6; Render(); _pageScroll.ScrollToTop(); });
             screen.IsEnabled = !_busy; _content.Children.Add(screen);
         }
         var gpu = Hardware.DisplayDevices();
-        IllustratedHardwareCard("Il tuo hardware", gpu, systemInformation: true);
+        IllustratedHardwareCard(UiLanguage.Text("LayoutYourHardware"), gpu, systemInformation: true);
 
     }
 
@@ -293,7 +293,7 @@ internal sealed partial class MainWindow
             var icon = DesignSystem.Icon(features[i].Icon, DesignSystem.Blue, 22); icon.HorizontalAlignment = HorizontalAlignment.Left; body.Children.Add(icon);
             var title = Text(features[i].Title, 19, Ink, FontWeights.SemiBold); title.Margin = new Thickness(0, 13, 0, 9); body.Children.Add(title);
             var caption = Text(features[i].Caption, 12, Muted); caption.LineHeight = 20; caption.Margin = new Thickness(0, 0, 0, 16); body.Children.Add(caption);
-            body.Children.Add(DesignSystem.Chip("IN SVILUPPO", DesignSystem.Amber, DesignSystem.Color("#332A20")));
+            body.Children.Add(DesignSystem.Chip(UiLanguage.Text("LayoutInDevelopment"), DesignSystem.Amber, DesignSystem.Color("#332A20")));
             var card = new Border { Background = Surface, BorderBrush = DesignSystem.Line, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(12), Child = body, Margin = new Thickness(i == 0 ? 0 : 6, 0, i == features.Length - 1 ? 0 : 6, 0) };
             Grid.SetColumn(card, i); grid.Children.Add(card);
         }

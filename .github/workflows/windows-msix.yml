@@ -55,21 +55,36 @@ jobs:
       - name: Compile the synthetic external x86 application
         shell: pwsh
         run: ./scripts/build-graphics-fixture.ps1
+      - name: Check out the published alpha.17 source for the upgrade baseline
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 19bc854f2dee92336298f0b286ae97ac0429a53d
+          path: .upgrade-baseline
+          persist-credentials: false
+      - name: Build the previous app and stage the same test identity
+        shell: pwsh
+        run: |
+          Copy-Item src/GamePanel.Desktop/Assets/DirectXAsphalt .upgrade-baseline/src/GamePanel.Desktop/Assets -Recurse -Force
+          dotnet restore .upgrade-baseline/src/GamePanel.Desktop/GamePanel.Desktop.csproj --locked-mode
+          if ($LASTEXITCODE -ne 0) { throw 'Upgrade baseline restore failed.' }
+          dotnet publish .upgrade-baseline/src/GamePanel.Desktop/GamePanel.Desktop.csproj -c Release --no-restore -o artifacts/upgrade-baseline-app
+          if ($LASTEXITCODE -ne 0) { throw 'Upgrade baseline publish failed.' }
+          & ./.upgrade-baseline/scripts/build-msix.ps1 -PackageDirectory artifacts/upgrade-baseline-app -OutputDirectory artifacts/upgrade-baseline -IdentityName GamePanel.CompatibilityTest -PackageVersion 1.0.17.0 -ProbeDirectory artifacts/msix-probe
       - name: Build and validate unsigned packages
         shell: pwsh
         run: |
           ./scripts/build-msix.ps1 -PackageDirectory artifacts/GamePanel-win-x64
-          ./scripts/build-msix.ps1 -PackageDirectory artifacts/GamePanel-win-x64 -IdentityName GamePanel.CompatibilityTest -ProbeDirectory artifacts/msix-probe
+          ./scripts/build-msix.ps1 -PackageDirectory artifacts/GamePanel-win-x64 -IdentityName GamePanel.CompatibilityTest -PackageVersion 1.0.18.0 -ProbeDirectory artifacts/msix-probe
       - name: Install and exercise the compatibility package on the disposable runner
         shell: powershell
-        run: ./scripts/check-msix.ps1 -MsixPath artifacts/msix/GamePanel.CompatibilityTest-0.1.16.0-x64-unsigned.msix -GraphicsFixturePath artifacts/graphics-fixture/speed2.exe
+        run: ./scripts/check-msix.ps1 -MsixPath artifacts/msix/GamePanel.CompatibilityTest-1.0.18.0-x64-unsigned.msix -PreviousMsixPath artifacts/upgrade-baseline/GamePanel.CompatibilityTest-1.0.17.0-x64-unsigned.msix -GraphicsFixturePath artifacts/graphics-fixture/speed2.exe
       - name: Prepare unsigned package with the reserved Partner Center identity
         shell: pwsh
         run: ./scripts/build-store-msix.ps1 -PackageDirectory artifacts/GamePanel-win-x64
       - name: Store replacement package - unsigned, manual submission
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: GamePanel-Store-1.0.17.0
+          name: GamePanel-Store-1.0.18.0
           path: artifacts/msix-store/
           if-no-files-found: error
       - name: Unsigned package for review - not a Smart App Control fix or a Store release
