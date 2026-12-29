@@ -39,10 +39,10 @@ L'identità predefinita `GamePanel.Compatibility`, il publisher `CN=GamePanelCom
     -IdentityName '<Package/Identity/Name da Partner Center>' `
     -Publisher '<Package/Identity/Publisher da Partner Center>' `
     -PublisherDisplayName '<nome editore registrato>' `
-    -PackageVersion '1.0.18.0'
+    -PackageVersion '1.0.19.0'
 ```
 
-La versione Store deve avere major non zero e revisione finale `.0`. Il wrapper `build-store-msix.ps1` usa `1.0.18.0` per GamePanel 1.0.0 e l'identità riservata del titolare. Le identità di prova conservano `0.1.16.0`. Non inviare il pacchetto di prova con `CompatibilityProbe`, né descriverlo come certificato o approvato.
+La versione Store deve avere major non zero e revisione finale `.0`. Il wrapper `build-store-msix.ps1` usa `1.0.19.0` per GamePanel 1.0.0 e l'identità riservata del titolare. Le identità di prova conservano `0.1.16.0`. Non inviare il pacchetto di prova con `CompatibilityProbe`, né descriverlo come certificato o approvato.
 
 ## Collaudo Windows isolato
 

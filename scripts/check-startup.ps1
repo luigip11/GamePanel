@@ -138,6 +138,11 @@ try {
             ($null -ne $expander -and -not $expander.Current.IsOffscreen) -eq $expected
         } "executable control visibility on $entry"
     }
+    Invoke-Button 'AssetsPage'
+    Wait-Until {
+        (Find-Element 'AssetsAvailableTab').Current.Name -eq 'Configure' -and
+        (Find-Element 'AssetsInstalledTab').Current.Name -eq 'Your components'
+    } 'English graphics tab labels'
     Invoke-Button 'ScreenPage'
     Wait-Until { Has-Heading 'Per-game resolution' } 'English resolution page'
     Invoke-Button 'SettingsPage'

@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory = $true)][string]$PackageDirectory,
     [string]$OutputDirectory = './artifacts/msix-store',
-    [string]$PackageVersion = '1.0.18.0'
+    [string]$PackageVersion = '1.0.19.0'
 )
 $ErrorActionPreference = 'Stop'
 if (([version]$PackageVersion).Major -lt 1) { throw 'The Store package version must have a nonzero major component.' }
@@ -33,7 +33,8 @@ No CompatibilityProbe is included. The build and compatibility tests do not repl
 You may upload the MSIX to the Packages section of a Partner Center DRAFT to validate its metadata.
 Uploading a draft is separate from Submit for certification.
 GamePanel 1.0.0 adds English localization, a new library onboarding flow, and updated navigation.
-Upload 1.0.18.0 as an update to the existing GamePanel listing. Keep the existing identity.
+This package refresh fixes the English Graphics tabs and sidebar label.
+Upload 1.0.19.0 as an update to the existing GamePanel listing. Keep the existing identity.
 Add the language-specific listing text and screenshots before sending it for certification.
 The CI proof uses a synthetic game and is not a graphics-driver or real-game stability test.
 

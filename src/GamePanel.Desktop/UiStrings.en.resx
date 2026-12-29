@@ -39,6 +39,8 @@ Entered path:
   <data name="ExportReport" xml:space="preserve"><value>Export report</value></data>
   <data name="FileDenied" xml:space="preserve"><value>Access to the file was denied</value></data>
   <data name="FileNotFound" xml:space="preserve"><value>File not found</value></data>
+  <data name="GraphicsConfigureTab" xml:space="preserve"><value>Configure</value></data>
+  <data name="GraphicsComponentsTab" xml:space="preserve"><value>Your components</value></data>
   <data name="GraphicsAdvanced" xml:space="preserve"><value>Advanced graphics</value></data>
   <data name="GameCount" xml:space="preserve"><value>Games in the library: {0}</value></data>
   <data name="GameSaved" xml:space="preserve"><value>Game saved. It will be here when you reopen GamePanel.</value></data>

@@ -79,12 +79,14 @@ internal sealed partial class MainWindow
         {
             var row = new StackPanel { Orientation = Orientation.Horizontal }; var mark = DesignSystem.Icon(icon, Accent, 18); mark.Margin = new Thickness(0, 0, 10, 0); row.Children.Add(mark); row.Children.Add(Text(title, 13, Ink, FontWeights.SemiBold)); return row;
         }
-        var availableTab = new TabItem { Header = TabLabel("Configura", "settings"), Content = available };
-        var installedTab = new TabItem { Header = TabLabel("I tuoi componenti", "layers"), Content = installed };
+        var configureLabel = UiLanguage.Text("GraphicsConfigureTab");
+        var componentsLabel = UiLanguage.Text("GraphicsComponentsTab");
+        var availableTab = new TabItem { Header = TabLabel(configureLabel, "settings"), Content = available };
+        var installedTab = new TabItem { Header = TabLabel(componentsLabel, "layers"), Content = installed };
         System.Windows.Automation.AutomationProperties.SetAutomationId(availableTab, "AssetsAvailableTab");
-        System.Windows.Automation.AutomationProperties.SetName(availableTab, "Configura");
+        System.Windows.Automation.AutomationProperties.SetName(availableTab, configureLabel);
         System.Windows.Automation.AutomationProperties.SetAutomationId(installedTab, "AssetsInstalledTab");
-        System.Windows.Automation.AutomationProperties.SetName(installedTab, "I tuoi componenti");
+        System.Windows.Automation.AutomationProperties.SetName(installedTab, componentsLabel);
         tabs.Items.Add(availableTab);
         tabs.Items.Add(installedTab);
         tabs.SelectedIndex = _assetsTab;

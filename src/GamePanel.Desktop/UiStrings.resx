@@ -39,6 +39,8 @@ Percorso inserito:
   <data name="ExportReport" xml:space="preserve"><value>Esporta analisi</value></data>
   <data name="FileDenied" xml:space="preserve"><value>Accesso al file negato</value></data>
   <data name="FileNotFound" xml:space="preserve"><value>File non trovato</value></data>
+  <data name="GraphicsConfigureTab" xml:space="preserve"><value>Configura</value></data>
+  <data name="GraphicsComponentsTab" xml:space="preserve"><value>I tuoi componenti</value></data>
   <data name="GraphicsAdvanced" xml:space="preserve"><value>Grafica avanzata</value></data>
   <data name="GameCount" xml:space="preserve"><value>Giochi in libreria: {0}</value></data>
   <data name="GameSaved" xml:space="preserve"><value>Gioco salvato. Lo ritrovi qui anche dopo aver chiuso GamePanel.</value></data>
