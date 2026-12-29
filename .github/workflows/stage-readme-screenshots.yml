@@ -1,0 +1,50 @@
+name: Stage the Italian GamePanel 1.0.0 screenshots
+
+on:
+  push:
+    branches: [codex/readme-screenshot-staging]
+    paths: [.github/workflows/stage-readme-screenshots.yml]
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Stage the original Italian Windows captures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52519345952 --repo "$GITHUB_REPOSITORY" --name GamePanel-interface-preview --dir "$RUNNER_TEMP/gamepanel-captures"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          import shutil
+          import struct
+
+          source = Path(os.environ["RUNNER_TEMP"]) / "gamepanel-captures"
+          target = Path("docs/images")
+          captures = {
+              "00-library.png": "1.0.18.0-it-libreria.png",
+              "00-graphics-navigation-it.png": "1.0.18.0-it-grafica.png",
+              "00-language-settings-it.png": "1.0.18.0-it-impostazioni.png",
+          }
+          for filename, renamed in captures.items():
+              [path] = list(source.rglob(filename))
+              with path.open("rb") as stream:
+                  header = stream.read(24)
+              assert header.startswith(b"\x89PNG\r\n\x1a\n") and header[12:16] == b"IHDR"
+              width, height = struct.unpack(">II", header[16:24])
+              assert width >= 800 and height >= 500
+              shutil.copyfile(path, target / renamed)
+              print(f"{renamed}: {width} x {height}")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/images/1.0.18.0-it-libreria.png docs/images/1.0.18.0-it-grafica.png docs/images/1.0.18.0-it-impostazioni.png
+          git commit -m "Stage the Italian captures from the tested 1.0.0 build"
+          git push origin HEAD:refs/heads/codex/readme-screenshot-staging
