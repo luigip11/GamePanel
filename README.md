@@ -8,7 +8,7 @@ Le funzioni vengono proposte in base al gioco, al renderer e all'hardware rileva
 
 **[Scarica GamePanel dal Microsoft Store](https://apps.microsoft.com/detail/9NP833B30WVB)**
 
-La versione pubblicata è **alpha.17** (pacchetto **1.0.17.0**), per **Windows 11 x64** e con interfaccia italiana. Il candidato **GamePanel 1.0.0** è disponibile su GitHub. Il relativo aggiornamento per il Microsoft Store usa il pacchetto **1.0.18.0**.
+La versione pubblicata è **alpha.17** (pacchetto **1.0.17.0**), per **Windows 11 x64** e con interfaccia italiana. Il candidato **GamePanel 1.0.0** è disponibile su GitHub. Il relativo aggiornamento per il Microsoft Store usa il pacchetto **1.0.19.0**.
 
 Al primo avvio, importa dalla **Libreria** l’eseguibile di un gioco già installato. Giochi, salvataggi e pacchetti Remix non sono inclusi.
 

@@ -39,7 +39,7 @@ internal sealed partial class MainWindow
         SourceInitialized += (_, _) => ApplyDarkTitlebar();
 
         var shell = new Grid();
-        shell.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(220) });
+        shell.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(238) });
         shell.ColumnDefinitions.Add(new ColumnDefinition()); Content = shell;
         var sidebar = new DockPanel { Background = DesignSystem.Sidebar, LastChildFill = true };
         shell.Children.Add(sidebar);
@@ -63,11 +63,18 @@ internal sealed partial class MainWindow
         var libraryLabel = Text("WORKSPACE", 10, Muted, FontWeights.SemiBold); libraryLabel.Margin = new Thickness(12, 0, 0, 12); menu.Children.Add(libraryLabel);
         var advancedMenu = new StackPanel { Margin = new Thickness(14, 0, 0, 0) };
         var advancedLabel = UiLanguage.Text("GraphicsAdvanced");
-        var advancedHeader = new StackPanel { Orientation = Orientation.Horizontal };
+        var advancedHeader = new Grid();
+        advancedHeader.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(28) });
+        advancedHeader.ColumnDefinitions.Add(new ColumnDefinition());
         var advancedIcon = DesignSystem.Icon("settings", Muted, 19);
-        advancedIcon.Margin = new Thickness(0, 0, 9, 0);
+        advancedIcon.HorizontalAlignment = HorizontalAlignment.Left;
+        advancedIcon.VerticalAlignment = VerticalAlignment.Center;
         advancedHeader.Children.Add(advancedIcon);
-        advancedHeader.Children.Add(Text(advancedLabel, 13, Ink, FontWeights.SemiBold));
+        var advancedText = Text(advancedLabel, 13, Ink, FontWeights.SemiBold);
+        advancedText.TextWrapping = TextWrapping.Wrap;
+        advancedText.VerticalAlignment = VerticalAlignment.Center;
+        Grid.SetColumn(advancedText, 1);
+        advancedHeader.Children.Add(advancedText);
         _advancedNavigation = new Expander
         {
             Header = advancedHeader, Foreground = Muted, Content = advancedMenu,
