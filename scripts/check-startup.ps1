@@ -70,7 +70,7 @@ function Find-Element([string]$Id) {
     # Expand only known shell containers requested by a test. Probing for an
     # absent operation (for example after removal) must not change page state.
     $containerId = $null
-    if ($Id -in @('HdrPage', 'HdrOptionsPage', 'ScreenPage', 'BackupsPage', 'DiagnosticsPage')) { $containerId = 'AdvancedNavigation' }
+    if ($Id -in @('DlssPage', 'HdrPage', 'HdrOptionsPage', 'ScreenPage')) { $containerId = 'AdvancedNavigation' }
     elseif ($Id -in @('ExecutablePath', 'AnalyzePath')) { $containerId = 'GamePathExpander' }
     if ($containerId) {
         $containerCondition = [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::AutomationIdProperty, $containerId)
@@ -117,8 +117,30 @@ try {
     Wait-Until { (Find-Element 'ImportUserData').Current.Name -eq 'Import a data archive' } 'onboarding opens archive import'
     Invoke-Button 'SettingsPage'
     Wait-Until { $null -ne (Find-Element 'InterfaceLanguage') } 'language selector'
+    $advanced = Find-Element 'AdvancedNavigation'
+    if ($advanced.Current.Name -ne 'Advanced graphics') { throw 'Advanced graphics label is missing.' }
+    $disclosure = $advanced.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern)
+    if ($disclosure.Current.ExpandCollapseState -ne [Windows.Automation.ExpandCollapseState]::Collapsed) { throw 'Advanced graphics should start collapsed.' }
+    foreach ($entry in @('BackupsPage', 'DiagnosticsPage', 'SettingsPage')) {
+        $item = Find-Element $entry
+        if ($null -eq $item -or $item.Current.IsOffscreen) { throw "Top-level navigation entry not visible: $entry" }
+    }
+    $disclosure.Expand()
+    if ((Find-Element 'HdrOptionsPage').Current.Name -ne 'HDR') { throw 'HDR navigation label is incorrect.' }
+    foreach ($entry in @('LibraryPage', 'OverviewPage', 'AssetsPage', 'DlssPage', 'HdrPage', 'HdrOptionsPage', 'ScreenPage', 'BackupsPage', 'DiagnosticsPage', 'SettingsPage')) {
+        Invoke-Button $entry
+        $expected = $entry -in @('OverviewPage', 'AssetsPage')
+        Wait-Until {
+            $expander = Find-Element 'GamePathExpander'
+            ($null -ne $expander -and -not $expander.Current.IsOffscreen) -eq $expected
+        } "executable control visibility on $entry"
+    }
+    Write-Host 'PASS advanced graphics navigation and page-specific executable controls'
     if ($PreviewDirectory) {
         [GamePanelCapture]::Save($process.MainWindowHandle, [IO.Path]::GetFullPath((Join-Path $PreviewDirectory '00-language-settings.png')))
+        Invoke-Button 'AssetsPage'
+        Wait-Until { $null -ne (Find-Element 'GamePathExpander') } 'graphics navigation preview'
+        [GamePanelCapture]::Save($process.MainWindowHandle, [IO.Path]::GetFullPath((Join-Path $PreviewDirectory '00-graphics-navigation.png')))
         Invoke-Button 'LibraryPage'
         Wait-Until { $null -ne (Find-Element 'RestoreExistingLibrary') } 'English onboarding preview'
         [GamePanelCapture]::Save($process.MainWindowHandle, [IO.Path]::GetFullPath((Join-Path $PreviewDirectory '00-library-en.png')))
@@ -298,6 +320,7 @@ try {
         $profileBackupStore = Join-Path $fixtureData "Backups/$profileKey"
         $profileStore = Join-Path $fixtureData "Profiles/$folderKey"
         if ((Test-Path -LiteralPath $profileBackupStore) -or (Test-Path -LiteralPath $profileStore)) { throw 'Unexpected existing profile fixture state.' }
+        Invoke-Button 'OverviewPage'
         (Find-Element 'ExecutablePath').GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).SetValue($profileExe)
         Invoke-Button 'AnalyzePath'
         Wait-Until { (Find-Element 'OperationStatus').Current.Name -like 'Analisi completata*' } 'x86 DX9 fixture analysis'
@@ -372,6 +395,7 @@ try {
         $renderProcess.Dispose(); $renderProcess = $null
         # Runtime may rewrite its INI/preset. Re-analyze and verify that modified
         # configs are preserved during removal, never forcibly overwritten.
+        Invoke-Button 'OverviewPage'
         Invoke-Button 'AnalyzePath'
         Wait-Until { (Find-Element 'OperationStatus').Current.Name -like 'Analisi completata*' } 'post-render analysis'
         Invoke-Button 'HdrPage'

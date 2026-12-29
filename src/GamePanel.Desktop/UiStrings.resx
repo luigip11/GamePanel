@@ -39,6 +39,7 @@ Percorso inserito:
   <data name="ExportReport" xml:space="preserve"><value>Esporta analisi</value></data>
   <data name="FileDenied" xml:space="preserve"><value>Accesso al file negato</value></data>
   <data name="FileNotFound" xml:space="preserve"><value>File non trovato</value></data>
+  <data name="GraphicsAdvanced" xml:space="preserve"><value>Grafica avanzata</value></data>
   <data name="GameCount" xml:space="preserve"><value>Giochi in libreria: {0}</value></data>
   <data name="GameSaved" xml:space="preserve"><value>Gioco salvato. Lo ritrovi qui anche dopo aver chiuso GamePanel.</value></data>
   <data name="ImportData" xml:space="preserve"><value>Importa archivio dati</value></data>
@@ -78,7 +79,7 @@ Percorso inserito:
   <data name="PageDisplay" xml:space="preserve"><value>Schermo</value></data>
   <data name="PageGame" xml:space="preserve"><value>Gioco</value></data>
   <data name="PageGraphics" xml:space="preserve"><value>Grafica</value></data>
-  <data name="PageHdr" xml:space="preserve"><value>HDR e schermo</value></data>
+  <data name="PageHdr" xml:space="preserve"><value>HDR</value></data>
   <data name="PageLibrary" xml:space="preserve"><value>Libreria</value></data>
   <data name="PageSettings" xml:space="preserve"><value>Impostazioni</value></data>
   <data name="PasteExe" xml:space="preserve"><value>Incolla un percorso, anche tra virgolette, oppure trascina l'EXE.</value></data>
@@ -100,7 +101,6 @@ Percorso inserito:
   <data name="Rename" xml:space="preserve"><value>Rinomina</value></data>
   <data name="RestoreLibrary" xml:space="preserve"><value>Recupera una libreria esistente</value></data>
   <data name="SavedGames" xml:space="preserve"><value>I giochi importati restano salvati su questo account Windows.</value></data>
-  <data name="SavedProfiles" xml:space="preserve"><value>Giochi e profili salvati.</value></data>
   <data name="SearchLibrary" xml:space="preserve"><value>CERCA NELLA LIBRERIA</value></data>
   <data name="SearchLibraryHint" xml:space="preserve"><value>Cerca giochi per nome o percorso</value></data>
   <data name="SelectExeHint" xml:space="preserve"><value>Seleziona l'eseguibile del gioco</value></data>

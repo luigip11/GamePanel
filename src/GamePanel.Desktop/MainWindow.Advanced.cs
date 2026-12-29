@@ -8,7 +8,7 @@ namespace GamePanel.Desktop;
 
 internal sealed partial class MainWindow
 {
-    private static void StyleAdvanced(Expander expander, bool roomy = false)
+    private static void StyleAdvanced(Expander expander, bool roomy = false, bool sidebar = false)
     {
         var template = new ControlTemplate(typeof(Expander));
         var stack = new FrameworkElementFactory(typeof(StackPanel));
@@ -37,6 +37,11 @@ internal sealed partial class MainWindow
         arrow.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Left);
         arrow.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
         arrow.SetValue(UIElement.RenderTransformOriginProperty, new Point(0.5, 0.5));
+        if (sidebar)
+        {
+            arrowSlot.SetValue(DockPanel.DockProperty, Dock.Right);
+            arrowSlot.SetValue(FrameworkElement.WidthProperty, 15d);
+        }
         arrowSlot.AppendChild(arrow); row.AppendChild(arrowSlot);
         var header = new FrameworkElementFactory(typeof(ContentPresenter)); header.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center); row.AppendChild(header);
         border.AppendChild(row); buttonTemplate.VisualTree = border;

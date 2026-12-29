@@ -92,7 +92,7 @@ internal sealed partial class MainWindow : Window
                 await InspectAsync(paths[0]);
         };
         InitializeDataProtection();
-        Loaded += (_, _) => { InitializeDisplays(); if (_page is not (5 or 9)) _path.Focus(); };
+        Loaded += (_, _) => { InitializeDisplays(); if (_page is 0 or 7) _path.Focus(); };
         Render();
     }
 
@@ -171,7 +171,10 @@ internal sealed partial class MainWindow : Window
         _gameContext.Text = GameName();
         _inputHint.Visibility = _path.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         _content.Children.Clear();
-        _gamePathExpander.Visibility = _page is 5 or 9 ? Visibility.Collapsed : Visibility.Visible;
+        _gamePathExpander.Visibility = _page is 0 or 7 ? Visibility.Visible : Visibility.Collapsed;
+        if (_page != _lastRenderedPage && IsAdvancedGraphicsPage(_page))
+            _advancedNavigation.IsExpanded = true;
+        _lastRenderedPage = _page;
         if (_hadAnalyzedGame != (_report is not null)) { _hadAnalyzedGame = _report is not null; _gamePathExpander.IsExpanded = !_hadAnalyzedGame; }
         foreach (var (i, navigation) in _navigation)
         {

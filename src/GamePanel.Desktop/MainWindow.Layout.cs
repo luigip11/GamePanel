@@ -16,9 +16,11 @@ internal sealed partial class MainWindow
     private ScrollViewer _pageScroll = null!;
     private StackPanel _importFields = null!;
     private Expander _gamePathExpander = null!;
+    private Expander _advancedNavigation = null!;
+    private int _lastRenderedPage = -1;
     private bool _hadAnalyzedGame;
     private static readonly string[] PageTitles = [UiLanguage.Text("PageGame"), "DLSS", "ReShade / SDR", UiLanguage.Text("PageBackups"), UiLanguage.Text("PageDiagnostics"), UiLanguage.Text("PageLibrary"), UiLanguage.Text("PageDisplay"), UiLanguage.Text("PageGraphics"), UiLanguage.Text("PageHdr"), UiLanguage.Text("PageSettings")];
-    private static readonly string[] PageIcons = ["game", "chip", "sun", "shield", "scan", "folder", "screen", "texture", "sun", "chip"];
+    private static readonly string[] PageIcons = ["game", "chip", "palette", "shield", "scan", "folder", "screen", "texture", "sun", "settings"];
 
     private void BuildShell()
     {
@@ -59,14 +61,28 @@ internal sealed partial class MainWindow
         brand.Children.Add(brandRow);
         brand.Children.Add(Text(UiLanguage.Text("BrandTag"), 9, Muted)); menu.Children.Add(brand);
         var libraryLabel = Text("WORKSPACE", 10, Muted, FontWeights.SemiBold); libraryLabel.Margin = new Thickness(12, 0, 0, 12); menu.Children.Add(libraryLabel);
-        var advancedMenu = new StackPanel();
-        var advancedNav = new Expander { Header = UiLanguage.Text("Advanced"), Foreground = Muted, Content = advancedMenu, Margin = new Thickness(0, 10, 0, 0) };
-        System.Windows.Automation.AutomationProperties.SetAutomationId(advancedNav, "AdvancedNavigation");
-        foreach (var i in new[] { 5, 0, 7, 1, 9, 2, 8, 6, 3, 4 })
+        var advancedMenu = new StackPanel { Margin = new Thickness(14, 0, 0, 0) };
+        var advancedLabel = UiLanguage.Text("GraphicsAdvanced");
+        var advancedHeader = new StackPanel { Orientation = Orientation.Horizontal };
+        var advancedIcon = DesignSystem.Icon("settings", Muted, 19);
+        advancedIcon.Margin = new Thickness(0, 0, 9, 0);
+        advancedHeader.Children.Add(advancedIcon);
+        advancedHeader.Children.Add(Text(advancedLabel, 13, Ink, FontWeights.SemiBold));
+        _advancedNavigation = new Expander
+        {
+            Header = advancedHeader, Foreground = Muted, Content = advancedMenu,
+            Margin = new Thickness(0, 2, 0, 7)
+        };
+        System.Windows.Automation.AutomationProperties.SetAutomationId(_advancedNavigation, "AdvancedNavigation");
+        System.Windows.Automation.AutomationProperties.SetName(_advancedNavigation, advancedLabel);
+        StyleAdvanced(_advancedNavigation, sidebar: true);
+
+        foreach (var i in new[] { 5, 0, 7, 1, 2, 8, 6, 3, 4, 9 })
         {
             var page = i;
             var nav = Button("", (_, _) => { _page = page; Render(); _pageScroll.ScrollToTop(); });
-            nav.Content = NavigationContent(i, i == 0);
+            nav.Content = NavigationContent(i, i == _page);
+            System.Windows.Automation.AutomationProperties.SetName(nav, PageTitles[i]);
             nav.Margin = new Thickness(0, 0, 0, 5); nav.Padding = new Thickness(12, 10, 12, 10);
             nav.HorizontalContentAlignment = HorizontalAlignment.Stretch;
             if (i == 3) System.Windows.Automation.AutomationProperties.SetAutomationId(nav, "BackupsPage");
@@ -80,12 +96,13 @@ internal sealed partial class MainWindow
             if (i == 4) System.Windows.Automation.AutomationProperties.SetAutomationId(nav, "DiagnosticsPage");
             if (i == 9) System.Windows.Automation.AutomationProperties.SetAutomationId(nav, "SettingsPage");
             _navigation.Add(i, nav);
-            if (i is 5 or 0 or 7 or 1 or 9) menu.Children.Add(nav); else advancedMenu.Children.Add(nav);
+            if (IsAdvancedGraphicsPage(i))
+            {
+                if (i == 1) menu.Children.Add(_advancedNavigation);
+                advancedMenu.Children.Add(nav);
+            }
+            else menu.Children.Add(nav);
         }
-        StyleAdvanced(advancedNav);
-        menu.Children.Add(advancedNav);
-        menu.Children.Add(new Border { Height = 1, Background = DesignSystem.Line, Margin = new Thickness(12, 12, 12, 12) });
-        var note = Text(UiLanguage.Text("SavedProfiles"), 11, Muted); note.Margin = new Thickness(12, 0, 12, 0); note.LineHeight = 16; menu.Children.Add(note);
         sidebar.Children.Add(new ScrollViewer { Content = menu, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
 
         var main = new DockPanel(); Grid.SetColumn(main, 1); shell.Children.Add(main);
@@ -155,11 +172,13 @@ internal sealed partial class MainWindow
         main.Children.Add(_pageScroll);
     }
 
+    private static bool IsAdvancedGraphicsPage(int page) => page is 1 or 2 or 8 or 6;
+
     private static FrameworkElement NavigationContent(int page, bool active)
     {
         var row = new Grid(); row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(28) }); row.ColumnDefinitions.Add(new ColumnDefinition()); row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         row.Children.Add(DesignSystem.Icon(PageIcons[page], active ? Accent : Muted, 19));
-        var label = Text(page == 2 ? "ReShade / SDR" : page == 6 ? UiLanguage.Text("PageDisplay") : PageTitles[page], 13, active ? Ink : Muted, active ? FontWeights.SemiBold : FontWeights.Normal); label.VerticalAlignment = VerticalAlignment.Center; Grid.SetColumn(label, 1); row.Children.Add(label);
+        var label = Text(PageTitles[page], 13, active ? Ink : Muted, active ? FontWeights.SemiBold : FontWeights.Normal); label.VerticalAlignment = VerticalAlignment.Center; Grid.SetColumn(label, 1); row.Children.Add(label);
 
         return row;
     }
