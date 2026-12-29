@@ -168,6 +168,11 @@ try {
         Invoke-Button 'SettingsPage'
         Wait-Until { $null -ne (Find-Element 'InterfaceLanguage') } 'Italian settings preview'
         [GamePanelCapture]::Save($process.MainWindowHandle, [IO.Path]::GetFullPath((Join-Path $PreviewDirectory '00-language-settings-it.png')))
+        Invoke-Button 'AssetsPage'
+        $graphicsNav = Find-Element 'AdvancedNavigation'
+        $graphicsNav.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern).Expand()
+        Wait-Until { $null -ne (Find-Element 'HdrOptionsPage') } 'Italian advanced graphics preview'
+        [GamePanelCapture]::Save($process.MainWindowHandle, [IO.Path]::GetFullPath((Join-Path $PreviewDirectory '00-graphics-navigation-it.png')))
         Invoke-Button 'LibraryPage'
         Wait-Until { (Find-Element 'ImportLibraryGame').Current.Name -eq 'Importa gioco' } 'Italian onboarding from published resources'
     }

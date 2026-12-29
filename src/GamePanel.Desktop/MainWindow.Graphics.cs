@@ -61,7 +61,7 @@ internal sealed partial class MainWindow
         if (SelectedIsRemix) lines.Add(UiLanguage.Text("GraphicsRtxRemixDetectedOpen"));
         if (_fxState?.State?.Installed == true) lines.Add(UiLanguage.Text("GraphicsImageAndFiltersManaged"));
         if (_screenState?.State?.Installed == true) lines.Add(UiLanguage.Text("GraphicsDisplayManagedWidescreenFix"));
-        if (_resolutionState is not null) lines.Add($"Risoluzione · {_resolutionState.Options.Width} × {_resolutionState.Options.Height} · profilo del gioco salvato nella pagina Schermo.");
+        if (_resolutionState is not null) lines.Add(UiLanguage.Format("ResolutionProfileSummary", _resolutionState.Options.Width, _resolutionState.Options.Height));
         if (_resolutionPending) lines.Add(UiLanguage.Text("GraphicsResolutionResumeTheOperation"));
         if (_resolutionReadError is not null) lines.Add(UiLanguage.Text("GraphicsResolutionCheckTheStatus"));
         if (_directXState?.Installed == true) lines.Add(UiLanguage.Text("GraphicsTexturesManagedDirectxComponent"));

@@ -242,7 +242,7 @@ internal sealed partial class MainWindow
         var summary = Text(UiLanguage.Format("AssetsAdditionsAddedReplacementsReplaced", additions, replacements, removals), 13, Ink, FontWeights.SemiBold);
         summary.Margin = new Thickness(0, 14, 0, 8); body.Children.Add(summary);
         var changes = Text(plan.Changes.Count == 0 ? UiLanguage.Text("AssetsTheFilesAlreadyMatch")
-            : string.Join("\n", plan.Changes.Select(c => $"{(c.AfterSha256 is null ? "Rimuovi / ripristina" : c.BeforeSha256 is null ? "Aggiungi" : "Sostituisci")} · {c.Path}")), 12, Muted);
+            : string.Join("\n", plan.Changes.Select(c => $"{(c.AfterSha256 is null ? UiLanguage.Text("AssetsRemoveOrRestore") : c.BeforeSha256 is null ? UiLanguage.Text("AssetsAddFile") : UiLanguage.Text("AssetsReplaceFile"))} · {c.Path}")), 12, Muted);
         changes.LineHeight = 20;
         var scroll = new ScrollViewer { Content = changes, MaxHeight = 220, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
         System.Windows.Automation.AutomationProperties.SetAutomationId(scroll, "AssetPlanFiles"); body.Children.Add(scroll);

@@ -75,8 +75,8 @@ internal sealed partial class MainWindow
                 + (detected is not null && e.Width == detected.TargetWidth && e.Height == detected.TargetHeight ? UiLanguage.Text("ScreenMatchesTheSelectedDisplay") : UiLanguage.Text("ScreenCompareTheVideoMenu"))
                 + (e.ShaderCompiled ? UiLanguage.Text("ScreenGamepanelShaderCompiled") : UiLanguage.Text("ScreenTheLogDoesNot")));
         }
-        Details(UiLanguage.Text("ScreenCompatibilityAndExistingFiles"), "Il pacchetto originale proviene dal repository ufficiale ThirteenAG, con dimensione e SHA-256 fissati. Il fix usa un ASI loader separato da ReShade. DLL dinput8/version/winmm/dsound preesistenti, cartelle scripts con mod o wrapper sconosciuti bloccano l'installazione. La build reale di speed2.exe va collaudata: il fix modifica il gioco in memoria e non riscrive l'EXE. La combinazione ReShade + fix non è ancora collaudata sul tuo PC.");
-        Details(UiLanguage.Text("ScreenFilesAffectedByThe"), "Si installano quattro file: dinput8.dll, scripts/NFSUnderground2.WidescreenFix.asi, il relativo .dat e .ini. La configurazione abilita correzioni HUD/FOV e nasconde il bordo di 1 pixel legato a MSAA. Le opzioni per lettore ottico, salvataggi/registro, camera e controller sono disabilitate. Non sono inclusi texture pack, modelli nuovi, ray tracing, DLSS o HDR. La firma di GamePanel e la fiducia Windows dei componenti rimangono da risolvere.");
+        Details(UiLanguage.Text("ScreenCompatibilityAndExistingFiles"), UiLanguage.Text("WidescreenFixSourceAndCompatibility"));
+        Details(UiLanguage.Text("ScreenFilesAffectedByThe"), UiLanguage.Text("WidescreenFixFilesAndSettings"));
     }
     private async Task PrepareScreenAsync(bool remove)
     {

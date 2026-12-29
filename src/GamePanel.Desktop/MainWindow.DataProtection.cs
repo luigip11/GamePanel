@@ -84,7 +84,7 @@ internal sealed partial class MainWindow
         try
         {
             var result = UserDataProtection.Preserve(token, progress);
-            return $"Copia esterna aggiornata e verificata: {result.Files} file.";
+            return UiLanguage.Format("ExternalCopyVerified", result.Files);
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or OperationCanceledException)
         { _externalCopyFailed = true; return UiLanguage.Text("DataProtectionWarningInternalDataWas") + e.Message; }
@@ -117,7 +117,7 @@ internal sealed partial class MainWindow
         try { UserDataArchive.ValidateExternalPath(GamePanelPaths.Root, dialog.FileName, durable: true); }
         catch (Exception e) when (e is IOException or InvalidDataException or ArgumentException) { MessageBox.Show(this, e.Message, UiLanguage.Text("DataProtectionGamepanelExport")); return; }
         await RunBackupTaskAsync((token, progress) => UserDataArchive.Export(GamePanelPaths.Root, dialog.FileName, true, token, progress),
-            result => _dataTransferMessage = $"Archivio esterno verificato: {result.Files} file · {result.Bytes / (1024d * 1024):F1} MiB. Puoi conservarlo per una reinstallazione.\n" + dialog.FileName,
+            result => _dataTransferMessage = UiLanguage.Format("ExternalArchiveVerified", result.Files, result.Bytes / (1024d * 1024)) + dialog.FileName,
             UiLanguage.Text("DataProtectionExportingGamepanelData"));
     }
 
@@ -151,7 +151,7 @@ internal sealed partial class MainWindow
     private void FinishUserDataImport(UserDataTransferResult result, string protection)
     {
         _report = null; _path.Text = ""; _snapshots = []; _backupForPath = null; _selectedBackup = null;
-        LoadLibrary(); _dataTransferMessage = $"Importazione verificata: {result.Files} file. I percorsi dei giochi sono quelli originali: ricollegali dalla libreria se sono cambiati. " + protection;
+        LoadLibrary(); _dataTransferMessage = UiLanguage.Format("ArchiveImportVerified", result.Files) + protection;
     }
 
     private void InitializeDataProtection()

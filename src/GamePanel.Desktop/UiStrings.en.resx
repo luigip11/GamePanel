@@ -1027,4 +1027,20 @@ The app and user data were kept.</value></data>
   <data name="UpdatesUpdateCouldNotBe" xml:space="preserve"><value>Update could not be applied</value></data>
   <data name="UpdatesYourAppIsUp" xml:space="preserve"><value>Your app is up to date.</value></data>
   <data name="UxGithubProfile" xml:space="preserve"><value>GitHub profile</value></data>
+  <data name="ResolutionProfileSummary" xml:space="preserve"><value>Resolution · {0} × {1} · profile saved on the Display page.</value></data>
+  <data name="ExternalCopyVerified" xml:space="preserve"><value>External copy updated and verified: {0} files.</value></data>
+  <data name="ExternalArchiveVerified" xml:space="preserve"><value>External archive verified: {0} files · {1:F1} MiB. Keep it for a future reinstall.
+</value></data>
+  <data name="ArchiveImportVerified" xml:space="preserve"><value>Import verified: {0} files. Game paths were retained. Relink them from the Library if they have moved. </value></data>
+  <data name="ConfirmDeleteBackup" xml:space="preserve"><value>Delete the backup from {0:dd MMM yyyy · HH:mm}?
+
+This permanently removes the restore point. Your game files will be kept.</value></data>
+  <data name="HdrSupported" xml:space="preserve"><value>supported</value></data>
+  <data name="HdrStatusOn" xml:space="preserve"><value>on</value></data>
+  <data name="HdrStatusOff" xml:space="preserve"><value>off</value></data>
+  <data name="AssetsRemoveOrRestore" xml:space="preserve"><value>Remove or restore</value></data>
+  <data name="AssetsAddFile" xml:space="preserve"><value>Add</value></data>
+  <data name="AssetsReplaceFile" xml:space="preserve"><value>Replace</value></data>
+  <data name="WidescreenFixSourceAndCompatibility" xml:space="preserve"><value>The original package comes from ThirteenAG’s official repository and is verified against the expected size and hash. Existing loaders and unknown wrappers can block installation. Test the actual game build and any combination with ReShade.</value></data>
+  <data name="WidescreenFixFilesAndSettings" xml:space="preserve"><value>The fix installs dinput8.dll and the Widescreen Fix ASI, DAT, and INI. The configuration enables HUD and field-of-view fixes and hides the one-pixel MSAA border. Optical-drive, save-path, camera, and controller changes stay disabled.</value></data>
 </root>

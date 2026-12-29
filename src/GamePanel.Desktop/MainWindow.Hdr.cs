@@ -34,7 +34,7 @@ internal sealed partial class MainWindow
         body.Children.Add(DesignSystem.Chip(UiLanguage.Text("HdrWindowsDetectionReadOnly"), Accent));
         var title = Text(display?.Name ?? UiLanguage.Text("HdrNoDisplaySelected"), 22, Ink, FontWeights.SemiBold); title.Margin = new Thickness(0, 12, 0, 12); body.Children.Add(title);
         var status = Text(state is null ? UiLanguage.Text("HdrAdvancedColorStatusIs")
-            : UiLanguage.Text("HdrAdvancedColor") + (state.Supported ? "supportato" : UiLanguage.Text("HdrUnreported")) + " · " + (state.Enabled ? "attivo" : "disattivato")
+            : UiLanguage.Text("HdrAdvancedColor") + (state.Supported ? UiLanguage.Text("HdrSupported") : UiLanguage.Text("HdrUnreported")) + " · " + (state.Enabled ? UiLanguage.Text("HdrStatusOn") : UiLanguage.Text("HdrStatusOff"))
                 + (state.BitsPerChannel > 0 ? $" · {state.BitsPerChannel} bit per canale" : ""), 13, Muted);
         System.Windows.Automation.AutomationProperties.SetAutomationId(status, "HdrDisplayStatus"); body.Children.Add(status);
         body.Children.Add(Text(UiLanguage.Text("HdrAdvancedColorStatusAlone"), 12, Muted));

@@ -49,7 +49,7 @@ internal sealed partial class MainWindow
     private async Task DeleteBackupAsync(BackupSummary snapshot)
     {
         if (_busy || _backupForPath is not { } path) return;
-        if (MessageBox.Show(this, $"Eliminare il backup del {snapshot.CreatedAt.LocalDateTime:dd MMM yyyy · HH:mm}?\n\nViene eliminata soltanto questa copia di ripristino. I file del gioco restano conservati. L'operazione non è annullabile.", UiLanguage.Text("BackupPresentationDeleteRestorePoint"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+        if (MessageBox.Show(this, UiLanguage.Format("ConfirmDeleteBackup", snapshot.CreatedAt.LocalDateTime), UiLanguage.Text("BackupPresentationDeleteRestorePoint"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
         await RunBackupTaskAsync((_, _) => { _backups.Delete(path, snapshot.Id); return _backups.List(path); }, snapshots =>
         { _snapshots = snapshots; if (_selectedBackup == snapshot.Id) _selectedBackup = snapshots.FirstOrDefault()?.Id; _restorePlan = null; _backupMessage = UiLanguage.Text("BackupPresentationRestorePointDeletedYour"); }, UiLanguage.Text("BackupPresentationDeletingTheSelectedBackup"));
     }

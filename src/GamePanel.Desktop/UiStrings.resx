@@ -1027,4 +1027,20 @@ L'app e i dati utente non sono stati sostituiti.</value></data>
   <data name="UpdatesUpdateCouldNotBe" xml:space="preserve"><value>Aggiornamento non applicato</value></data>
   <data name="UpdatesYourAppIsUp" xml:space="preserve"><value>Software già aggiornato.</value></data>
   <data name="UxGithubProfile" xml:space="preserve"><value>Profilo GitHub</value></data>
+  <data name="ResolutionProfileSummary" xml:space="preserve"><value>Risoluzione · {0} × {1} · profilo del gioco salvato nella pagina Schermo.</value></data>
+  <data name="ExternalCopyVerified" xml:space="preserve"><value>Copia esterna aggiornata e verificata: {0} file.</value></data>
+  <data name="ExternalArchiveVerified" xml:space="preserve"><value>Archivio esterno verificato: {0} file · {1:F1} MiB. Puoi conservarlo per una reinstallazione.
+</value></data>
+  <data name="ArchiveImportVerified" xml:space="preserve"><value>Importazione verificata: {0} file. I percorsi dei giochi sono quelli originali: ricollegali dalla libreria se sono cambiati. </value></data>
+  <data name="ConfirmDeleteBackup" xml:space="preserve"><value>Eliminare il backup del {0:dd MMM yyyy · HH:mm}?
+
+Viene eliminata soltanto questa copia di ripristino. I file del gioco restano conservati. L'operazione non è annullabile.</value></data>
+  <data name="HdrSupported" xml:space="preserve"><value>supportato</value></data>
+  <data name="HdrStatusOn" xml:space="preserve"><value>attivo</value></data>
+  <data name="HdrStatusOff" xml:space="preserve"><value>disattivato</value></data>
+  <data name="AssetsRemoveOrRestore" xml:space="preserve"><value>Rimuovi / ripristina</value></data>
+  <data name="AssetsAddFile" xml:space="preserve"><value>Aggiungi</value></data>
+  <data name="AssetsReplaceFile" xml:space="preserve"><value>Sostituisci</value></data>
+  <data name="WidescreenFixSourceAndCompatibility" xml:space="preserve"><value>Il pacchetto originale proviene dal repository ufficiale ThirteenAG, con dimensione e SHA-256 fissati. Il fix usa un ASI loader separato da ReShade. DLL dinput8/version/winmm/dsound preesistenti, cartelle scripts con mod o wrapper sconosciuti bloccano l'installazione. La build reale di speed2.exe va collaudata: il fix modifica il gioco in memoria e non riscrive l'EXE. La combinazione ReShade + fix non è ancora collaudata sul tuo PC.</value></data>
+  <data name="WidescreenFixFilesAndSettings" xml:space="preserve"><value>Si installano quattro file: dinput8.dll, scripts/NFSUnderground2.WidescreenFix.asi, il relativo .dat e .ini. La configurazione abilita correzioni HUD/FOV e nasconde il bordo di 1 pixel legato a MSAA. Le opzioni per lettore ottico, salvataggi/registro, camera e controller sono disabilitate. Non sono inclusi texture pack, modelli nuovi, ray tracing, DLSS o HDR. La firma di GamePanel e la fiducia Windows dei componenti rimangono da risolvere.</value></data>
 </root>
