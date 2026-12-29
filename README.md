@@ -8,7 +8,7 @@ Le funzioni vengono proposte in base al gioco, al renderer e all'hardware rileva
 
 **[Scarica GamePanel dal Microsoft Store](https://apps.microsoft.com/detail/9NP833B30WVB)**
 
-La versione pubblicata è **alpha.17** (pacchetto **1.0.17.0**), per **Windows 11 x64** e con interfaccia italiana. Le modifiche descritte nel changelog sono disponibili nella build di anteprima GitHub.
+La versione pubblicata è **alpha.17** (pacchetto **1.0.17.0**), per **Windows 11 x64** e con interfaccia italiana. Il candidato **GamePanel 1.0.0** è disponibile su GitHub. Il relativo aggiornamento per il Microsoft Store usa il pacchetto **1.0.18.0**.
 
 Al primo avvio, importa dalla **Libreria** l’eseguibile di un gioco già installato. Giochi, salvataggi e pacchetti Remix non sono inclusi.
 
@@ -17,7 +17,7 @@ Per recuperare libreria e backup da una precedente installazione, segui la [guid
 <details>
 <summary>Build portabile di anteprima</summary>
 
-[Scarica la build Windows x64 con le modifiche della PR #9](https://github.com/luigip11/GamePanel/actions/runs/52512417709/artifacts/18140468113). L’artifact richiede l’accesso a GitHub e ha una scadenza indicata nella pagina di download. Estrai lo ZIP in una cartella nuova e apri **GamePanel.exe**. Il runtime è incluso.
+[Scarica GamePanel 1.0.0 per Windows x64](https://github.com/luigip11/GamePanel/actions/runs/52519345952/artifacts/18144885601). L’artifact richiede l’accesso a GitHub e ha una scadenza indicata nella pagina di download. Estrai lo ZIP in una cartella nuova e apri **GamePanel.exe**. Il runtime è incluso.
 
 </details>
 
@@ -30,18 +30,20 @@ Per recuperare libreria e backup da una precedente installazione, segui la [guid
 
 ## Schermate
 
-Catture dell’app Windows con dati dimostrativi.
+**GamePanel 1.0.0 · pacchetto Microsoft Store 1.0.18.0**
 
-**Primo avvio in inglese**
+Schermate della build finale in italiano, con dati dimostrativi.
 
-![Libreria vuota con le azioni per importare un gioco e recuperare una libreria](docs/images/preview-library-en.png)
+**Libreria al primo avvio**
+
+![Libreria italiana con le azioni per importare un gioco e recuperare una libreria](docs/images/1.0.18.0-it-libreria.png)
 
 **Menu Grafica avanzata**
 
-![Menu Grafica avanzata aperto e controllo dell’eseguibile nella pagina Grafica](docs/images/preview-graphics-navigation.png)
+![Menu Grafica avanzata in italiano con DLSS, ReShade / SDR, HDR e Schermo](docs/images/1.0.18.0-it-grafica.png)
 
 **Impostazioni della lingua**
 
-![Pagina Impostazioni con il selettore della lingua](docs/images/preview-language-settings.png)
+![Pagina Impostazioni in italiano con il selettore della lingua](docs/images/1.0.18.0-it-impostazioni.png)
 
-Sono passati il [collaudo Windows portabile](https://github.com/luigip11/GamePanel/actions/runs/52512417709) e la [verifica di installazione MSIX](https://github.com/luigip11/GamePanel/actions/runs/52512417459). Le anteprime qui sotto e la build portabile collegata sono della PR #9. Il candidato della 1.0.0 usa il pacchetto Store 1.0.18.0.
+La 1.0.0 ha superato il [collaudo Windows portabile](https://github.com/luigip11/GamePanel/actions/runs/52519345952) e la [verifica di installazione e aggiornamento MSIX](https://github.com/luigip11/GamePanel/actions/runs/52519345894).
