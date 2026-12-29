@@ -30,31 +30,31 @@ internal sealed partial class MainWindow
             artwork.Children.Add(new Image { Source = image, Stretch = Stretch.UniformToFill, Opacity = .2 });
             artwork.Children.Add(new Image { Source = image, Stretch = Stretch.Uniform, Margin = new Thickness(8) });
         }
-        var cover = Button("Copertina", (_, _) => { }); cover.Padding = new Thickness(9, 6, 9, 6); cover.FontSize = 10;
+        var cover = Button(UiLanguage.Text("CoversCover"), (_, _) => { }); cover.Padding = new Thickness(9, 6, 9, 6); cover.FontSize = 10;
         var content = new StackPanel { Orientation = Orientation.Horizontal }; content.Children.Add(DesignSystem.Icon("image", Accent, 14));
-        var label = Text("Copertina", 10, Ink, FontWeights.SemiBold); label.Margin = new Thickness(6, 0, 0, 0); content.Children.Add(label); cover.Content = content;
-        System.Windows.Automation.AutomationProperties.SetName(cover, "Copertina del gioco");
+        var label = Text(UiLanguage.Text("CoversCover"), 10, Ink, FontWeights.SemiBold); label.Margin = new Thickness(6, 0, 0, 0); content.Children.Add(label); cover.Content = content;
+        System.Windows.Automation.AutomationProperties.SetName(cover, UiLanguage.Text("CoversGameCover"));
         System.Windows.Automation.AutomationProperties.SetAutomationId(cover, "LibraryCover-" + game.Id);
         cover.IsEnabled = !_busy; cover.HorizontalAlignment = HorizontalAlignment.Right; cover.VerticalAlignment = VerticalAlignment.Bottom;
-        cover.Margin = new Thickness(10); cover.Background = DesignSystem.Color("#14251F"); cover.ToolTip = "Scegli un’immagine locale oppure cerca online per titolo.";
+        cover.Margin = new Thickness(10); cover.Background = DesignSystem.Color("#14251F"); cover.ToolTip = UiLanguage.Text("CoversChooseALocalImage");
         var menu = new ContextMenu();
-        var online = new MenuItem { Header = "Cerca automaticamente online…" }; online.Click += (_, _) => SearchLibraryCover(game); menu.Items.Add(online);
+        var online = new MenuItem { Header = UiLanguage.Text("CoversSearchOnline") }; online.Click += (_, _) => SearchLibraryCover(game); menu.Items.Add(online);
         var attribution = GameCoverStore.Source(game.Id);
         if (attribution is not null)
         {
-            var source = new MenuItem { Header = "Fonte: Wikipedia" };
+            var source = new MenuItem { Header = UiLanguage.Text("CoversSourceWikipedia") };
             source.Click += (_, _) =>
             {
                 try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(attribution.AbsoluteUri) { UseShellExecute = true }); }
-                catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { MessageBox.Show(this, e.Message, "Fonte non aperta"); }
+                catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { MessageBox.Show(this, e.Message, UiLanguage.Text("CoversCouldNotOpenSource")); }
             }; menu.Items.Add(source);
         }
-        var choose = new MenuItem { Header = "Scegli immagine locale…" };
+        var choose = new MenuItem { Header = UiLanguage.Text("CoversChooseLocalImage") };
         choose.Click += (_, _) => ChooseLibraryCover(game); menu.Items.Add(choose);
-        var remove = new MenuItem { Header = "Rimuovi copertina", IsEnabled = image is not null };
+        var remove = new MenuItem { Header = UiLanguage.Text("CoversRemoveCover"), IsEnabled = image is not null };
         remove.Click += (_, _) =>
         {
-            try { GameCoverStore.Remove(game.Id); _coverImages.Remove(game.Id); _libraryMessage = "Copertina rimossa. I file del gioco restano conservati."; Render(); }
+            try { GameCoverStore.Remove(game.Id); _coverImages.Remove(game.Id); _libraryMessage = UiLanguage.Text("CoversCoverRemovedGameFiles"); Render(); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException) { _libraryMessage = e.Message; Render(); }
         };
         menu.Items.Add(remove); cover.ContextMenu = menu;
@@ -62,14 +62,14 @@ internal sealed partial class MainWindow
     }
     private void ChooseLibraryCover(LibraryGame game)
     {
-        var picker = new OpenFileDialog { Title = "Copertina per " + game.Title, Filter = "Immagini (*.png;*.jpg;*.jpeg)|*.png;*.jpg;*.jpeg", CheckFileExists = true };
+        var picker = new OpenFileDialog { Title = UiLanguage.Text("CoversCoverFor") + game.Title, Filter = UiLanguage.Text("CoversImagesPngJpgJpeg"), CheckFileExists = true };
         if (picker.ShowDialog(this) != true) return;
         try
         {
             GameCoverStore.Import(game.Id, picker.FileName); _coverImages.Remove(game.Id);
-            _libraryMessage = "Copertina salvata localmente. La stessa immagine è condivisa da Originale e Remix."; Render();
+            _libraryMessage = UiLanguage.Text("CoversCoverSavedLocallyAnd"); Render();
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException or System.IO.FileFormatException)
-        { MessageBox.Show(this, e.Message, "Copertina non importata", MessageBoxButton.OK, MessageBoxImage.Information); }
+        { MessageBox.Show(this, e.Message, UiLanguage.Text("CoversCoverCouldNotBe"), MessageBoxButton.OK, MessageBoxImage.Information); }
     }
 }

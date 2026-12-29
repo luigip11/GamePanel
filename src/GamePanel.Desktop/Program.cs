@@ -53,7 +53,7 @@ internal sealed partial class MainWindow : Window
     private string? _selectedBackup;
     private string? _backupForPath;
     private RestorePlan? _restorePlan;
-    private string _backupMessage = "Crea una copia di riferimento prima di modificare il profilo del gioco.";
+    private string _backupMessage = UiLanguage.Text("ProgramCreateARestorePoint");
 
     public MainWindow()
     {
@@ -204,12 +204,12 @@ internal sealed partial class MainWindow : Window
 
     private void RenderDiagnostics()
     {
-        Heading("Diagnosi", "Report locale, esportato soltanto su tua richiesta.");
-        if (_report is null) { Card("Nessuna analisi disponibile", "Seleziona un EXE dalla pagina Gioco."); return; }
-        Card("Controlli e limiti", string.Join("\n\n", _report.Notes));
-        Card("SHA-256 dell'eseguibile", _report.Sha256 + "\nIdentifica i byte letti; non è un certificato di sicurezza.");
-        Card("Componenti riconosciuti", string.Join("\n", _report.Components.Select(c => $"{c.RelativePath}\n{c.Kind} · {c.Version}").DefaultIfEmpty("Nessuno nella scansione limitata.")));
-        Card("Privacy", "Il JSON esportato contiene il percorso locale dell'EXE e i nomi dei componenti. Controllalo prima di condividerlo. L'app non invia report. Il download esplicito ReShade contatta soltanto reshade.me; ReShade può cercare aggiornamenti quando avvii il gioco.");
+        Heading(UiLanguage.Text("ProgramDiagnostics"), UiLanguage.Text("ProgramLocalReportExportedOn"));
+        if (_report is null) { Card(UiLanguage.Text("ProgramNoAnalysisAvailable"), UiLanguage.Text("ProgramSelectAnExecutableOn")); return; }
+        Card(UiLanguage.Text("ProgramChecksAndLimitations"), string.Join("\n\n", _report.Notes));
+        Card(UiLanguage.Text("ProgramExecutableSha"), _report.Sha256 + UiLanguage.Text("ProgramIdentifiesTheBytesThat"));
+        Card(UiLanguage.Text("ProgramDetectedComponents"), string.Join("\n", _report.Components.Select(c => $"{c.RelativePath}\n{c.Kind} · {c.Version}").DefaultIfEmpty(UiLanguage.Text("ProgramNoneFoundInThe"))));
+        Card("Privacy", UiLanguage.Text("ProgramTheExportedJsonContains"));
     }
 
     private void ResetBackups()
@@ -219,23 +219,23 @@ internal sealed partial class MainWindow : Window
         ResetScreen();
         ResetAssets();
         _snapshots = []; _selectedBackup = null; _backupForPath = null; _restorePlan = null;
-        _backupMessage = "Crea una copia di riferimento prima di modificare il profilo del gioco.";
+        _backupMessage = UiLanguage.Text("ProgramCreateARestorePoint");
     }
 
     private void RenderBackups()
     {
-        Heading("Backup e ripristino", "Copie locali verificate, conservate anche dopo la chiusura dell'app.");
+        Heading(UiLanguage.Text("ProgramBackupAndRestore"), UiLanguage.Text("ProgramVerifiedLocalCopiesAre"));
         RenderUserDataProtection();
-        Card("La tua copia di riferimento", _backupMessage);
-        var scope = Text("Salva l'EXE e i componenti riconosciuti. Salvataggi e asset del gioco sono esclusi.", 12, Muted);
+        Card(UiLanguage.Text("ProgramYourRestorePoint"), _backupMessage);
+        var scope = Text(UiLanguage.Text("ProgramBackUpTheExecutable"), 12, Muted);
         scope.Margin = new Thickness(0, 0, 0, 14); _content.Children.Add(scope);
-        var create = Button("Crea backup", async (_, _) => await CreateBackupAsync());
+        var create = Button(UiLanguage.Text("ProgramCreateBackup"), async (_, _) => await CreateBackupAsync());
         System.Windows.Automation.AutomationProperties.SetAutomationId(create, "CreateBackup");
         create.IsEnabled = !_busy && _report is not null;
         create.Background = Accent; create.Foreground = BackgroundBrush; create.BorderBrush = Accent;
-        var load = Button("Carica backup del percorso", async (_, _) => await LoadBackupsAsync());
+        var load = Button(UiLanguage.Text("ProgramLoadBackupsForThis"), async (_, _) => await LoadBackupsAsync());
         load.IsEnabled = !_busy && !string.IsNullOrWhiteSpace(_path.Text);
-        SmallAction(create, "Crea backup", "plus", primary: true); SmallAction(load, "Carica backup del percorso", "folder");
+        SmallAction(create, UiLanguage.Text("ProgramCreateBackup"), "plus", primary: true); SmallAction(load, UiLanguage.Text("ProgramLoadBackupsForThis"), "folder");
         System.Windows.Automation.AutomationProperties.SetAutomationId(load, "LoadBackups");
         var backupActions = EqualActions(create, load); backupActions.Margin = new Thickness(0, 0, 0, 26); _content.Children.Add(backupActions);
         RenderBackupPoints();
@@ -244,27 +244,27 @@ internal sealed partial class MainWindow : Window
             var conflicts = _restorePlan.Files.Where(f => f.Disposition == RestoreDisposition.Conflict).Select(f => f.RelativePath).ToArray();
             var missing = _restorePlan.Files.Where(f => f.Disposition == RestoreDisposition.Missing).Select(f => f.RelativePath).ToArray();
             if (conflicts.Length > 0)
-                Card("Ripristino bloccato", "Questi file esistono e differiscono dalla copia di riferimento, oppure sono comparsi dopo il backup. Vanno verificati prima di procedere:\n\n" + string.Join("\n", conflicts));
+                Card(UiLanguage.Text("ProgramRestoreBlocked"), UiLanguage.Text("ProgramTheseFilesDifferFrom") + string.Join("\n", conflicts));
             else if (missing.Length == 0)
             {
-                Card("Verifica completata", "Le copie salvate hanno hash validi e i file previsti sono già presenti e identici. Nessun ripristino necessario.");
+                Card(UiLanguage.Text("ProgramVerificationComplete"), UiLanguage.Text("ProgramTheBackupsMatchTheir"));
                 if (_restorePlan.HasPendingRepair)
                 {
-                    var finish = Button("Concludi ripristino interrotto", async (_, _) => await RestoreBackupAsync());
+                    var finish = Button(UiLanguage.Text("ProgramCompleteInterruptedRestore"), async (_, _) => await RestoreBackupAsync());
                     finish.IsEnabled = !_busy; _content.Children.Add(finish);
                 }
             }
             else
             {
-                Card($"File mancanti da recuperare: {missing.Length}", string.Join("\n", missing));
-                var restore = Button($"Ripristina / riprendi ({missing.Length} file)", async (_, _) => await RestoreBackupAsync());
+                Card(UiLanguage.Format("ProgramMissingFilesToRestore", missing.Length), string.Join("\n", missing));
+                var restore = Button(UiLanguage.Format("ProgramRestoreOrResumeMissing", missing.Length), async (_, _) => await RestoreBackupAsync());
                 System.Windows.Automation.AutomationProperties.SetAutomationId(restore, "RestoreMissing");
                 restore.Background = Accent; restore.Foreground = BackgroundBrush; restore.BorderBrush = Accent;
                 restore.IsEnabled = !_busy; _content.Children.Add(restore);
             }
         }
-        Details("Come funziona il recupero", "Si recuperano solo i file mancanti. Un file presente ma cambiato blocca l'operazione. Dopo un'interruzione, i file già recuperati restano e il recupero può essere ripreso. Il backup resta conservato.");
-        Details("Dove si trovano le copie e quali permessi servono", _backups.StorePath + "\n\nLe copie sono locali: non eliminare questa cartella. La creazione richiede lettura dei file; il recupero richiede scrittura nella cartella del gioco. Windows può negarla per Program Files: in quel caso l'app segnala il problema e conserva il backup.");
+        Details(UiLanguage.Text("ProgramHowRecoveryWorks"), UiLanguage.Text("ProgramRecoveryRestoresMissingFiles"));
+        Details(UiLanguage.Text("ProgramBackupLocationAndPermissions"), _backups.StorePath + UiLanguage.Text("ProgramKeepThisLocalBackup"));
     }
 
     private sealed record BackupChoice(string Id, string Label);
@@ -281,8 +281,8 @@ internal sealed partial class MainWindow : Window
         {
             _snapshots = result.List; _selectedBackup = result.Snapshot.Id; _backupForPath = report.ExecutablePath;
             _restorePlan = null;
-            _backupMessage = $"Backup creato e verificato: {result.Snapshot.Files.Count(f => f.Existed)} file. Il gioco non è stato modificato. {result.Protection}";
-        }, "Creazione del backup in corso");
+            _backupMessage = UiLanguage.Format("ProgramBackupCreatedAndVerified", result.Snapshot.Files.Count(f => f.Existed), result.Protection);
+        }, UiLanguage.Text("ProgramCreatingBackup"));
     }
 
     private async Task LoadBackupsAsync()
@@ -295,8 +295,8 @@ internal sealed partial class MainWindow : Window
         }, result =>
         {
             _backupForPath = result.Path; _snapshots = result.List; _selectedBackup = _snapshots.FirstOrDefault()?.Id;
-            _restorePlan = null; _backupMessage = $"Backup disponibili per questo percorso: {_snapshots.Count}.";
-        }, "Caricamento backup");
+            _restorePlan = null; _backupMessage = UiLanguage.Format("ProgramBackupsForThisPath", _snapshots.Count);
+        }, UiLanguage.Text("ProgramLoadingBackups"));
     }
 
     private async Task PreviewBackupAsync()
@@ -306,8 +306,8 @@ internal sealed partial class MainWindow : Window
         await RunBackupTaskAsync((token, _) => _backups.Preview(path, id, token), plan =>
         {
             _restorePlan = plan;
-            _backupMessage = plan.HasConflicts ? "Conflitti rilevati: nessuna scrittura eseguita." : "Integrità delle copie verificata. Controlla l'anteprima.";
-        }, "Verifica delle copie e dei file del gioco");
+            _backupMessage = plan.HasConflicts ? UiLanguage.Text("ProgramConflictsFoundNoFiles") : UiLanguage.Text("ProgramBackupsVerifiedReviewThe");
+        }, UiLanguage.Text("ProgramVerifyingBackupsAndGame"));
     }
 
     private async Task RestoreBackupAsync()
@@ -321,8 +321,8 @@ internal sealed partial class MainWindow : Window
         }, result =>
         {
             _restorePlan = result.Plan; _report = null; _export.IsEnabled = false;
-            _backupMessage = $"Ripristino completato: {result.Result.Restored} file recuperati, {result.Result.Verified} file verificati. Rianalizza il gioco per aggiornare il report.";
-        }, "Recupero dei file mancanti");
+            _backupMessage = UiLanguage.Format("ProgramRestoreCompleteResultResult", result.Result.Restored, result.Result.Verified);
+        }, UiLanguage.Text("ProgramRestoringMissingFiles"));
     }
 
     private async Task RunBackupTaskAsync<T>(Func<CancellationToken, IProgress<BackupProgress>, T> work,
@@ -331,7 +331,7 @@ internal sealed partial class MainWindow : Window
         if (_busy) return;
         _externalCopyFailed = false;
         _busy = true; _path.IsReadOnly = true; _select.IsEnabled = false; _analyze.IsEnabled = false; _export.IsEnabled = false;
-        _cancel.Content = "Interrompi operazione";
+        _cancel.Content = UiLanguage.Text("ProgramStopOperation");
         _cancel.Visibility = Visibility.Visible; _status.Text = message; _restorePlan = null;
         _cancellation = new CancellationTokenSource(); Render();
         var operation = _cancellation;
@@ -340,15 +340,15 @@ internal sealed partial class MainWindow : Window
         {
             var token = _cancellation.Token;
             var result = await Task.Run(() => work(token, progress), token);
-            if (!_closing) { completed(result); _status.Text = _externalCopyFailed ? "Dati interni conservati · copia esterna non aggiornata" : "Operazione backup completata"; }
+            if (!_closing) { completed(result); _status.Text = _externalCopyFailed ? UiLanguage.Text("ProgramInternalDataKeptExternal") : UiLanguage.Text("ProgramBackupOperationCompleted"); }
         }
         catch (OperationCanceledException)
         {
-            if (!_closing) { _backupMessage = "Operazione interrotta. Ricarica e verifica il backup prima di riprendere. Le copie incomplete non sono offerte per il ripristino."; _status.Text = "Operazione interrotta"; }
+            if (!_closing) { _backupMessage = UiLanguage.Text("ProgramOperationInterruptedReloadAnd"); _status.Text = UiLanguage.Text("ProgramOperationInterrupted"); }
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or InvalidOperationException)
         {
-            if (!_closing) { _backupMessage = e.Message; _status.Text = "Operazione backup non completata"; }
+            if (!_closing) { _backupMessage = e.Message; _status.Text = UiLanguage.Text("ProgramBackupOperationCouldNot"); }
         }
         finally
         {
@@ -365,20 +365,20 @@ internal sealed partial class MainWindow : Window
     private void Export()
     {
         if (_report is null) return;
-        var dialog = new SaveFileDialog { Title = "Esporta analisi locale", Filter = "Report JSON (*.json)|*.json", DefaultExt = ".json", AddExtension = true, FileName = "GamePanel-analysis.json", OverwritePrompt = true };
+        var dialog = new SaveFileDialog { Title = UiLanguage.Text("ProgramExportLocalReport"), Filter = "Report JSON (*.json)|*.json", DefaultExt = ".json", AddExtension = true, FileName = "GamePanel-analysis.json", OverwritePrompt = true };
         if (dialog.ShowDialog(this) != true) return;
         try
         {
             if (!string.Equals(System.IO.Path.GetExtension(dialog.FileName), ".json", StringComparison.OrdinalIgnoreCase))
-                throw new IOException("Il report deve avere estensione .json.");
+                throw new IOException(UiLanguage.Text("ProgramTheReportMustHave"));
             var gameFolder = System.IO.Path.GetDirectoryName(_report.ExecutablePath)! + System.IO.Path.DirectorySeparatorChar;
             if (System.IO.Path.GetFullPath(dialog.FileName).StartsWith(gameFolder, StringComparison.OrdinalIgnoreCase))
-                throw new IOException("Salva il report fuori dalla cartella del gioco, per esempio in Documenti.");
+                throw new IOException(UiLanguage.Text("ProgramSaveTheReportOutside"));
             System.IO.File.WriteAllText(dialog.FileName, GameInspector.ToJson(_report));
-            _status.Text = "Report esportato · Contiene percorsi locali";
+            _status.Text = UiLanguage.Text("ProgramReportExportedContainsLocal");
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
-        { MessageBox.Show(this, e.Message, "Esportazione non completata", MessageBoxButton.OK, MessageBoxImage.Information); }
+        { MessageBox.Show(this, e.Message, UiLanguage.Text("ProgramExportCouldNotBe"), MessageBoxButton.OK, MessageBoxImage.Information); }
     }
 
     private void Launch(bool viaExplorer = false)
@@ -386,13 +386,13 @@ internal sealed partial class MainWindow : Window
         if (_busy || _report is null) return;
         try
         {
-            if (_resolutionProfiles.HasPending(_report.ExecutablePath)) throw new InvalidOperationException("Completa o annulla l'operazione risoluzione nella pagina Schermo prima di avviare il gioco.");
+            if (_resolutionProfiles.HasPending(_report.ExecutablePath)) throw new InvalidOperationException(UiLanguage.Text("ProgramCompleteOrCancelThe"));
             if (_profiles.Status(_report.ExecutablePath).Pending || _widescreen.Status(_report.ExecutablePath).Pending
                 || _remixManaged.HasPendingOperation(_report.ExecutablePath) || _assets.Status(_report.ExecutablePath).Pending)
-                throw new InvalidOperationException("Completa o annulla l'operazione del profilo in HDR / FX prima di avviare il gioco.");
+                throw new InvalidOperationException(UiLanguage.Text("ProgramCompleteOrCancelThe56"));
             var resolutionArguments = _resolutionProfiles.LaunchArguments(_report);
             var explorer = viaExplorer || UseExplorerForSelectedGame;
-            if (explorer && resolutionArguments.Count != 0) throw new InvalidOperationException("L'avvio tramite Esplora file conserva il gioco senza parametri aggiuntivi. Per UG1 Remix usa il metodo INI nella pagina Schermo.");
+            if (explorer && resolutionArguments.Count != 0) throw new InvalidOperationException(UiLanguage.Text("ProgramLaunchingThroughFileExplorer"));
             var route = explorer ? "ExplorerDesktop" : "GamePanel";
             RecordLaunch(route, resolutionArguments, "Prepared");
             if (explorer)
@@ -400,7 +400,7 @@ internal sealed partial class MainWindow : Window
                 try { ExplorerGameLauncher.Launch(_report.ExecutablePath); RecordLaunch(route, resolutionArguments, "Requested"); }
                 catch (Exception e) when (e is InvalidOperationException or System.ComponentModel.Win32Exception)
                 { RecordLaunch(route, resolutionArguments, "Failed", error: e.Message); throw; }
-                _status.Text = "Avvio richiesto tramite Esplora file";
+                _status.Text = UiLanguage.Text("ProgramLaunchRequestedThroughFile");
             }
             else
             {
@@ -408,15 +408,15 @@ internal sealed partial class MainWindow : Window
                 { WorkingDirectory = System.IO.Path.GetDirectoryName(_report.ExecutablePath), UseShellExecute = resolutionArguments.Count == 0 };
                 foreach (var argument in resolutionArguments) start.ArgumentList.Add(argument);
                 using var started = Process.Start(start);
-                if (started is null) throw new InvalidOperationException("Il sistema non ha restituito il processo avviato.");
+                if (started is null) throw new InvalidOperationException(UiLanguage.Text("ProgramWindowsDidNotReturn"));
                 RecordLaunch(route, resolutionArguments, "Started", started.Id);
             }
             try { _library = _libraryStore.MarkPlayed(_report.ExecutablePath); }
             catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException)
-            { _libraryMessage = "Avvio richiesto; ultimo accesso non salvato: " + e.Message; }
+            { _libraryMessage = UiLanguage.Text("ProgramLaunchRequestedLastLaunch") + e.Message; }
         }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or IOException or InvalidDataException or UnauthorizedAccessException or InvalidOperationException or ArgumentException)
-        { MessageBox.Show(this, e.Message, "Avvio non completato", MessageBoxButton.OK, MessageBoxImage.Information); }
+        { MessageBox.Show(this, e.Message, UiLanguage.Text("ProgramLaunchCouldNotBe"), MessageBoxButton.OK, MessageBoxImage.Information); }
     }
 
     private void Heading(string title, string description)
@@ -466,6 +466,6 @@ internal static partial class Hardware
             if (!EnumDisplayDevices(null, i, ref display, 0)) break;
             if (!string.IsNullOrWhiteSpace(display.DeviceString) && (display.StateFlags & 8) == 0) names.Add(display.DeviceString);
         }
-        return names.Count > 0 ? string.Join("\n", names) : "Adattatori video non determinati.";
+        return names.Count > 0 ? string.Join("\n", names) : UiLanguage.Text("ProgramDisplayAdaptersCouldNot");
     }
 }

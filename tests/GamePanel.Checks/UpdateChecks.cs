@@ -67,8 +67,8 @@ internal static class UpdateChecks
         });
         check("Update: release incompleta o senza digest rifiutata", () =>
         {
-            Reject(() => SoftwareUpdates.ParseReleases(Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(Releases("0.2.0")).Replace("sha256:", "missing:")), AppVersion.Current));
-            Reject(() => SoftwareUpdates.ParseReleases(Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(Releases("0.2.0")).Replace(SoftwareUpdates.PackageName, "different.zip")), AppVersion.Current));
+            Reject(() => SoftwareUpdates.ParseReleases(Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(Releases("0.2.0")).Replace("sha256:", "missing:")), AppVersion.Parse("0.1.0")));
+            Reject(() => SoftwareUpdates.ParseReleases(Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(Releases("0.2.0")).Replace(SoftwareUpdates.PackageName, "different.zip")), AppVersion.Parse("0.1.0")));
         });
         check("Update: rete e rate limit non significano già aggiornato", () =>
         {

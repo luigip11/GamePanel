@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory = $true)][string]$MsixPath,
     [Parameter(Mandatory = $true)][string]$GraphicsFixturePath,
+    [string]$PreviousMsixPath = '',
     [string]$OutputDirectory = './artifacts/msix-proof',
     [string]$RecoveryProbePath = './artifacts/msix-probe/GamePanel.DesktopChecks.exe'
 )
@@ -36,7 +37,15 @@ try {
     Copy-Item -LiteralPath $msix -Destination $signed
     & $signtool sign /fd SHA256 /sha1 $certificate.Thumbprint $signed
     if ($LASTEXITCODE -ne 0) { throw 'CI-only test signing failed.' }
-    Add-AppxPackage -Path $signed
+    if ($PreviousMsixPath) {
+        $baseline = Join-Path $testRoot 'baseline-test-only.msix'
+        Copy-Item -LiteralPath (Resolve-Path -LiteralPath $PreviousMsixPath).Path -Destination $baseline
+        & $signtool sign /fd SHA256 /sha1 $certificate.Thumbprint $baseline
+        if ($LASTEXITCODE -ne 0) { throw 'CI-only baseline signing failed.' }
+        Add-AppxPackage -Path $baseline
+    } else {
+        Add-AppxPackage -Path $signed
+    }
     $installed = Get-AppxPackage -Name 'GamePanel.CompatibilityTest'
     if (-not $installed) { throw 'Compatibility package was not registered.' }
 
@@ -78,6 +87,33 @@ public static class MsixActivation {
     $proof = Get-Content -LiteralPath $result -Raw | ConvertFrom-Json
     if (-not $proof.Success) { throw ('Packaged compatibility checks failed: ' + $proof.Error) }
     if ((Get-Content -LiteralPath (Join-Path $testRoot 'msix-external-write.txt') -Raw) -ne 'GamePanel MSIX external file verified') { throw 'External writes were virtualized away from the fixture.' }
+
+    if ($PreviousMsixPath) {
+        $baselineVersion = "$($installed.Version)"
+        $family = $installed.PackageFamilyName
+        $dataPath = (Resolve-Path -LiteralPath $proof.DataRoot).Path
+        $savedFiles = @(Get-ChildItem -LiteralPath $dataPath -Recurse -File)
+        if ($savedFiles.Count -eq 0) { throw 'The baseline generated no data to verify.' }
+        $fingerprints = @($savedFiles | ForEach-Object {
+            [pscustomobject]@{ Path = $_.FullName; Hash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash }
+        })
+        $baselineProbe = Get-Process -Id $probePid -ErrorAction SilentlyContinue
+        if ($baselineProbe -and -not $baselineProbe.WaitForExit(20000)) { throw 'The compatibility probe did not exit before update.' }
+        Add-AppxPackage -Path $signed
+        $installed = Get-AppxPackage -Name 'GamePanel.CompatibilityTest'
+        if (-not $installed -or $installed.PackageFamilyName -ne $family -or [version]$installed.Version -le [version]$baselineVersion) {
+            throw 'The expected in-place package update did not install.'
+        }
+        foreach ($file in $fingerprints) {
+            if (-not (Test-Path -LiteralPath $file.Path -PathType Leaf) -or (Get-FileHash -LiteralPath $file.Path -Algorithm SHA256).Hash -ne $file.Hash) {
+                throw ("Package update changed or removed fixture data: " + $file.Path)
+            }
+        }
+        [ordered]@{ Success = $true; PreviousVersion = $baselineVersion; UpdatedVersion = "$($installed.Version)";
+            PackageFamilyNameUnchanged = $true; PreservedFiles = $fingerprints.Count; ProductionSigned = $false } |
+            ConvertTo-Json | Set-Content -LiteralPath (Join-Path $output 'in-place-upgrade.json') -Encoding utf8
+        Write-Host "PASS MSIX in-place upgrade from $baselineVersion retaining $($fingerprints.Count) data files."
+    }
 
     $appPid = [MsixActivation]::Start(($installed.PackageFamilyName + '!GamePanel'), '')
     $activated += $appPid

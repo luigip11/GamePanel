@@ -24,19 +24,19 @@ internal sealed partial class MainWindow
             var label = Text(caption, 12, Muted); label.Margin = new Thickness(0, 0, 0, 7); body.Children.Add(label);
             var frame = new Border { Background = DesignSystem.Panel, BorderBrush = DesignSystem.Line, BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(8), MinHeight = 160, Height = 190, Padding = new Thickness(8),
-                Child = Text("Seleziona una texture per l'anteprima.", 12, Muted) };
+                Child = Text(UiLanguage.Text("DirectXTexturePreviewSelectATextureTo"), 12, Muted) };
             body.Children.Add(frame); Grid.SetColumn(body, column); body.Margin = new Thickness(column == 0 ? 0 : 6, 0, column == 0 ? 6 : 0, 0);
             grid.Children.Add(body); return frame;
         }
-        original = Panel("Cattura originale", 0); replacement = Panel("DDS sostitutivo · anteprima file", 1); return grid;
+        original = Panel(UiLanguage.Text("DirectXTexturePreviewOriginalCapture"), 0); replacement = Panel(UiLanguage.Text("DirectXTexturePreviewReplacementDdsFilePreview"), 1); return grid;
     }
 
     private async Task PopulateDirectXPreviewsAsync(Border originalFrame, Border replacementFrame, string hash, string replacementPath)
     {
         var revision = Interlocked.Increment(ref _directXPreviewRevision);
         var capture = _directXCaptures.FirstOrDefault(c => c.Hash == hash);
-        originalFrame.Child = Text(capture is null ? "Scegli una cattura verificata." : "Caricamento anteprima…", 12, Muted);
-        replacementFrame.Child = Text(replacementPath.Length == 0 ? "Scegli un DDS o usa l'asfalto GamePanel 2K." : "Caricamento anteprima…", 12, Muted);
+        originalFrame.Child = Text(capture is null ? UiLanguage.Text("DirectXTexturePreviewChooseAVerifiedCapture") : UiLanguage.Text("DirectXTexturePreviewLoadingPreview"), 12, Muted);
+        replacementFrame.Child = Text(replacementPath.Length == 0 ? UiLanguage.Text("DirectXTexturePreviewChooseADdsOr") : UiLanguage.Text("DirectXTexturePreviewLoadingPreview"), 12, Muted);
         await _directXPreviewGate.WaitAsync();
         try
         {
@@ -54,7 +54,7 @@ internal sealed partial class MainWindow
         if (string.IsNullOrEmpty(path)) return (null, null);
         try { return (ReadDirectXPreview(path), null); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or OverflowException)
-        { return (null, "Anteprima non disponibile: " + e.Message); }
+        { return (null, UiLanguage.Text("DirectXTexturePreviewPreviewUnavailable") + e.Message); }
     }
 
     private static void SetDirectXPreview(Border frame, (BitmapSource? Image, string? Error) preview)
@@ -64,7 +64,7 @@ internal sealed partial class MainWindow
             var image = new Image { Source = preview.Image, Stretch = Stretch.Uniform, SnapsToDevicePixels = true };
             RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality); frame.Child = image;
         }
-        else frame.Child = Text(preview.Error ?? "Anteprima non disponibile per questo DDS.", 12, Muted);
+        else frame.Child = Text(preview.Error ?? UiLanguage.Text("DirectXTexturePreviewNoPreviewIsAvailable"), 12, Muted);
     }
 
     // Sample mip 0 into at most 256 x 256 pixels. Only one compressed/uncompressed source row
@@ -74,7 +74,7 @@ internal sealed partial class MainWindow
         var info = DirectXTextureData.ReadDds(path);
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
         if (stream.Length != info.Bytes || !Convert.ToHexString(SHA256.HashData(stream)).Equals(info.Sha256, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("DDS cambiato durante la lettura dell'anteprima.");
+            throw new InvalidDataException(UiLanguage.Text("DirectXTexturePreviewTheDdsChangedWhile"));
         stream.Position = 0; var header = new byte[128]; stream.ReadExactly(header);
         var dx10 = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(84, 4)) == 0x30315844;
         var payload = dx10 ? 148 : 128;
@@ -84,7 +84,7 @@ internal sealed partial class MainWindow
         var compressed = bc1 || bc2 || bc3;
         var bgra = info.Format.StartsWith("BGRA8", StringComparison.Ordinal);
         var rgba = info.Format.StartsWith("RGBA8", StringComparison.Ordinal);
-        if (!compressed && !bgra && !rgba) throw new InvalidDataException("Formato non supportato dall'anteprima.");
+        if (!compressed && !bgra && !rgba) throw new InvalidDataException(UiLanguage.Text("DirectXTexturePreviewThePreviewDoesNot"));
         var blockBytes = bc1 ? 8 : 16;
         var rowBytes = compressed ? checked(Math.Max(1, (info.Width + 3) / 4) * blockBytes) : checked(info.Width * 4);
         var row = new byte[rowBytes]; var lastSourceRow = -1;

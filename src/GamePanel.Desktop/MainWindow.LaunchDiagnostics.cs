@@ -19,7 +19,7 @@ internal sealed partial class MainWindow
             try
             {
                 if ((File.GetAttributes(node) & (FileAttributes.ReparsePoint | FileAttributes.Device)) != 0)
-                    throw new InvalidDataException("Collegamenti o dispositivi non ammessi nel percorso del report.");
+                    throw new InvalidDataException(UiLanguage.Text("LaunchDiagnosticsTheReportPathCannot"));
             }
             catch (FileNotFoundException) { }
             catch (DirectoryNotFoundException) { }
@@ -37,7 +37,7 @@ internal sealed partial class MainWindow
                 var path = Path.Combine(root, name.Replace('/', Path.DirectorySeparatorChar)); GuardLaunchPath(path);
                 if (!File.Exists(path)) { hashes[name] = null; continue; }
                 using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-                hashes[name] = stream.Length > 1024 * 1024 ? "oltre limite di lettura" : Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant();
+                hashes[name] = stream.Length > 1024 * 1024 ? UiLanguage.Text("LaunchDiagnosticsReadLimitExceeded") : Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant();
             }
             using var identity = WindowsIdentity.GetCurrent();
             var elevated = new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator);
@@ -46,7 +46,7 @@ internal sealed partial class MainWindow
             foreach (var name in new[] { "DXVK_CONFIG_FILE", "DXVK_LOG_PATH", "DXVK_FILTER_DEVICE_NAME", "RTX_CONFIG", "RTX_CONF", "RTX_MODS_PATH", "VK_INSTANCE_LAYERS", "VK_LAYER_PATH", "__COMPAT_LAYER" })
             {
                 var value = Environment.GetEnvironmentVariable(name);
-                environment[name] = value?.Length > 4096 ? "oltre limite di lettura" : value;
+                environment[name] = value?.Length > 4096 ? UiLanguage.Text("LaunchDiagnosticsReadLimitExceeded") : value;
             }
             var selected = _library.Games.FirstOrDefault(g => g.Id == _library.SelectedId);
             var payload = new { SchemaVersion = 1, AtUtc = DateTimeOffset.UtcNow, Route = route, Result = result,
@@ -54,13 +54,13 @@ internal sealed partial class MainWindow
                 WorkingDirectory = root, Arguments = arguments, GamePanelElevated = elevated,
                 SelectedExecutable = selected?.ExecutablePath, RequestedProcessId = processId,
                 ConfigurationHashes = hashes, GamePanelRenderingEnvironment = environment,
-                Note = route == "ExplorerDesktop" ? "Avvio richiesto alla shell desktop; ambiente e privilegi effettivi del gioco non misurati dal report." : "Avvio dal processo GamePanel; consultare Result per l’esito.", Error = error };
+                Note = route == "ExplorerDesktop" ? UiLanguage.Text("LaunchDiagnosticsLaunchRequestedThroughThe") : UiLanguage.Text("LaunchDiagnosticsLaunchRequestedFromGamepanel"), Error = error };
             var target = LaunchReportPath; var folder = Path.GetDirectoryName(target)!; GuardLaunchPath(folder); Directory.CreateDirectory(folder); GuardLaunchPath(target);
             var temporary = Path.Combine(folder, "launch-" + Guid.NewGuid().ToString("N") + ".tmp");
             try { File.WriteAllText(temporary, JsonSerializer.Serialize(payload, new JsonSerializerOptions { WriteIndented = true })); File.Move(temporary, target, true); }
             finally { if (File.Exists(temporary)) File.Delete(temporary); }
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or System.Security.SecurityException)
-        { _libraryMessage = "Avvio richiesto; report diagnostico non salvato: " + e.Message; }
+        { _libraryMessage = UiLanguage.Text("LaunchDiagnosticsLaunchRequestedTheDiagnostic") + e.Message; }
     }
 }

@@ -15,7 +15,7 @@ internal sealed partial class MainWindow
     {
         try { var destination = UserDataProtection.Destination; _dataProtectionReadFailed = false; return destination; }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or InvalidOperationException)
-        { _dataProtectionReadFailed = true; _dataTransferMessage = "Controlla la posizione della copia esterna: " + e.Message; return null; }
+        { _dataProtectionReadFailed = true; _dataTransferMessage = UiLanguage.Text("DataProtectionCheckTheExternalCopy") + e.Message; return null; }
     }
 
     private void RenderUserDataProtection()
@@ -44,13 +44,13 @@ internal sealed partial class MainWindow
         SmallAction(configure, UiLanguage.Text("ChooseCopy"), "backup"); configure.IsEnabled = !_busy;
         System.Windows.Automation.AutomationProperties.SetAutomationId(configure, "ConfigureExternalRecovery");
         var second = EqualActions(migrate, configure); second.Margin = new Thickness(0, 0, 0, 16); _content.Children.Add(second);
-        var note = Text(_dataTransferMessage + "\n\nImportazione senza sovrascrittura: dati identici vengono mantenuti, dati diversi bloccano l'operazione. Le copie originali non vengono eliminate. Gli archivi possono contenere percorsi personali e copie di EXE: conservarli privatamente.", 12, Muted);
+        var note = Text(_dataTransferMessage + UiLanguage.Text("DataProtectionImportKeepsIdenticalData"), 12, Muted);
         note.TextWrapping = TextWrapping.Wrap; note.Margin = new Thickness(0, 0, 0, 28); _content.Children.Add(note);
     }
 
     private bool ChooseRecoveryDestination()
     {
-        var dialog = new SaveFileDialog { Title = "Scegli la copia ZIP esterna, conservata anche dopo la disinstallazione",
+        var dialog = new SaveFileDialog { Title = UiLanguage.Text("DataProtectionChooseTheExternalZip"),
             Filter = UiLanguage.Text("ArchiveZipFilter"), DefaultExt = ".zip", AddExtension = true,
             FileName = "GamePanel-recupero-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".zip", InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), OverwritePrompt = true };
         if (dialog.ShowDialog(this) != true) return false;
@@ -58,18 +58,18 @@ internal sealed partial class MainWindow
         {
             // Keep a previously selected archive until a fresh verified export atomically replaces it.
             UserDataProtection.Configure(dialog.FileName);
-            _dataTransferMessage = "Posizione esterna impostata. Lo ZIP viene sostituito solo dopo aver verificato la nuova copia.";
+            _dataTransferMessage = UiLanguage.Text("DataProtectionExternalLocationSavedGamepanel");
             return true;
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or InvalidOperationException)
-        { MessageBox.Show(this, e.Message, "GamePanel · copia esterna"); return false; }
+        { MessageBox.Show(this, e.Message, UiLanguage.Text("DataProtectionGamepanelExternalCopy")); return false; }
     }
 
     private bool EnsureRecoveryDestination()
     {
         if (ReadRecoveryDestination() is not null) return true;
         if (!AppDistribution.HasPackageIdentity) return true;
-        MessageBox.Show(this, "Prima del primo backup Store scegli uno ZIP esterno, per esempio in Documenti. Verrà aggiornato dopo ogni backup e potrà essere importato dopo una reinstallazione. Se annulli, il nuovo backup non viene creato.", "GamePanel · proteggi i backup");
+        MessageBox.Show(this, UiLanguage.Text("DataProtectionBeforeCreatingYourFirst"), UiLanguage.Text("DataProtectionGamepanelProtectBackups"));
         return ChooseRecoveryDestination();
     }
 
@@ -79,15 +79,15 @@ internal sealed partial class MainWindow
         if (ReadRecoveryDestination() is null)
         {
             _externalCopyFailed = AppDistribution.HasPackageIdentity;
-            return _externalCopyFailed ? "ATTENZIONE: copia esterna non configurata." : "";
+            return _externalCopyFailed ? UiLanguage.Text("DataProtectionWarningExternalCopyNot") : "";
         }
         try
         {
             var result = UserDataProtection.Preserve(token, progress);
-            return $"Copia esterna aggiornata e verificata: {result.Files} file.";
+            return UiLanguage.Format("ExternalCopyVerified", result.Files);
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or OperationCanceledException)
-        { _externalCopyFailed = true; return "ATTENZIONE: dati conservati internamente, ma copia esterna NON aggiornata. Prima di disinstallare esporta i dati. " + e.Message; }
+        { _externalCopyFailed = true; return UiLanguage.Text("DataProtectionWarningInternalDataWas") + e.Message; }
     }
 
 
@@ -96,7 +96,7 @@ internal sealed partial class MainWindow
         var snapshot = _backups.Create(report, token, progress);
         _dataTransferMessage = PreserveData(token, progress);
         if (_externalCopyFailed)
-            throw new InvalidOperationException("Il backup interno è conservato, ma la copia esterna non è aggiornata. L'operazione è stata interrotta: controlla la destinazione prima di proseguire. " + _dataTransferMessage);
+            throw new InvalidOperationException(UiLanguage.Text("DataProtectionTheInternalBackupWas") + _dataTransferMessage);
         return snapshot;
     }
 
@@ -104,21 +104,21 @@ internal sealed partial class MainWindow
     {
         if (_busy || !ChooseRecoveryDestination()) return;
         await RunBackupTaskAsync((token, progress) => PreserveData(token, progress),
-            message => _dataTransferMessage = message, "Verifica della copia esterna");
+            message => _dataTransferMessage = message, UiLanguage.Text("DataProtectionVerifyingTheExternalCopy"));
     }
 
     private async Task ExportUserDataAsync()
     {
         if (_busy) return;
-        var dialog = new SaveFileDialog { Title = "Esporta libreria, preferenze e backup fuori dall'app",
+        var dialog = new SaveFileDialog { Title = UiLanguage.Text("DataProtectionExportYourLibraryPreferences"),
             Filter = UiLanguage.Text("ArchiveZipFilter"), DefaultExt = ".zip", AddExtension = true,
             FileName = "GamePanel-dati-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".zip", OverwritePrompt = true };
         if (dialog.ShowDialog(this) != true) return;
         try { UserDataArchive.ValidateExternalPath(GamePanelPaths.Root, dialog.FileName, durable: true); }
-        catch (Exception e) when (e is IOException or InvalidDataException or ArgumentException) { MessageBox.Show(this, e.Message, "GamePanel · esportazione"); return; }
+        catch (Exception e) when (e is IOException or InvalidDataException or ArgumentException) { MessageBox.Show(this, e.Message, UiLanguage.Text("DataProtectionGamepanelExport")); return; }
         await RunBackupTaskAsync((token, progress) => UserDataArchive.Export(GamePanelPaths.Root, dialog.FileName, true, token, progress),
-            result => _dataTransferMessage = $"Archivio esterno verificato: {result.Files} file · {result.Bytes / (1024d * 1024):F1} MiB. Puoi conservarlo per una reinstallazione.\n" + dialog.FileName,
-            "Esportazione dei dati di GamePanel");
+            result => _dataTransferMessage = UiLanguage.Format("ExternalArchiveVerified", result.Files, result.Bytes / (1024d * 1024)) + dialog.FileName,
+            UiLanguage.Text("DataProtectionExportingGamepanelData"));
     }
 
     private async Task ImportUserDataAsync()
@@ -151,7 +151,7 @@ internal sealed partial class MainWindow
     private void FinishUserDataImport(UserDataTransferResult result, string protection)
     {
         _report = null; _path.Text = ""; _snapshots = []; _backupForPath = null; _selectedBackup = null;
-        LoadLibrary(); _dataTransferMessage = $"Importazione verificata: {result.Files} file. I percorsi dei giochi sono quelli originali: ricollegali dalla libreria se sono cambiati. " + protection;
+        LoadLibrary(); _dataTransferMessage = UiLanguage.Format("ArchiveImportVerified", result.Files) + protection;
     }
 
     private void InitializeDataProtection()
@@ -166,12 +166,12 @@ internal sealed partial class MainWindow
             if (_busy)
             {
                 e.Cancel = true;
-                MessageBox.Show(this, "Attendi il termine dell'operazione oppure interrompila prima di chiudere.", "GamePanel · operazione in corso");
+                MessageBox.Show(this, UiLanguage.Text("DataProtectionWaitForTheOperation"), UiLanguage.Text("DataProtectionGamepanelOperationInProgress"));
                 return;
             }
             if (ReadRecoveryDestination() is null)
             {
-                if (_dataProtectionReadFailed && MessageBox.Show(this, _dataTransferMessage + "\n\nLa copia esterna non può essere aggiornata. Chiudere comunque? Non disinstallare prima di un'esportazione valida.", "GamePanel · copia esterna", MessageBoxButton.YesNo) != MessageBoxResult.Yes)
+                if (_dataProtectionReadFailed && MessageBox.Show(this, _dataTransferMessage + UiLanguage.Text("DataProtectionTheExternalCopyCould"), UiLanguage.Text("DataProtectionGamepanelExternalCopy"), MessageBoxButton.YesNo) != MessageBoxResult.Yes)
                 { e.Cancel = true; return; }
                 _closing = true; _checkUpdatesCancellation?.Cancel(); return;
             }
@@ -179,12 +179,12 @@ internal sealed partial class MainWindow
             await RunBackupTaskAsync((token, progress) => PreserveData(token, progress), message =>
             {
                 _dataTransferMessage = message;
-                if (message.StartsWith("ATTENZIONE", StringComparison.Ordinal))
+                if (_externalCopyFailed)
                 {
-                    if (MessageBox.Show(this, message + "\n\nChiudere comunque? I dati interni restano conservati finché non disinstalli o reimposti l'app.", "GamePanel · copia esterna", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
+                    if (MessageBox.Show(this, message + UiLanguage.Text("DataProtectionCloseAnywayInternalData"), UiLanguage.Text("DataProtectionGamepanelExternalCopy"), MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
                 }
                 _exitAfterProtection = true;
-            }, "Aggiornamento della copia esterna prima di chiudere");
+            }, UiLanguage.Text("DataProtectionUpdatingTheExternalCopy"));
             if (_exitAfterProtection) _ = Dispatcher.BeginInvoke(new Action(Close));
         };
     }

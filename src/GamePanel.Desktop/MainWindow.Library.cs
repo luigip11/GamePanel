@@ -105,7 +105,7 @@ internal sealed partial class MainWindow
         {
             _library = _libraryStore.ClearSelection(); _report = null; _path.Text = "";
             ResetBackups(); _export.IsEnabled = false; _analyze.IsEnabled = false;
-            _libraryMessage = "Gioco deselezionato. Libreria, profili e file restano conservati.";
+            _libraryMessage = UiLanguage.Text("LibraryGameDeselectedYourLibrary");
             _status.Text = UiLanguage.Text("NoGame"); _page = 5;
         }
         catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException)
@@ -159,8 +159,8 @@ internal sealed partial class MainWindow
                     await InspectAsync(selected.ExecutablePath);
                     if (_closing) return;
                     _libraryMessage = _report is not null && string.Equals(_report.ExecutablePath, selected.ExecutablePath, StringComparison.OrdinalIgnoreCase)
-                        ? "Versione selezionata e analizzata. Gioco, Grafica e DLSS seguono il percorso mostrato nella scheda."
-                        : "Versione selezionata, ma analisi non completata. Verifica il percorso prima dell'avvio.";
+                        ? UiLanguage.Text("LibraryVersionSelectedAndAnalyzed")
+                        : UiLanguage.Text("LibraryVersionSelectedButAnalysis");
                     _page = 5; Render();
                 };
                 details.Children.Add(selector);
@@ -180,13 +180,13 @@ internal sealed partial class MainWindow
             var edit = new StackPanel();
             var rename = Button(UiLanguage.Text("Rename"), (_, _) => RenameLibraryGame(original)); rename.IsEnabled = !_busy;
             var relink = Button(UiLanguage.Text("Relink"), async (_, _) => await RelinkLibraryGameAsync(game)); relink.IsEnabled = !_busy;
-            var remove = Button(group.Variants.Count > 1 ? UiLanguage.Text("RemoveVersion") : UiLanguage.Text("RemoveGame"), (_, _) => EditLibrary(() => _libraryStore.Remove(game.Id), "Voce rimossa. I file del gioco, i backup e i profili sono conservati.")); remove.IsEnabled = !_busy;
+            var remove = Button(group.Variants.Count > 1 ? UiLanguage.Text("RemoveVersion") : UiLanguage.Text("RemoveGame"), (_, _) => EditLibrary(() => _libraryStore.Remove(game.Id), UiLanguage.Text("LibraryEntryRemovedGameFiles"))); remove.IsEnabled = !_busy;
             SmallAction(rename, UiLanguage.Text("Rename"), "edit"); SmallAction(relink, UiLanguage.Text("Relink"), "link");
             SmallAction(remove, group.Variants.Count > 1 ? UiLanguage.Text("RemoveVersion") : UiLanguage.Text("RemoveGame"), "trash");
             var editRow = EqualActions(rename, relink); editRow.Margin = new Thickness(0, 0, 0, 10); edit.Children.Add(editRow); edit.Children.Add(remove);
             if (_library.Variants?.Any(v => v.VariantId == game.Id) == true)
             {
-                var unlink = Button(UiLanguage.Text("Unlink"), (_, _) => EditLibrary(() => _libraryStore.UnlinkRemixVariant(game.Id), "Variante separata. I file e i profili sono conservati."));
+                var unlink = Button(UiLanguage.Text("Unlink"), (_, _) => EditLibrary(() => _libraryStore.UnlinkRemixVariant(game.Id), UiLanguage.Text("LibraryVariantUnlinkedFilesAnd")));
                 SmallAction(unlink, UiLanguage.Text("Unlink"), "unmount"); unlink.IsEnabled = !_busy; System.Windows.Automation.AutomationProperties.SetAutomationId(unlink, "LibraryUnlinkVariant-" + game.Id); edit.Children.Add(unlink);
             }
             else if (group.Variants.Count == 1 && _library.Games.Count > 1)
@@ -223,7 +223,7 @@ internal sealed partial class MainWindow
     }
     private async Task RelinkLibraryGameAsync(LibraryGame game)
     {
-        var picker = new OpenFileDialog { Title = "Ricollega " + game.Title + " al suo EXE", Filter = UiLanguage.Text("ExecutableFilter"), CheckFileExists = true };
+        var picker = new OpenFileDialog { Title = UiLanguage.Text("LibraryRelink") + game.Title + UiLanguage.Text("LibraryToItsExe"), Filter = UiLanguage.Text("ExecutableFilter"), CheckFileExists = true };
         if (picker.ShowDialog(this) != true) return;
         _relinkId = game.Id;
         try { await InspectAsync(picker.FileName); }
@@ -232,50 +232,50 @@ internal sealed partial class MainWindow
     private void RenameLibraryGame(LibraryGame game)
     {
         var input = new TextBox { Text = game.Title, MaxLength = 160, Padding = new Thickness(10), Foreground = Ink, Background = Surface, BorderBrush = DesignSystem.Line, Margin = new Thickness(0, 12, 0, 18) };
-        var body = new StackPanel { Margin = new Thickness(22) }; body.Children.Add(Text("Nome nella libreria", 20, Ink, FontWeights.SemiBold)); body.Children.Add(input);
-        var window = new Window { Owner = this, Title = "Rinomina gioco", Width = 460, SizeToContent = SizeToContent.Height, ResizeMode = ResizeMode.NoResize,
+        var body = new StackPanel { Margin = new Thickness(22) }; body.Children.Add(Text(UiLanguage.Text("LibraryNameInTheLibrary"), 20, Ink, FontWeights.SemiBold)); body.Children.Add(input);
+        var window = new Window { Owner = this, Title = UiLanguage.Text("LibraryRenameGame"), Width = 460, SizeToContent = SizeToContent.Height, ResizeMode = ResizeMode.NoResize,
             Background = BackgroundBrush, Foreground = Ink, WindowStartupLocation = WindowStartupLocation.CenterOwner, Content = body };
         window.Resources.Add(typeof(Button), DesignSystem.ButtonStyle());
-        var actions = new WrapPanel(); var save = Button("Salva", (_, _) =>
+        var actions = new WrapPanel(); var save = Button(UiLanguage.Text("LibrarySave"), (_, _) =>
         {
             try { _library = _libraryStore.Rename(game.Id, input.Text); window.DialogResult = true; }
             catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException)
-            { MessageBox.Show(window, e.Message, "Nome non salvato", MessageBoxButton.OK, MessageBoxImage.Information); }
+            { MessageBox.Show(window, e.Message, UiLanguage.Text("LibraryNameCouldNotBe"), MessageBoxButton.OK, MessageBoxImage.Information); }
         }); save.IsDefault = true; actions.Children.Add(save);
-        var cancel = Button("Annulla", (_, _) => window.DialogResult = false); cancel.IsCancel = true; actions.Children.Add(cancel); body.Children.Add(actions);
+        var cancel = Button(UiLanguage.Text("LibraryCancel"), (_, _) => window.DialogResult = false); cancel.IsCancel = true; actions.Children.Add(cancel); body.Children.Add(actions);
         window.Loaded += (_, _) => { input.Focus(); input.SelectAll(); };
-        if (window.ShowDialog() == true) { _libraryMessage = "Nome aggiornato."; Render(); }
+        if (window.ShowDialog() == true) { _libraryMessage = UiLanguage.Text("LibraryNameUpdated"); Render(); }
     }
     private void LinkLibraryVariant(LibraryGame copy)
     {
         if (_busy) return;
         var groups = ReadLibraryVariantGroups();
         var parents = groups.Where(g => g.Original.Id != copy.Id && g.Variants.All(v => v.Id != copy.Id)).Select(g => g.Original).ToArray();
-        if (parents.Length == 0) { _libraryMessage = "Importa prima il gioco originale da associare a questa copia."; Render(); return; }
+        if (parents.Length == 0) { _libraryMessage = UiLanguage.Text("LibraryImportTheOriginalGame"); Render(); return; }
         var body = new StackPanel { Margin = new Thickness(22) };
-        body.Children.Add(Text("Collega la copia Remix", 22, Ink, FontWeights.SemiBold));
-        body.Children.Add(Text("Scegli l'originale che deve contenere questa variante nella libreria. Il collegamento cambia solo la libreria, senza spostare file o modificare profili.", 12, Muted));
-        var source = Text("Copia: " + copy.ExecutablePath, 12, Ink); source.Margin = new Thickness(0, 12, 0, 12); body.Children.Add(source);
-        var label = Text("GIOCO ORIGINALE", 10, Muted, FontWeights.SemiBold); label.Margin = new Thickness(0, 6, 0, 8); body.Children.Add(label);
+        body.Children.Add(Text(UiLanguage.Text("LibraryLinkTheRemixCopy"), 22, Ink, FontWeights.SemiBold));
+        body.Children.Add(Text(UiLanguage.Text("LibraryChooseTheOriginalGame"), 12, Muted));
+        var source = Text(UiLanguage.Text("LibraryCopy") + copy.ExecutablePath, 12, Ink); source.Margin = new Thickness(0, 12, 0, 12); body.Children.Add(source);
+        var label = Text(UiLanguage.Text("LibraryOriginalGame"), 10, Muted, FontWeights.SemiBold); label.Margin = new Thickness(0, 6, 0, 8); body.Children.Add(label);
         var picker = new ComboBox { Padding = new Thickness(10), Margin = new Thickness(0, 0, 0, 18), MinWidth = 400 };
         foreach (var parent in parents) picker.Items.Add(new ComboBoxItem { Content = parent.Title + " · " + parent.ExecutablePath, Tag = parent.Id });
         System.Windows.Automation.AutomationProperties.SetAutomationId(picker, "LibraryVariantParent");
         body.Children.Add(picker);
-        var window = new Window { Owner = this, Title = "Collega copia Remix", Width = 680, SizeToContent = SizeToContent.Height, ResizeMode = ResizeMode.NoResize,
+        var window = new Window { Owner = this, Title = UiLanguage.Text("LibraryLinkRemixCopy"), Width = 680, SizeToContent = SizeToContent.Height, ResizeMode = ResizeMode.NoResize,
             Background = BackgroundBrush, Foreground = Ink, WindowStartupLocation = WindowStartupLocation.CenterOwner, Content = body };
         window.Resources.Add(typeof(Button), DesignSystem.ButtonStyle());
         window.Resources.Add(typeof(ComboBox), DesignSystem.ComboBoxStyle());
-        var actions = new WrapPanel(); var save = Button("Conferma collegamento", (_, _) =>
+        var actions = new WrapPanel(); var save = Button(UiLanguage.Text("LibraryConfirmLink"), (_, _) =>
         {
             if (picker.SelectedItem is not ComboBoxItem { Tag: string originalId }) return;
             try { _library = _libraryStore.LinkRemixVariant(originalId, copy.Id); window.DialogResult = true; }
             catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException)
-            { MessageBox.Show(window, e.Message, "Collegamento non salvato", MessageBoxButton.OK, MessageBoxImage.Information); }
+            { MessageBox.Show(window, e.Message, UiLanguage.Text("LibraryLinkCouldNotBe"), MessageBoxButton.OK, MessageBoxImage.Information); }
         }); save.IsEnabled = false; save.IsDefault = true;
         System.Windows.Automation.AutomationProperties.SetAutomationId(save, "ConfirmLibraryVariantLink");
         picker.SelectionChanged += (_, _) => save.IsEnabled = picker.SelectedItem is ComboBoxItem;
-        actions.Children.Add(save); var cancel = Button("Annulla", (_, _) => window.DialogResult = false); cancel.IsCancel = true; actions.Children.Add(cancel); body.Children.Add(actions);
-        if (window.ShowDialog() == true) { _libraryMessage = "Copia collegata. Scegli Originale o Remix nella scheda del gioco."; Render(); }
+        actions.Children.Add(save); var cancel = Button(UiLanguage.Text("LibraryCancel"), (_, _) => window.DialogResult = false); cancel.IsCancel = true; actions.Children.Add(cancel); body.Children.Add(actions);
+        if (window.ShowDialog() == true) { _libraryMessage = UiLanguage.Text("LibraryCopyLinkedChooseOriginal"); Render(); }
     }
     private void EditLibrary(Func<LibrarySnapshot> change, string message)
     {

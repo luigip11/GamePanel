@@ -33,7 +33,7 @@ internal sealed partial class MainWindow
             BorderBrush = DesignSystem.Color("#3B5940"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(12), Padding = new Thickness(12), Margin = new Thickness(0, 0, 16, 0) };
         header.Children.Add(illustration);
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center }; text.Children.Add(Text(title, 20, Ink, FontWeights.SemiBold));
-        var caption = Text(systemInformation ? "IL SISTEMA SU CUI GIOCHI" : "ADATTATORI DEL SISTEMA", 9, Accent, FontWeights.SemiBold); caption.Margin = new Thickness(0, 6, 0, 0); text.Children.Add(caption);
+        var caption = Text(systemInformation ? UiLanguage.Text("HardwarePresentationYourSystem") : UiLanguage.Text("HardwarePresentationSystemAdapters"), 9, Accent, FontWeights.SemiBold); caption.Margin = new Thickness(0, 6, 0, 0); text.Children.Add(caption);
         Grid.SetColumn(text, 1); header.Children.Add(text); body.Children.Add(header);
         if (systemInformation)
         {
@@ -45,7 +45,7 @@ internal sealed partial class MainWindow
                 var highlight = Text(value, 15, Ink, FontWeights.SemiBold); highlight.Margin = new Thickness(0, 8, 0, 0);
                 System.Windows.Automation.AutomationProperties.SetAutomationId(highlight, id); fact.Children.Add(highlight); specs.Children.Add(fact);
             }
-            Fact("PROCESSORE", Hardware.Processor(), "HardwareCpu"); Fact("SCHEDA GRAFICA", description, "HardwareGpu"); Fact("MEMORIA RAM INSTALLATA", Hardware.Memory(), "HardwareRam");
+            Fact(UiLanguage.Text("HardwarePresentationCPU"), Hardware.Processor(), "HardwareCpu"); Fact(UiLanguage.Text("HardwarePresentationGraphicsCard"), description, "HardwareGpu"); Fact(UiLanguage.Text("HardwarePresentationInstalledRam"), Hardware.Memory(), "HardwareRam");
             body.Children.Add(specs);
         }
         else { var details = Text(description, 12, Muted); details.Margin = new Thickness(0, 14, 0, 0); body.Children.Add(details); }
@@ -53,8 +53,8 @@ internal sealed partial class MainWindow
         {
             var bottom = new StackPanel { Margin = new Thickness(0, 18, 0, 0) };
             bottom.Children.Add(new Border { Height = 1, Background = DesignSystem.Line, Margin = new Thickness(0, 0, 0, 14) });
-            var about = Button("Informazioni di sistema Windows", (_, _) => OpenWindowsSettings("ms-settings:about", "Apri Impostazioni → Sistema → Informazioni sul sistema."));
-            SmallAction(about, "Informazioni di sistema Windows", "info"); about.HorizontalAlignment = HorizontalAlignment.Right; about.Margin = new Thickness(0);
+            var about = Button(UiLanguage.Text("HardwarePresentationWindowsSystemInformation"), (_, _) => OpenWindowsSettings("ms-settings:about", UiLanguage.Text("HardwarePresentationOpenSettingsSystemAbout")));
+            SmallAction(about, UiLanguage.Text("HardwarePresentationWindowsSystemInformation"), "info"); about.HorizontalAlignment = HorizontalAlignment.Right; about.Margin = new Thickness(0);
             about.IsEnabled = !_busy; System.Windows.Automation.AutomationProperties.SetAutomationId(about, "WindowsSystemInfo"); bottom.Children.Add(about); body.Children.Add(bottom);
         }
         var panel = AssetPanel(body, 20);
@@ -65,18 +65,18 @@ internal sealed partial class MainWindow
     {
         try { Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true }); }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException)
-        { MessageBox.Show(this, fallback + "\n" + e.Message, "Impostazioni Windows", MessageBoxButton.OK, MessageBoxImage.Information); }
+        { MessageBox.Show(this, fallback + "\n" + e.Message, UiLanguage.Text("HardwarePresentationWindowsSettings"), MessageBoxButton.OK, MessageBoxImage.Information); }
     }
     private void RenderDlssHardware()
     {
-        IllustratedHardwareCard("GPU rilevate in Windows", (_graphicsAdapters ??= Hardware.DisplayDevices())
-            + "\n\nIl rilevamento elenca le schede disponibili e non misura quale sta usando il gioco. Gli identificativi della mod restano conservati.");
+        IllustratedHardwareCard(UiLanguage.Text("HardwarePresentationGpusDetectedByWindows"), (_graphicsAdapters ??= Hardware.DisplayDevices())
+            + UiLanguage.Text("HardwarePresentationDetectionListsAvailableGpus"));
         var actions = new Grid { Margin = new Thickness(0, 0, 0, 18) };
         actions.ColumnDefinitions.Add(new ColumnDefinition()); actions.ColumnDefinitions.Add(new ColumnDefinition());
-        var screen = FxButton("Schermo e risoluzione", "DlssOpenScreen", (_, _) => OpenGraphicsPage(6), !_busy);
-        DecorateAction(screen, "Schermo e risoluzione", "screen"); screen.Margin = new Thickness(0, 0, 7, 0); actions.Children.Add(screen);
-        var gpu = FxButton("Preferenze GPU di Windows", "DlssGpuSettings", (_, _) => OpenWindowsSettings("ms-settings:display-advancedgraphics", "Apri Impostazioni → Sistema → Schermo → Grafica."), !_busy);
-        DecorateAction(gpu, "Preferenze GPU di Windows", "gpu"); gpu.Margin = new Thickness(7, 0, 0, 0); Grid.SetColumn(gpu, 1); actions.Children.Add(gpu);
+        var screen = FxButton(UiLanguage.Text("HardwarePresentationDisplayAndResolution"), "DlssOpenScreen", (_, _) => OpenGraphicsPage(6), !_busy);
+        DecorateAction(screen, UiLanguage.Text("HardwarePresentationDisplayAndResolution"), "screen"); screen.Margin = new Thickness(0, 0, 7, 0); actions.Children.Add(screen);
+        var gpu = FxButton(UiLanguage.Text("HardwarePresentationWindowsGraphicsPreferences"), "DlssGpuSettings", (_, _) => OpenWindowsSettings("ms-settings:display-advancedgraphics", UiLanguage.Text("HardwarePresentationOpenSettingsSystemDisplay")), !_busy);
+        DecorateAction(gpu, UiLanguage.Text("HardwarePresentationWindowsGraphicsPreferences"), "gpu"); gpu.Margin = new Thickness(7, 0, 0, 0); Grid.SetColumn(gpu, 1); actions.Children.Add(gpu);
         _content.Children.Add(actions);
     }
 }

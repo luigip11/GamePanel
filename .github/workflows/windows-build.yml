@@ -82,6 +82,15 @@ jobs:
       - name: Check desktop startup
         shell: powershell
         run: ./scripts/check-startup.ps1 -ExecutablePath ./artifacts/GamePanel-win-x64/GamePanel.exe -PreviewDirectory ./artifacts/ui-preview -GraphicsFixturePath ./artifacts/graphics-fixture/speed2.exe -AssetFixturePath ./artifacts/asset-fixture/speed2.exe -AssetPackagePath ./artifacts/asphalt-pack-build/GamePanel-AsphaltHD.zip
+      - name: Prepare Italian and English Store screenshots
+        shell: powershell
+        run: ./scripts/prepare-store-screenshots.ps1
+      - name: Store listing screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: GamePanel-Store-screenshots-1.0.0
+          path: artifacts/store-screenshots/
+          if-no-files-found: error
       - name: Verify that unsigned files cannot pass the production-signing gate
         shell: pwsh
         run: ./scripts/check-signature-gate.ps1 -PackageDirectory ./artifacts/GamePanel-win-x64

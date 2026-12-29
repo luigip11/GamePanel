@@ -121,8 +121,9 @@ Check("Versione EXE: risorsa assente non inventa una patch e resta esportabile",
 Check("Versione EXE: legge una vera risorsa versione senza eseguire il file", () =>
 {
     var version = ExecutableVersion.Read(typeof(GameInspector).Assembly.Location);
-    Require(version.ProductVersion?.StartsWith("0.1.0", StringComparison.Ordinal) == true, "Versione prodotto della build non letta.");
-    Require(version.FileVersion?.StartsWith("0.1.0", StringComparison.Ordinal) == true, "Versione file della build non letta.");
+    var expected = AppVersion.Current;
+    Require(version.ProductVersion is string product && AppVersion.Parse(product).CompareTo(expected) == 0, "Versione prodotto della build non letta.");
+    Require(version.FileVersion == $"{expected.Major}.{expected.Minor}.{expected.Patch}.0", "Versione file della build non letta.");
 });
 Check("Rifiuto DLL rinominata EXE", () => Reject(() => new GameInspector().Inspect(Fixture("dll.exe", dll: true))));
 Check("Rifiuto file non PE", () =>

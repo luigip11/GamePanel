@@ -117,4 +117,930 @@ Percorso inserito:
   <data name="VersionMissing" xml:space="preserve"><value>Versione EXE · non dichiarata</value></data>
   <data name="VersionPrefix" xml:space="preserve"><value>Versione EXE · </value></data>
   <data name="YourLibrary" xml:space="preserve"><value>La tua libreria.</value></data>
+  <data name="AssetsAdditionalPacks" xml:space="preserve"><value>Pacchetti aggiuntivi</value></data>
+  <data name="AssetsAdditionsAddedReplacementsReplaced" xml:space="preserve"><value>{0} aggiunte · {1} sostituzioni · {2} rimozioni</value></data>
+  <data name="AssetsADllAloneDoes" xml:space="preserve"><value>La presenza di una DLL è un indizio, non una conferma di funzione attiva. Per i percorsi gestiti vengono ricontrollati EXE, componenti e configurazioni. Le impostazioni presenti nei file non costituiscono una misura degli FPS o dell'utilizzo GPU.</value></data>
+  <data name="AssetsAdvancedTexturesModelsAnd" xml:space="preserve"><value>Avanzate · texture, modelli e strumenti del gioco</value></data>
+  <data name="AssetsAnalyzePackage" xml:space="preserve"><value>Analizza pacchetto</value></data>
+  <data name="AssetsAnalyzeRemixArchive" xml:space="preserve"><value>Analizza archivio Remix 0.4</value></data>
+  <data name="AssetsAnalyzeTheGameTo" xml:space="preserve"><value>Analizza il gioco per vedere profili e componenti disponibili.</value></data>
+  <data name="AssetsAnalyzingPackGameFiles" xml:space="preserve"><value>Analisi del pacchetto · nessuna modifica al gioco</value></data>
+  <data name="AssetsAnOperationWasInterrupted" xml:space="preserve"><value>C'è un'operazione interrotta in HDR / FX o Schermo. Riprendila o annullala nella sua pagina prima di modificare gli asset.</value></data>
+  <data name="AssetsApplyingConfirmedAssetChanges" xml:space="preserve"><value>Applicazione delle modifiche asset confermate</value></data>
+  <data name="AssetsApplyPack" xml:space="preserve"><value>Applica pacchetto</value></data>
+  <data name="AssetsApplyTheManagedWidescreen" xml:space="preserve"><value>Applica prima il Widescreen Fix gestito nella pagina Schermo: le texture condividono il suo ASI loader.</value></data>
+  <data name="AssetsApplyTheManagedWidescreen87" xml:space="preserve"><value>Applica prima il Widescreen Fix gestito dalla pagina Schermo: le texture richiedono il suo ASI loader.</value></data>
+  <data name="AssetsArchiveSha" xml:space="preserve"><value>SHA-256 archivio: </value></data>
+  <data name="AssetsArchiveVerifiedCheckIts" xml:space="preserve"><value>Archivio verificato. Controlla origine e modifiche prima di applicare il pacchetto.</value></data>
+  <data name="AssetsAssetOperationCompletedAnd" xml:space="preserve"><value>Operazione asset completata e verificata.</value></data>
+  <data name="AssetsAssetStateCouldNot" xml:space="preserve"><value>Stato asset non leggibile: </value></data>
+  <data name="AssetsAuthor" xml:space="preserve"><value>Autore: </value></data>
+  <data name="AssetsAuthorSProjectUnderground" xml:space="preserve"><value>Progetto autore · Underground 2 Remix</value></data>
+  <data name="AssetsAvailableFeaturesDependOn" xml:space="preserve"><value>Le funzioni disponibili dipendono dal gioco selezionato.</value></data>
+  <data name="AssetsBeforeWritingGamepanelChecks" xml:space="preserve"><value>Prima di scrivere, GamePanel ricontrolla l'eseguibile, le copie e i file presenti. Se un altro strumento ha modificato un file, l'operazione si ferma.</value></data>
+  <data name="AssetsBrowseTheAuthorS" xml:space="preserve"><value>Consulta il progetto dell'autore o controlla l'archivio locale. Analisi ed esportazione servono alla verifica dei componenti; la copia sperimentale si prepara dal riquadro in cima alla scheda. Nessun pacchetto personaggi documentato è disponibile.</value></data>
+  <data name="AssetsCancelAndRecoverFiles" xml:space="preserve"><value>Annulla e recupera i file</value></data>
+  <data name="AssetsChangesAppliedAndVerified" xml:space="preserve"><value>Modifiche applicate e verificate. Avvia o riavvia il gioco per controllare gli asset.</value></data>
+  <data name="AssetsChooseAGame" xml:space="preserve"><value>Scegli il gioco</value></data>
+  <data name="AssetsChooseAGameTo" xml:space="preserve"><value>Scegli un gioco. GamePanel mostrerà i percorsi disponibili.</value></data>
+  <data name="AssetsChooseZip" xml:space="preserve"><value>Scegli ZIP</value></data>
+  <data name="AssetsCompatibility" xml:space="preserve"><value>Compatibilità</value></data>
+  <data name="AssetsCompleteRecoveryFirst" xml:space="preserve"><value>Prima completa il recupero</value></data>
+  <data name="AssetsConfirm" xml:space="preserve"><value>Conferma </value></data>
+  <data name="AssetsConfirmApplying" xml:space="preserve"><value>Conferma applicazione di «</value></data>
+  <data name="AssetsConfirmRemovalOf" xml:space="preserve"><value>Conferma rimozione di «</value></data>
+  <data name="AssetsConfirmTheListedChanges" xml:space="preserve"><value>Conferma solo le modifiche elencate. Le sostituzioni conservano copie verificate degli originali; l'eseguibile analizzato e i file verranno ricontrollati prima della scrittura.</value></data>
+  <data name="AssetsCouldNotOpenSource" xml:space="preserve"><value>Impossibile aprire la fonte: </value></data>
+  <data name="AssetsDeclaredAuthor" xml:space="preserve"><value>Autore dichiarato: </value></data>
+  <data name="AssetsDeclaredFiles" xml:space="preserve"><value> file dichiarati</value></data>
+  <data name="AssetsDeclaredMetadataAuthorUnverified" xml:space="preserve"><value>METADATI DICHIARATI · AUTORE NON VERIFICATO</value></data>
+  <data name="AssetsDeclaredSource" xml:space="preserve"><value>
+Origine dichiarata: </value></data>
+  <data name="AssetsDisabled" xml:space="preserve"><value>Disattivato</value></data>
+  <data name="AssetsDiscardPreview" xml:space="preserve"><value>Scarta anteprima</value></data>
+  <data name="AssetsDownloadKAsphaltAnd" xml:space="preserve"><value>Scarica asfalto 2K e prepara anteprima</value></data>
+  <data name="AssetsEnabled" xml:space="preserve"><value>Attivo</value></data>
+  <data name="AssetsExportComponentsForVerification" xml:space="preserve"><value>Esporta componenti per verifica</value></data>
+  <data name="AssetsFiles" xml:space="preserve"><value> file</value></data>
+  <data name="AssetsFor" xml:space="preserve"><value> di «</value></data>
+  <data name="AssetsGameGraphics" xml:space="preserve"><value>Grafica del gioco</value></data>
+  <data name="AssetsImportAZipOf" xml:space="preserve"><value>Importa uno ZIP di texture o modelli con manifest GamePanel. L'analisi prepara l'elenco delle modifiche; applicale solo dopo averlo controllato.</value></data>
+  <data name="AssetsKAsphalt" xml:space="preserve"><value>Asfalto 2K</value></data>
+  <data name="AssetsKAsphaltInstalledManage" xml:space="preserve"><value>Asfalto 2K installato · gestiscilo in I tuoi componenti</value></data>
+  <data name="AssetsKAsphaltIsCached" xml:space="preserve"><value>Asfalto 2K pronto in cache. Controlla l'anteprima prima di applicarlo al gioco.</value></data>
+  <data name="AssetsModels" xml:space="preserve"><value>Modelli</value></data>
+  <data name="AssetsNoSeparateManagedAsset" xml:space="preserve"><value>Nessun pacchetto separato gestito in questa cartella. I profili e gli altri componenti sono indicati sopra; le operazioni disponibili sono nella scheda Configura.</value></data>
+  <data name="AssetsOpenLibraryAndSelect" xml:space="preserve"><value>Apri Libreria e seleziona la tua copia. L'anteprima sarà legata all'hash dell'eseguibile analizzato.</value></data>
+  <data name="AssetsOperationCanceledAndPrevious" xml:space="preserve"><value>Operazione annullata: stato asset precedente recuperato.</value></data>
+  <data name="AssetsOperationNeedsRecovery" xml:space="preserve"><value>Operazione da recuperare</value></data>
+  <data name="AssetsPathChangedAnalyzeThe" xml:space="preserve"><value>Percorso cambiato. Analizza il pacchetto per preparare una nuova anteprima.</value></data>
+  <data name="AssetsPathToTheZip" xml:space="preserve"><value>Percorso dello ZIP con GamePanelAssetPack.json</value></data>
+  <data name="AssetsPreparingKAsphaltGame" xml:space="preserve"><value>Preparazione asfalto 2K · nessuna modifica al gioco</value></data>
+  <data name="AssetsPreparingPackChangesGame" xml:space="preserve"><value>Preparazione modifica pacchetto · nessuna scrittura al gioco</value></data>
+  <data name="AssetsPreparingPackRemovalGame" xml:space="preserve"><value>Preparazione rimozione pacchetto · nessuna scrittura al gioco</value></data>
+  <data name="AssetsPreview" xml:space="preserve"><value>Anteprima </value></data>
+  <data name="AssetsPreviewChangesAndClose" xml:space="preserve"><value>Le modifiche richiedono un'anteprima e conservano copie verificate dei file gestiti. File cambiati da altri strumenti bloccano ulteriori scritture. Chiudi il gioco prima di applicare o ripristinare. Libreria, cache e backup restano nei dati utente.</value></data>
+  <data name="AssetsPreviewDisabling" xml:space="preserve"><value>Prepara disattivazione</value></data>
+  <data name="AssetsPreviewDiscardedGameFiles" xml:space="preserve"><value>Anteprima scartata. Nessun file del gioco modificato.</value></data>
+  <data name="AssetsPreviewEnabling" xml:space="preserve"><value>Prepara attivazione</value></data>
+  <data name="AssetsPreviewGameFilesUnchanged" xml:space="preserve"><value>ANTEPRIMA · NESSUN FILE DEL GIOCO MODIFICATO</value></data>
+  <data name="AssetsPreviewRemoval" xml:space="preserve"><value>Prepara rimozione</value></data>
+  <data name="AssetsProfilesAndComponents" xml:space="preserve"><value>Profili e componenti</value></data>
+  <data name="AssetsProfilesAndComponentsFor" xml:space="preserve"><value>Profili e componenti per </value></data>
+  <data name="AssetsProfilesContainRendererSettings" xml:space="preserve"><value>Un profilo raccoglie impostazioni del renderer; texture e modelli sono dati separati. GamePanel propone strumenti specifici solo per i giochi riconosciuti. Le funzioni di un titolo non vengono applicate automaticamente agli altri.</value></data>
+  <data name="AssetsReadyReviewTheFiles" xml:space="preserve"><value> pronta. Controlla i file prima di confermare.</value></data>
+  <data name="AssetsRecoveringPreviousAssets" xml:space="preserve"><value>Recupero degli asset precedenti</value></data>
+  <data name="AssetsRecoveryAndPersonalData" xml:space="preserve"><value>Ripristino e dati personali</value></data>
+  <data name="AssetsRemixSourcesAndComponents" xml:space="preserve"><value>Fonti e componenti Remix 0.4</value></data>
+  <data name="AssetsRemovalPreviewReadyManaged" xml:space="preserve"><value>Anteprima rimozione pronta. I file originali gestiti saranno ripristinati dove previsto.</value></data>
+  <data name="AssetsRemoveTheInstalledDirectx" xml:space="preserve"><value>Il percorso DirectX è installato. Rimuovilo prima di usare il runtime TexWizard.</value></data>
+  <data name="AssetsRemoveTheInstalledDirectx86" xml:space="preserve"><value>Il percorso DirectX è installato. Rimuovilo prima di usare i pacchetti TexWizard.</value></data>
+  <data name="AssetsResumeAssetOperation" xml:space="preserve"><value>Riprendi operazione asset</value></data>
+  <data name="AssetsResumingAssetOperation" xml:space="preserve"><value>Ripresa operazione asset</value></data>
+  <data name="AssetsRtxRemixAssetRepository" xml:space="preserve"><value>Repository asset RTX Remix</value></data>
+  <data name="AssetsRtxRemixSourcesAnd" xml:space="preserve"><value>RTX REMIX · FONTI E VERIFICA</value></data>
+  <data name="AssetsSelectAGameIn" xml:space="preserve"><value>Seleziona un gioco dalla libreria per configurare la grafica.</value></data>
+  <data name="AssetsSelectAGamepanelAsset" xml:space="preserve"><value>Seleziona un pacchetto asset GamePanel</value></data>
+  <data name="AssetsSelectAndAnalyzeUnderground" xml:space="preserve"><value>Seleziona e analizza Underground 2.</value></data>
+  <data name="AssetsSource" xml:space="preserve"><value>
+Origine: </value></data>
+  <data name="AssetsSourceLinksOpenIn" xml:space="preserve"><value>Le fonti si aprono nel browser; gli strumenti leggono il tuo archivio locale. Nessuna mod viene installata da questo riquadro.</value></data>
+  <data name="AssetsTextures" xml:space="preserve"><value>Texture</value></data>
+  <data name="AssetsTexturesRequireCompatibleUnderground" xml:space="preserve"><value>Texture: Underground 2 compatibile e Widescreen Fix gestito richiesti. Modelli: solo sostituzioni di file auto esistenti, senza download del loader texture.</value></data>
+  <data name="AssetsTexwizardSpecificBuilds" xml:space="preserve"><value>PERCORSO TEXWIZARD · BUILD SPECIFICHE</value></data>
+  <data name="AssetsTheFilesAlreadyMatch" xml:space="preserve"><value>I file sono già nello stato richiesto.</value></data>
+  <data name="AssetsTheRecoveryRecordContains" xml:space="preserve"><value>Il journal conserva le modifiche interrotte. Chiudi il gioco e scegli se completarle o recuperare lo stato precedente.</value></data>
+  <data name="AssetsThreeOriginalRoadTextures" xml:space="preserve"><value>Tre superfici stradali originali a 2048 × 2048 per Underground 2 compatibile. Gli altri materiali e la geometria conservano il dettaglio del gioco.</value></data>
+  <data name="AssetsVerifiedRecovery" xml:space="preserve"><value>Recupero verificato</value></data>
+  <data name="AssetsYourAssetPack" xml:space="preserve"><value>Il tuo pacchetto</value></data>
+  <data name="AssetsZipPackagePath" xml:space="preserve"><value>Percorso pacchetto ZIP</value></data>
+  <data name="AssetsZipPacksZipZip" xml:space="preserve"><value>Pacchetti ZIP (*.zip)|*.zip</value></data>
+  <data name="AutomaticAssetsAcceptThePartialBatch" xml:space="preserve"><value>Accetto il lotto parziale; le sostituzioni non verranno attivate automaticamente.</value></data>
+  <data name="AutomaticAssetsActivationIncompleteCheckDirectx" xml:space="preserve"><value>Attivazione non completata; controlla lo stato DirectX prima di riprendere.</value></data>
+  <data name="AutomaticAssetsArchiveAndOriginalsVerified" xml:space="preserve"><value>Archivio e originali verificati. Controlla i file delle tre auto prima di installare le correzioni.</value></data>
+  <data name="AutomaticAssetsAuthorSSourceSmol" xml:space="preserve"><value>Fonte autore · Smol Model Fix</value></data>
+  <data name="AutomaticAssetsAutomaticTexturesFromCaptures" xml:space="preserve"><value>Texture automatiche dalle catture</value></data>
+  <data name="AutomaticAssetsCarFixesInstalled" xml:space="preserve"><value>Correzioni auto installate</value></data>
+  <data name="AutomaticAssetsCarModelFixes" xml:space="preserve"><value>Correzioni ai modelli auto</value></data>
+  <data name="AutomaticAssetsChooseSmolArchive" xml:space="preserve"><value>Scegli archivio Smol</value></data>
+  <data name="AutomaticAssetsCompletedResultInstalledcountTextures" xml:space="preserve"><value>{0} texture installate · {1} già presenti. </value></data>
+  <data name="AutomaticAssetsDownloadAndPreviewCar" xml:space="preserve"><value>Scarica e prepara correzioni auto</value></data>
+  <data name="AutomaticAssetsGolfLexusIsNissan" xml:space="preserve"><value>Golf · Lexus IS300 · Nissan Sentra. Correzioni mirate alle geometrie originali, con le texture locali conservate. Nessun pacchetto high poly, città o personaggi. Gli altri contenuti dell'archivio Smol non vengono installati.</value></data>
+  <data name="AutomaticAssetsIfTheDownloadIs" xml:space="preserve"><value>Se il download non è disponibile, seleziona il RAR originale già scaricato: dimensione e SHA-256 devono coincidere con la versione verificata. La preparazione non modifica il gioco. Dopo aver controllato l'anteprima, chiudi il gioco e installa; gli originali vengono salvati per il ripristino.</value></data>
+  <data name="AutomaticAssetsInstallationCouldNotBe" xml:space="preserve"><value>Installazione non completata</value></data>
+  <data name="AutomaticAssetsInstallationInterrupted" xml:space="preserve"><value>Installazione interrotta</value></data>
+  <data name="AutomaticAssetsInstallCarFixes" xml:space="preserve"><value>Installa correzioni auto</value></data>
+  <data name="AutomaticAssetsInstallingCarFixes" xml:space="preserve"><value>Installazione delle correzioni auto in corso.</value></data>
+  <data name="AutomaticAssetsInstallingPreparedTexturesClose" xml:space="preserve"><value>Installazione di tutte le texture preparate · chiudi il gioco</value></data>
+  <data name="AutomaticAssetsInstallingTextures" xml:space="preserve"><value>Installazione delle texture in corso.</value></data>
+  <data name="AutomaticAssetsInstallingThreeCarFixes" xml:space="preserve"><value>Installazione correzioni delle tre auto · copie degli originali verificate</value></data>
+  <data name="AutomaticAssetsInstallPreparedTextures" xml:space="preserve"><value>Installa texture preparate</value></data>
+  <data name="AutomaticAssetsInstallTheComponentWith" xml:space="preserve"><value>Installa prima il componente con «Prepara texture DirectX» nel riquadro seguente. Le catture già presenti restano disponibili.</value></data>
+  <data name="AutomaticAssetsInterruptedCompletedResultInstalledcount" xml:space="preserve"><value>Operazione interrotta: {0} installate, {1} già presenti. Premi Installa per riprendere; nessuna attivazione automatica.</value></data>
+  <data name="AutomaticAssetsNoCompatibleCapturesTo" xml:space="preserve"><value>Nessuna cattura compatibile da preparare. Controlla le esclusioni e la cartella dump.</value></data>
+  <data name="AutomaticAssetsPartialBatchSavedActivate" xml:space="preserve"><value>Lotto parziale salvato; attivazione automatica non eseguita.</value></data>
+  <data name="AutomaticAssetsPartialOrIncompleteInstallation" xml:space="preserve"><value>Installazione parziale o da completare</value></data>
+  <data name="AutomaticAssetsPartialPreparation" xml:space="preserve"><value> · PREPARAZIONE PARZIALE</value></data>
+  <data name="AutomaticAssetsPartialSmolFixesFor" xml:space="preserve"><value>Smol parziale: correzioni ai modelli originali di Golf, IS300 e Sentra.</value></data>
+  <data name="AutomaticAssetsPartialSmolThreeCars" xml:space="preserve"><value>SMOL PARZIALE · TRE AUTO</value></data>
+  <data name="AutomaticAssetsPreparationUsesGamepanelS" xml:space="preserve"><value>La preparazione usa la cache di GamePanel e non modifica il gioco. Controlla quantità, spazio ed esclusioni, poi chiudi il gioco e installa. Un lotto completo viene anche attivato; l'annullamento conserva le texture già installate e permette di riprendere.</value></data>
+  <data name="AutomaticAssetsPrepareAllTextures" xml:space="preserve"><value>Prepara tutte le texture</value></data>
+  <data name="AutomaticAssetsPreparedFilescountTexturesReady" xml:space="preserve"><value>{0} texture pronte · {1:0.0} MiB · {2} escluse</value></data>
+  <data name="AutomaticAssetsPrepareReviewInstall" xml:space="preserve"><value>PREPARA · CONTROLLA · INSTALLA</value></data>
+  <data name="AutomaticAssetsPrepareSavedCapturesTogether" xml:space="preserve"><value>Le catture già salvate possono essere preparate tutte insieme, senza scegliere ogni hash.</value></data>
+  <data name="AutomaticAssetsPreparingCapturedTexturesGame" xml:space="preserve"><value>Preparazione di tutte le texture catturate · nessuna modifica al gioco</value></data>
+  <data name="AutomaticAssetsPreparingCaptures" xml:space="preserve"><value>Preparazione delle catture in corso.</value></data>
+  <data name="AutomaticAssetsPreparingCarFixes" xml:space="preserve"><value>Preparazione delle correzioni auto in corso.</value></data>
+  <data name="AutomaticAssetsPreparingSmolFixesGame" xml:space="preserve"><value>Preparazione correzioni Smol · nessuna modifica al gioco</value></data>
+  <data name="AutomaticAssetsPreviewPlanChangesCount" xml:space="preserve"><value>Anteprima · {0} modifiche · tre auto</value></data>
+  <data name="AutomaticAssetsReplacementsEnabledLaunchThe" xml:space="preserve"><value>Sostituzioni attive: avvia il gioco per verificarle.</value></data>
+  <data name="AutomaticAssetsSelectTheOriginalSmol" xml:space="preserve"><value>Seleziona il RAR originale Smol Model Fix</value></data>
+  <data name="AutomaticAssetsSmolArchiveRarRar" xml:space="preserve"><value>Archivio Smol (*.rar)|*.rar</value></data>
+  <data name="AutomaticAssetsSmolFixesVerifiedFor" xml:space="preserve"><value>Correzioni Smol installate e verificate per Golf, IS300 e Sentra. Avvia il gioco per controllarle; il pacchetto è gestibile in I tuoi componenti.</value></data>
+  <data name="AutomaticAssetsTexturesCachedReviewThe" xml:space="preserve"><value>Texture pronte in cache. Controlla il riepilogo prima di installarle tutte.</value></data>
+  <data name="AutomaticAssetsTexturesInstalledAndEnabled" xml:space="preserve"><value>Texture installate e attive</value></data>
+  <data name="AutomaticAssetsUpscalesCapturedDdsFiles" xml:space="preserve"><value>Ingrandimento 2× delle DDS catturate fino a 512 × 512, con uscita fino a 1024 × 1024. Conserva contenuto e trasparenza; è interpolazione, non AI, nuovi materiali o geometrie. Ogni hash viene associato alla propria cattura.</value></data>
+  <data name="BackupPresentationDelete" xml:space="preserve"><value>Elimina</value></data>
+  <data name="BackupPresentationDeleteRestorePoint" xml:space="preserve"><value>Elimina punto di ripristino</value></data>
+  <data name="BackupPresentationDeletingTheSelectedBackup" xml:space="preserve"><value>Eliminazione del backup selezionato</value></data>
+  <data name="BackupPresentationInspect" xml:space="preserve"><value>Esamina</value></data>
+  <data name="BackupPresentationNoBackupsAreLoaded" xml:space="preserve"><value>Nessun backup caricato per questa copia. Crea un punto di ripristino oppure carica i backup del percorso selezionato.</value></data>
+  <data name="BackupPresentationPathUnavailable" xml:space="preserve"><value>Percorso non disponibile</value></data>
+  <data name="BackupPresentationRestorePointDeletedYour" xml:space="preserve"><value>Punto di ripristino eliminato. I file del gioco sono conservati.</value></data>
+  <data name="BackupPresentationYourRestorePoints" xml:space="preserve"><value>I tuoi punti di ripristino</value></data>
+  <data name="CoversChooseALocalImage" xml:space="preserve"><value>Scegli un’immagine locale oppure cerca online per titolo.</value></data>
+  <data name="CoversChooseLocalImage" xml:space="preserve"><value>Scegli immagine locale…</value></data>
+  <data name="CoversCouldNotOpenSource" xml:space="preserve"><value>Fonte non aperta</value></data>
+  <data name="CoversCover" xml:space="preserve"><value>Copertina</value></data>
+  <data name="CoversCoverCouldNotBe" xml:space="preserve"><value>Copertina non importata</value></data>
+  <data name="CoversCoverFor" xml:space="preserve"><value>Copertina per </value></data>
+  <data name="CoversCoverRemovedGameFiles" xml:space="preserve"><value>Copertina rimossa. I file del gioco restano conservati.</value></data>
+  <data name="CoversCoverSavedLocallyAnd" xml:space="preserve"><value>Copertina salvata localmente. La stessa immagine è condivisa da Originale e Remix.</value></data>
+  <data name="CoversGameCover" xml:space="preserve"><value>Copertina del gioco</value></data>
+  <data name="CoversImagesPngJpgJpeg" xml:space="preserve"><value>Immagini (*.png;*.jpg;*.jpeg)|*.png;*.jpg;*.jpeg</value></data>
+  <data name="CoversRemoveCover" xml:space="preserve"><value>Rimuovi copertina</value></data>
+  <data name="CoversSearchOnline" xml:space="preserve"><value>Cerca automaticamente online…</value></data>
+  <data name="CoversSourceWikipedia" xml:space="preserve"><value>Fonte: Wikipedia</value></data>
+  <data name="DataProtectionBeforeCreatingYourFirst" xml:space="preserve"><value>Prima del primo backup Store scegli uno ZIP esterno, per esempio in Documenti. Verrà aggiornato dopo ogni backup e potrà essere importato dopo una reinstallazione. Se annulli, il nuovo backup non viene creato.</value></data>
+  <data name="DataProtectionCheckTheExternalCopy" xml:space="preserve"><value>Controlla la posizione della copia esterna: </value></data>
+  <data name="DataProtectionChooseTheExternalZip" xml:space="preserve"><value>Scegli la copia ZIP esterna, conservata anche dopo la disinstallazione</value></data>
+  <data name="DataProtectionCloseAnywayInternalData" xml:space="preserve"><value>
+
+Chiudere comunque? I dati interni restano conservati finché non disinstalli o reimposti l'app.</value></data>
+  <data name="DataProtectionExportingGamepanelData" xml:space="preserve"><value>Esportazione dei dati di GamePanel</value></data>
+  <data name="DataProtectionExportYourLibraryPreferences" xml:space="preserve"><value>Esporta libreria, preferenze e backup fuori dall'app</value></data>
+  <data name="DataProtectionExternalLocationSavedGamepanel" xml:space="preserve"><value>Posizione esterna impostata. Lo ZIP viene sostituito solo dopo aver verificato la nuova copia.</value></data>
+  <data name="DataProtectionGamepanelExport" xml:space="preserve"><value>GamePanel · esportazione</value></data>
+  <data name="DataProtectionGamepanelExternalCopy" xml:space="preserve"><value>GamePanel · copia esterna</value></data>
+  <data name="DataProtectionGamepanelOperationInProgress" xml:space="preserve"><value>GamePanel · operazione in corso</value></data>
+  <data name="DataProtectionGamepanelProtectBackups" xml:space="preserve"><value>GamePanel · proteggi i backup</value></data>
+  <data name="DataProtectionImportKeepsIdenticalData" xml:space="preserve"><value>
+
+Importazione senza sovrascrittura: dati identici vengono mantenuti, dati diversi bloccano l'operazione. Le copie originali non vengono eliminate. Gli archivi possono contenere percorsi personali e copie di EXE: conservarli privatamente.</value></data>
+  <data name="DataProtectionTheExternalCopyCould" xml:space="preserve"><value>
+
+La copia esterna non può essere aggiornata. Chiudere comunque? Non disinstallare prima di un'esportazione valida.</value></data>
+  <data name="DataProtectionTheInternalBackupWas" xml:space="preserve"><value>Il backup interno è conservato, ma la copia esterna non è aggiornata. L'operazione è stata interrotta: controlla la destinazione prima di proseguire. </value></data>
+  <data name="DataProtectionUpdatingTheExternalCopy" xml:space="preserve"><value>Aggiornamento della copia esterna prima di chiudere</value></data>
+  <data name="DataProtectionVerifyingTheExternalCopy" xml:space="preserve"><value>Verifica della copia esterna</value></data>
+  <data name="DataProtectionWaitForTheOperation" xml:space="preserve"><value>Attendi il termine dell'operazione oppure interrompila prima di chiudere.</value></data>
+  <data name="DataProtectionWarningExternalCopyNot" xml:space="preserve"><value>ATTENZIONE: copia esterna non configurata.</value></data>
+  <data name="DataProtectionWarningInternalDataWas" xml:space="preserve"><value>ATTENZIONE: dati conservati internamente, ma copia esterna NON aggiornata. Prima di disinstallare esporta i dati. </value></data>
+  <data name="DirectXTexturePreviewChooseADdsOr" xml:space="preserve"><value>Scegli un DDS o usa l'asfalto GamePanel 2K.</value></data>
+  <data name="DirectXTexturePreviewChooseAVerifiedCapture" xml:space="preserve"><value>Scegli una cattura verificata.</value></data>
+  <data name="DirectXTexturePreviewLoadingPreview" xml:space="preserve"><value>Caricamento anteprima…</value></data>
+  <data name="DirectXTexturePreviewNoPreviewIsAvailable" xml:space="preserve"><value>Anteprima non disponibile per questo DDS.</value></data>
+  <data name="DirectXTexturePreviewOriginalCapture" xml:space="preserve"><value>Cattura originale</value></data>
+  <data name="DirectXTexturePreviewPreviewUnavailable" xml:space="preserve"><value>Anteprima non disponibile: </value></data>
+  <data name="DirectXTexturePreviewReplacementDdsFilePreview" xml:space="preserve"><value>DDS sostitutivo · anteprima file</value></data>
+  <data name="DirectXTexturePreviewSelectATextureTo" xml:space="preserve"><value>Seleziona una texture per l'anteprima.</value></data>
+  <data name="DirectXTexturePreviewTheDdsChangedWhile" xml:space="preserve"><value>DDS cambiato durante la lettura dell'anteprima.</value></data>
+  <data name="DirectXTexturePreviewThePreviewDoesNot" xml:space="preserve"><value>Formato non supportato dall'anteprima.</value></data>
+  <data name="DirectXTexturesActiveReplacements" xml:space="preserve"><value>SOSTITUZIONI ATTIVE</value></data>
+  <data name="DirectXTexturesAdd" xml:space="preserve"><value>Aggiungi</value></data>
+  <data name="DirectXTexturesADdsReplacementWas" xml:space="preserve"><value>Una sostituzione DDS è rimasta interrotta. Chiudi il gioco e recupera l'operazione prima di applicare altre modifiche.</value></data>
+  <data name="DirectXTexturesAfterUsingDumpAll" xml:space="preserve"><value>Hai già usato Dump all textures? Usa «Prepara tutte le texture» in alto.
+Per una sostituzione manuale: premi INSERT nel gioco, riconosci una superficie con Blink e salva la DDS. Chiudi il gioco, aggiorna le catture e associa il tuo DDS alla superficie scelta.</value></data>
+  <data name="DirectXTexturesApplyingApprovedDirectxChanges" xml:space="preserve"><value>Applicazione delle modifiche DirectX approvate</value></data>
+  <data name="DirectXTexturesApplyTheManagedWidescreen" xml:space="preserve"><value>Applica prima il Widescreen Fix gestito nella pagina Schermo: viene usato il suo ASI loader.</value></data>
+  <data name="DirectXTexturesCancelAndRecoverDds" xml:space="preserve"><value>Annulla e recupera DDS</value></data>
+  <data name="DirectXTexturesCancelAndRecoverFiles" xml:space="preserve"><value>Annulla e recupera i file</value></data>
+  <data name="DirectXTexturesCapturedTextureToReplace" xml:space="preserve"><value>Texture acquisita da sostituire</value></data>
+  <data name="DirectXTexturesCapturesAndPersonalTextures" xml:space="preserve"><value>Le catture e le texture personali restano nella cartella dati di GamePanel. Chiudi il gioco prima di confermare.</value></data>
+  <data name="DirectXTexturesCapturesForManualDiagnostics" xml:space="preserve"><value>Catture per la diagnosi manuale</value></data>
+  <data name="DirectXTexturesCheckDirectxStatus" xml:space="preserve"><value>Stato DirectX da verificare: </value></data>
+  <data name="DirectXTexturesChooseACaptureYou" xml:space="preserve"><value>Scegli la cattura che hai riconosciuto nel gioco. La sostituzione sarà legata al suo contenuto, anche se l'eseguibile usa un layout diverso da TexWizard.</value></data>
+  <data name="DirectXTexturesChooseReplacementDds" xml:space="preserve"><value>Scegli DDS sostitutivo</value></data>
+  <data name="DirectXTexturesConfirmDirectxChanges" xml:space="preserve"><value>Conferma modifiche DirectX</value></data>
+  <data name="DirectXTexturesConfirmTextureLink" xml:space="preserve"><value>Conferma associazione texture</value></data>
+  <data name="DirectXTexturesConfirmTextureRemoval" xml:space="preserve"><value>Conferma rimozione texture</value></data>
+  <data name="DirectXTexturesDdsReplacementCanceledAnd" xml:space="preserve"><value>Sostituzione DDS annullata e stato precedente recuperato.</value></data>
+  <data name="DirectXTexturesDdsReplacementCompleted" xml:space="preserve"><value>Sostituzione DDS completata.</value></data>
+  <data name="DirectXTexturesDdsTextureDdsDds" xml:space="preserve"><value>Texture DDS (*.dds)|*.dds</value></data>
+  <data name="DirectXTexturesDiagnosticsAndManualReplacements" xml:space="preserve"><value>Diagnosi e sostituzioni manuali</value></data>
+  <data name="DirectXTexturesDirectxcapturesCountVerifiedCaptures" xml:space="preserve"><value>{0} catture verificate · {1} sostituzioni gestite</value></data>
+  <data name="DirectXTexturesDirectxComponentReadyLaunch" xml:space="preserve"><value>Componente DirectX pronto. Avvia normalmente il gioco per verificare il pannello INSERT e una singola superficie.</value></data>
+  <data name="DirectXTexturesDirectxComponentRemovedCaptures" xml:space="preserve"><value>Componente DirectX rimosso. Catture e sostituzioni personali conservate.</value></data>
+  <data name="DirectXTexturesDirectxExperimental" xml:space="preserve"><value>DIRECTX 9 · SPERIMENTALE</value></data>
+  <data name="DirectXTexturesDirectxOperationCompleted" xml:space="preserve"><value>Operazione DirectX completata.</value></data>
+  <data name="DirectXTexturesDirectxPreview" xml:space="preserve"><value>ANTEPRIMA DIRECTX</value></data>
+  <data name="DirectXTexturesDirectxPreviewDiscarded" xml:space="preserve"><value>Anteprima DirectX scartata.</value></data>
+  <data name="DirectXTexturesDisablingIsReadyConfirm" xml:space="preserve"><value>Disattivazione pronta. Conferma per tornare alla sola acquisizione.</value></data>
+  <data name="DirectXTexturesDiscardPreview" xml:space="preserve"><value>Scarta anteprima</value></data>
+  <data name="DirectXTexturesFirstTestCapture" xml:space="preserve"><value>PRIMA PROVA · ACQUISIZIONE</value></data>
+  <data name="DirectXTexturesGamepanelKAsphaltSelected" xml:space="preserve"><value>Asfalto GamePanel 2K selezionato. Scegli una cattura riconosciuta dell'asfalto prima di associare la texture.</value></data>
+  <data name="DirectXTexturesLink" xml:space="preserve"><value>Associare «</value></data>
+  <data name="DirectXTexturesLinkAndSaveReplacement" xml:space="preserve"><value>Associa e salva sostituzione</value></data>
+  <data name="DirectXTexturesNoReplacementDdsSelected" xml:space="preserve"><value>Nessun DDS sostitutivo selezionato.</value></data>
+  <data name="DirectXTexturesNoVerifiedCapturesSave" xml:space="preserve"><value>Nessuna cattura verificata: salva le DDS dal pannello INSERT durante una gara.</value></data>
+  <data name="DirectXTexturesNoVerifiedDdsCaptures" xml:space="preserve"><value>Non ci sono ancora catture DDS verificate. Salvale dal pannello INSERT durante il gioco. La preparazione automatica usa tutte le catture compatibili senza richiedere una selezione individuale.</value></data>
+  <data name="DirectXTexturesOneSurfaceAtA" xml:space="preserve"><value>Una superficie alla volta</value></data>
+  <data name="DirectXTexturesOpenTextureFolder" xml:space="preserve"><value>Apri cartella texture</value></data>
+  <data name="DirectXTexturesOperationInterruptedCloseThe" xml:space="preserve"><value>Operazione interrotta. Chiudi il gioco, poi riprendi o recupera i file precedenti.</value></data>
+  <data name="DirectXTexturesPrepareTheComponentThen" xml:space="preserve"><value>Prepara il componente, poi verifica una texture nel gioco.</value></data>
+  <data name="DirectXTexturesPreparingDirectxComponentRemoval" xml:space="preserve"><value>Preparazione rimozione componente DirectX</value></data>
+  <data name="DirectXTexturesPreparingDirectxSettings" xml:space="preserve"><value>Preparazione parametri DirectX</value></data>
+  <data name="DirectXTexturesPreparingDirectxTexturesGame" xml:space="preserve"><value>Preparazione texture DirectX · nessuna modifica al gioco</value></data>
+  <data name="DirectXTexturesPreviewComponentRemoval" xml:space="preserve"><value>Prepara rimozione componente</value></data>
+  <data name="DirectXTexturesPreviewDirectxTextures" xml:space="preserve"><value>Prepara texture DirectX</value></data>
+  <data name="DirectXTexturesPreviewDisablingReplacements" xml:space="preserve"><value>Prepara disattivazione sostituzioni</value></data>
+  <data name="DirectXTexturesPreviewEnablingReplacements" xml:space="preserve"><value>Prepara attivazione sostituzioni</value></data>
+  <data name="DirectXTexturesPreviousDirectxStateRestored" xml:space="preserve"><value>Stato DirectX precedente recuperato.</value></data>
+  <data name="DirectXTexturesReadingDirectxCapturesGame" xml:space="preserve"><value>Lettura catture DirectX · nessuna modifica al gioco</value></data>
+  <data name="DirectXTexturesRecoveringDdsReplacement" xml:space="preserve"><value>Recupero sostituzione DDS</value></data>
+  <data name="DirectXTexturesRecoveringDirectxOperation" xml:space="preserve"><value>Recupero operazione DirectX</value></data>
+  <data name="DirectXTexturesRefreshCaptures" xml:space="preserve"><value>Aggiorna catture</value></data>
+  <data name="DirectXTexturesRefreshDirectxStatus" xml:space="preserve"><value>Rileggi stato DirectX</value></data>
+  <data name="DirectXTexturesRemovalReadyCapturesAnd" xml:space="preserve"><value>Rimozione pronta. Catture e sostituzioni personali saranno conservate.</value></data>
+  <data name="DirectXTexturesRemove" xml:space="preserve"><value>Rimuovi</value></data>
+  <data name="DirectXTexturesRemoveSelectedReplacement" xml:space="preserve"><value>Rimuovi sostituzione scelta</value></data>
+  <data name="DirectXTexturesRemoveTexwizardTexturePacks" xml:space="preserve"><value>Rimuovi prima i pacchetti texture TexWizard dalla sezione I tuoi pacchetti.</value></data>
+  <data name="DirectXTexturesRemoveTheManagedReplacement" xml:space="preserve"><value>Rimuovere la sostituzione gestita per </value></data>
+  <data name="DirectXTexturesRemovingManagedDdsReplacement" xml:space="preserve"><value>Rimozione sostituzione DDS gestita</value></data>
+  <data name="DirectXTexturesReplacementActivationReadyConfirm" xml:space="preserve"><value>Attivazione delle sostituzioni pronta. Conferma e poi avvia il gioco per la prova.</value></data>
+  <data name="DirectXTexturesReplacementRemovedTheOriginal" xml:space="preserve"><value>Sostituzione rimossa. La cattura originale è conservata.</value></data>
+  <data name="DirectXTexturesReplacementSavedPrepareActivation" xml:space="preserve"><value>Sostituzione salvata. Prepara l'attivazione dal riquadro DirectX, poi verifica una gara.</value></data>
+  <data name="DirectXTexturesResumeDdsReplacement" xml:space="preserve"><value>Riprendi sostituzione DDS</value></data>
+  <data name="DirectXTexturesResumeDirectxOperation" xml:space="preserve"><value>Riprendi operazione DirectX</value></data>
+  <data name="DirectXTexturesSaveOneReplacementFor" xml:space="preserve"><value>Salva una sola associazione per la prima prova. Il DDS viene copiato nei dati di GamePanel; l'attivazione si prepara dal riquadro DirectX. Questa funzione modifica le texture, mentre le geometrie richiedono modelli dedicati.</value></data>
+  <data name="DirectXTexturesSavingDdsReplacementIn" xml:space="preserve"><value>Salvataggio sostituzione DDS nei dati di GamePanel</value></data>
+  <data name="DirectXTexturesSelectACaptureBefore" xml:space="preserve"><value>Seleziona esplicitamente una cattura prima di associare il DDS.</value></data>
+  <data name="DirectXTexturesSelectAndAnalyzeUnderground" xml:space="preserve"><value>Seleziona e analizza Underground 2 dalla libreria.</value></data>
+  <data name="DirectXTexturesSelectAReplacementDds" xml:space="preserve"><value>Seleziona una texture DDS sostitutiva</value></data>
+  <data name="DirectXTexturesSelectedDds" xml:space="preserve"><value>DDS selezionato: </value></data>
+  <data name="DirectXTexturesSelectedTexture" xml:space="preserve"><value>Texture scelta: </value></data>
+  <data name="DirectXTexturesSnapshotScanCapturesCount" xml:space="preserve"><value>{0} catture verificate. Usa la preparazione automatica in alto oppure scegli una superficie per una sostituzione manuale.</value></data>
+  <data name="DirectXTexturesSnapshotScanWarningsCount" xml:space="preserve"><value>{0} file esclusi perché non verificabili. </value></data>
+  <data name="DirectXTexturesTextureToolkitInterceptsDirectx" xml:space="preserve"><value>Texture Toolkit intercetta le texture tramite DirectX. Il gioco mantiene il suo eseguibile; il componente va ancora verificato nella tua copia di Underground 2.</value></data>
+  <data name="DirectXTexturesTheCopyWillBe" xml:space="preserve"><value>?
+
+La copia verrà salvata nei dati di GamePanel. Chiudi il gioco prima di continuare.</value></data>
+  <data name="DirectXTexturesTheDownloadPreparesA" xml:space="preserve"><value>Il download prepara un'anteprima. L'installazione richiede una conferma; nessuna texture viene sostituita al primo avvio.</value></data>
+  <data name="DirectXTexturesTheFilesAlreadyMatch" xml:space="preserve"><value>I file sono già nello stato richiesto.</value></data>
+  <data name="DirectXTexturesTheOriginalCaptureWill" xml:space="preserve"><value>? La cattura originale viene conservata.</value></data>
+  <data name="DirectXTexturesTheTextureFolderDoes" xml:space="preserve"><value>La cartella texture non esiste ancora. Avvia il gioco dopo l'installazione del componente.</value></data>
+  <data name="DirectXTexturesThisManualListIs" xml:space="preserve"><value>Elenco manuale limitato. La preparazione automatica esegue una scansione separata e mostra gli eventuali limiti nel riepilogo.</value></data>
+  <data name="DirectXTexturesToTexture" xml:space="preserve"><value>» alla texture </value></data>
+  <data name="DirectXTexturesUseGamepanelKAsphalt" xml:space="preserve"><value>Usa asfalto GamePanel 2K</value></data>
+  <data name="DirectXTexturesVerifiedComponentCachedReview" xml:space="preserve"><value>Componente verificato in cache. Controlla l'anteprima prima dell'installazione sperimentale.</value></data>
+  <data name="DirectXTexturesVerifyingGamepanelKAsphalt" xml:space="preserve"><value>Verifica texture asfalto GamePanel 2K</value></data>
+  <data name="DisplaysAutomaticGamepanelDisplay" xml:space="preserve"><value>Automatico · schermo di GamePanel</value></data>
+  <data name="DisplaysDetectDisplays" xml:space="preserve"><value>Rileva schermi</value></data>
+  <data name="DisplaysPreferredDisplay" xml:space="preserve"><value>Preferenza schermo · </value></data>
+  <data name="DisplaysTargetDisplay" xml:space="preserve"><value>SCHERMO DI DESTINAZIONE</value></data>
+  <data name="DisplaysTheSavedDisplayIs" xml:space="preserve"><value>Lo schermo salvato non è collegato. Per questa sessione uso quello di GamePanel.</value></data>
+  <data name="DlssAdvancedDlssAndSmoothness" xml:space="preserve"><value>Avanzate · personalizza DLSS e fluidità</value></data>
+  <data name="DlssAdvancedDlssSettings" xml:space="preserve"><value>Avanzate · parametri DLSS</value></data>
+  <data name="DlssApply" xml:space="preserve"><value>Applicazione</value></data>
+  <data name="DlssAvailabilityForThisGame" xml:space="preserve"><value>Disponibilità per questo gioco</value></data>
+  <data name="DlssAvailableFeaturesDependOn" xml:space="preserve"><value>Le funzioni disponibili seguono il renderer e la configurazione del gioco selezionato.</value></data>
+  <data name="DlssBalanced" xml:space="preserve"><value>Bilanciato</value></data>
+  <data name="DlssBeforeAndAfterConfigurations" xml:space="preserve"><value> · configurazione prima/dopo verificata</value></data>
+  <data name="DlssCancelAndRestore" xml:space="preserve"><value>Annulla e recupera</value></data>
+  <data name="DlssChangesToRegister" xml:space="preserve"><value>Modifiche da registrare</value></data>
+  <data name="DlssCheckDlssHardware" xml:space="preserve"><value>Hardware DLSS da verificare</value></data>
+  <data name="DlssChooseAGame" xml:space="preserve"><value>Scegli un gioco</value></data>
+  <data name="DlssConfigurationAppliedAndVerified" xml:space="preserve"><value>Configurazione applicata e verificata. Avvia il gioco per provarla.</value></data>
+  <data name="DlssConfigurationRegisteredTheCopy" xml:space="preserve"><value>Configurazione registrata. La copia è pronta nella libreria.</value></data>
+  <data name="DlssConfirm" xml:space="preserve"><value>Conferma </value></data>
+  <data name="DlssControlsRequireTheRelevant" xml:space="preserve"><value>Sono attivi solo i controlli con i componenti richiesti rilevati. Il modello Transformer richiede anche la relativa chiave dichiarata dal runtime. Le DLL presenti non provano che la funzione sia in uso.</value></data>
+  <data name="DlssDetectedComponents" xml:space="preserve"><value>Componenti riconosciuti</value></data>
+  <data name="DlssDlssAnalysisIsAvailable" xml:space="preserve"><value>Analisi DLSS disponibile. Le regolazioni seguono le integrazioni supportate per questo gioco.</value></data>
+  <data name="DlssDlssAnalysisIsAvailable14" xml:space="preserve"><value>L'analisi DLSS è disponibile. La modifica dei parametri è attiva per le copie Remix riconosciute; gli altri giochi richiedono un'integrazione dedicata.</value></data>
+  <data name="DlssDlssAndGameProfile" xml:space="preserve"><value>DLSS e profilo del gioco</value></data>
+  <data name="DlssDlssSettings" xml:space="preserve"><value>Parametri DLSS</value></data>
+  <data name="DlssExecutableChangeToRegister" xml:space="preserve"><value>Cambio EXE da registrare
+Prima: </value></data>
+  <data name="DlssFrameGenerationAddsGenerated" xml:space="preserve"><value>Frame Generation aggiunge fotogrammi generati. Un contatore che li include non misura gli FPS di rendering. GamePanel non ricava un valore dividendo per il moltiplicatore e non promette lo stesso risultato su altri PC.</value></data>
+  <data name="DlssGamepanelCanManageIts" xml:space="preserve"><value>Questa build può gestirne la configurazione. Il funzionamento di RTX Remix con questo eseguibile è ancora da collaudare; il riconoscimento non certifica la versione 1.2.</value></data>
+  <data name="DlssKeepUnchanged" xml:space="preserve"><value>Lascia invariato</value></data>
+  <data name="DlssKeptUnchanged" xml:space="preserve"><value> · lasciato invariato</value></data>
+  <data name="DlssManagedConfiguration" xml:space="preserve"><value>CONFIGURAZIONE GESTITA</value></data>
+  <data name="DlssManageTheInstalledMod" xml:space="preserve"><value>Gestisce la configurazione della mod già installata. Non installa pacchetti e non applica il preset grafico di Underground 2. La compatibilità delle singole funzioni dipende dal runtime Remix e dal driver.</value></data>
+  <data name="Dlssmissing" xml:space="preserve"><value>(assente)</value></data>
+  <data name="DlssMultiFrameGenerationRequires" xml:space="preserve"><value>L'attivazione della generazione multipla richiede hardware RTX 50 rilevato; la sua disponibilità effettiva dipende anche da runtime e driver.</value></data>
+  <data name="DlssNoCdExecutableIdentified" xml:space="preserve"><value>EXE NoCD identificato</value></data>
+  <data name="DlssNoDlssLibraryWas" xml:space="preserve"><value>Nessuna libreria DLSS rilevata nella scansione. Questo dato non esclude caricamenti dal driver o da altre cartelle.</value></data>
+  <data name="DlssNoRtxCardWas" xml:space="preserve"><value>Non è stata rilevata una scheda RTX. Le opzioni che attivano DLSS restano disabilitate; la scansione non misura quale GPU sta usando il gioco.</value></data>
+  <data name="DlssNow" xml:space="preserve"><value>
+Ora: </value></data>
+  <data name="DlssOff" xml:space="preserve"><value>Disattivo</value></data>
+  <data name="DlssOff61" xml:space="preserve"><value>Disattiva</value></data>
+  <data name="DlssOn" xml:space="preserve"><value>Attivo</value></data>
+  <data name="DlssOnBoost" xml:space="preserve"><value>Attivo + Boost</value></data>
+  <data name="DlssOpenTheLibraryAnd" xml:space="preserve"><value>Apri la libreria e analizza il gioco che vuoi configurare.</value></data>
+  <data name="DlssOperationNeedsRecovery" xml:space="preserve"><value>Operazione da recuperare</value></data>
+  <data name="DlssPlay" xml:space="preserve"><value>Gioca</value></data>
+  <data name="DlssPreparingGameProfile" xml:space="preserve"><value>Preparazione profilo del gioco</value></data>
+  <data name="DlssPreview" xml:space="preserve"><value>Anteprima · </value></data>
+  <data name="DlssPreviewDlssChanges" xml:space="preserve"><value>Prepara modifiche DLSS</value></data>
+  <data name="DlssPreviewReadyReviewThe" xml:space="preserve"><value>Anteprima pronta. Controlla le modifiche e conferma.</value></data>
+  <data name="DlssPreviewRecommendedProfile" xml:space="preserve"><value>Prepara profilo consigliato</value></data>
+  <data name="DlssPreviewRegistration" xml:space="preserve"><value>Prepara registrazione della copia</value></data>
+  <data name="DlssProfileBasedOnLocal" xml:space="preserve"><value>Profilo derivato dal collaudo dell'utente: DLSS Auto, Ray Reconstruction Transformer e Frame Generation 4×. Include regolazioni di immagine e luci; applicarlo sostituisce i corrispondenti parametri personalizzati.</value></data>
+  <data name="DlssQuality" xml:space="preserve"><value>Qualità</value></data>
+  <data name="DlssReconstructionModel" xml:space="preserve"><value>Modello di ricostruzione</value></data>
+  <data name="DlssRecoveringRemixConfiguration" xml:space="preserve"><value>Recupero configurazione Remix</value></data>
+  <data name="DlssRegistersTheCurrentConfiguration" xml:space="preserve"><value>Nessuna scrittura nella cartella del gioco. Viene registrata la configurazione attuale.</value></data>
+  <data name="DlssRegisterThisCopyTo" xml:space="preserve"><value>Conserva le impostazioni che hai già collaudato. Registrare questa copia salva i file di configurazione attuali e collega la variante all'originale in libreria. Non serve riestrarre Remix.</value></data>
+  <data name="DlssRegisterThisFolderS" xml:space="preserve"><value>Registra le impostazioni di questa cartella come punto di ripristino. EXE, DLL, asset, risoluzione e dxvk.conf restano conservati. Non serve collegare una copia originale.</value></data>
+  <data name="DlssRegistration" xml:space="preserve"><value>Registrazione</value></data>
+  <data name="DlssRestore" xml:space="preserve"><value>Ripristino</value></data>
+  <data name="DlssRestoreSavedConfiguration" xml:space="preserve"><value>Ripristina configurazione salvata</value></data>
+  <data name="DlssResumeConfiguration" xml:space="preserve"><value>Riprendi configurazione</value></data>
+  <data name="DlssSave" xml:space="preserve"><value>Salvataggio</value></data>
+  <data name="DlssSaveCurrentConfiguration" xml:space="preserve"><value>Salva configurazione attuale</value></data>
+  <data name="DlssSavedConfiguration" xml:space="preserve"><value>Configurazione salvata</value></data>
+  <data name="DlssSaveSettingsChangedIn" xml:space="preserve"><value>Salva le regolazioni effettuate nel gioco per conservarle come punto di ripristino. Il salvataggio acquisisce i file presenti, senza riscriverli.</value></data>
+  <data name="DlssSaveTheCurrentConfiguration" xml:space="preserve"><value>Salva la configurazione attuale per registrare le impostazioni presenti e un eventuale cambio a un EXE identificato. Questa scelta aggiorna il punto di ripristino, senza riscrivere i file del gioco.</value></data>
+  <data name="DlssSavingConfigurationAndRestore" xml:space="preserve"><value>Salvataggio configurazione con ripristino</value></data>
+  <data name="DlssSelectAGameTo" xml:space="preserve"><value>Seleziona un gioco per vedere il percorso DLSS disponibile.</value></data>
+  <data name="DlssSketchIllustrationOfTheSetting" xml:space="preserve"><value>Schema illustrativo del parametro, non un'anteprima del gioco o una misura delle prestazioni.</value></data>
+  <data name="DlssSmoothnessAndPerformance" xml:space="preserve"><value>Fluidità e prestazioni</value></data>
+  <data name="DlssTheConfigurationWasPartially" xml:space="preserve"><value>La configurazione è stata modificata solo in parte. Chiudi il gioco e riprendi oppure recupera lo stato precedente.</value></data>
+  <data name="DlssTheExistingCopyIs" xml:space="preserve"><value>La copia esistente è pronta da registrare</value></data>
+  <data name="DlssThePresenceOfA" xml:space="preserve"><value>La presenza di una DLL non conferma che DLSS sia attivo nel gioco. Le opzioni e il runtime di ciascun titolo devono essere verificati prima di proporre modifiche.</value></data>
+  <data name="DlssTheRemixRendererIs" xml:space="preserve"><value>Il renderer Remix è presente, ma questa copia non soddisfa i requisiti del profilo gestito. I controlli non modificano configurazioni di origine sconosciuta.</value></data>
+  <data name="DlssThisInstallationRequiresChecking" xml:space="preserve"><value>Per questa installazione locale, 3× e 4× richiedono una verifica del runtime. Eventuali valori già presenti vengono conservati. Dopo l'applicazione verifica le opzioni con Alt+X.</value></data>
+  <data name="DlssThisProfileRequiresAn" xml:space="preserve"><value>Questo profilo è riservato alla RTX 5080 Laptop con schermo selezionato 3440 × 1440. Puoi conservare la tua configurazione e usare i controlli disponibili.</value></data>
+  <data name="DlssUndergroundBasicConfiguration" xml:space="preserve"><value>Underground · configurazione essenziale</value></data>
+  <data name="DlssUpdatesOnlyTheProfile" xml:space="preserve"><value>
+Viene aggiornata solo l’associazione del profilo; GamePanel non sostituisce l’eseguibile e non certifica il funzionamento di Remix nel gioco.</value></data>
+  <data name="DlssUpdatesTheRestorePoint" xml:space="preserve"><value>Il punto di ripristino viene aggiornato alla configurazione attuale. I file del gioco non vengono modificati.</value></data>
+  <data name="DlssValueInFile" xml:space="preserve"><value>Valore nel file: </value></data>
+  <data name="DlssValuesComeFromLocal" xml:space="preserve"><value>Valori letti dai file locali, non misurazioni del renderer in esecuzione. I campi senza valore esplicito non confermano un valore attivo. «Lascia invariato» non modifica la relativa chiave.</value></data>
+  <data name="DlssWhatTheAnalysisShows" xml:space="preserve"><value>Cosa indica l'analisi</value></data>
+  <data name="EffectsAdd" xml:space="preserve"><value>Aggiungi</value></data>
+  <data name="EffectsAddsAGlowTo" xml:space="preserve"><value>Alone sulle luci; riduci se il gioco è già luminoso.</value></data>
+  <data name="EffectsAnalyzeABitDirect" xml:space="preserve"><value>Analizza un gioco x86 Direct3D 9 per preparare il profilo SDR generale.</value></data>
+  <data name="EffectsApplyingApprovedChanges" xml:space="preserve"><value>Applicazione delle modifiche approvate</value></data>
+  <data name="EffectsApplyProfile" xml:space="preserve"><value>Applica profilo</value></data>
+  <data name="EffectsAvailability" xml:space="preserve"><value>Disponibilità</value></data>
+  <data name="EffectsAvailabilityForTheSelected" xml:space="preserve"><value>Disponibilità per il gioco selezionato.</value></data>
+  <data name="EffectsAWidescreenFixOperation" xml:space="preserve"><value>Un'operazione Widescreen Fix è interrotta. Apri Schermo e riprendila o annullala prima di aggiornare ReShade.</value></data>
+  <data name="EffectsBalanced" xml:space="preserve"><value>Bilanciato</value></data>
+  <data name="EffectsBeforeResuming" xml:space="preserve"><value>Prima di riprendere</value></data>
+  <data name="EffectsBloom" xml:space="preserve"><value>Bagliore</value></data>
+  <data name="EffectsCancelAnalysis" xml:space="preserve"><value>Annulla analisi</value></data>
+  <data name="EffectsCancelAndRestorePrevious" xml:space="preserve"><value>Annulla e recupera stato precedente</value></data>
+  <data name="EffectsChangesReady" xml:space="preserve"><value>Modifiche pronte</value></data>
+  <data name="EffectsCloseTheGameBefore" xml:space="preserve"><value>Applica con il gioco chiuso e poi avvialo dalla Panoramica. Dopo ogni modifica ai parametri riavvia il gioco. Originale disattiva l'effetto; Rimozione elimina il loader e i file gestiti rimasti identici. Configurazioni/preset modificati da ReShade o altri strumenti vengono conservati e segnalati. Home apre il pannello ReShade; Bloc Scorr attiva/disattiva gli effetti.</value></data>
+  <data name="EffectsCloseTheGameRecovery" xml:space="preserve"><value>Chiudi il gioco. Il recupero verifica EXE, copie e file presenti. Un file cambiato da un altro strumento blocca ulteriori modifiche.</value></data>
+  <data name="EffectsColor" xml:space="preserve"><value>Colore</value></data>
+  <data name="EffectsConfirmRemoval" xml:space="preserve"><value>Conferma rimozione</value></data>
+  <data name="EffectsContrast" xml:space="preserve"><value>Contrasto</value></data>
+  <data name="EffectsControlHowMuchOf" xml:space="preserve"><value>Quanto effetto mescolare all'originale.</value></data>
+  <data name="EffectsDownloadReshadeAndPreview" xml:space="preserve"><value>Scarica ReShade e prepara anteprima</value></data>
+  <data name="EffectsEffectsEnabled" xml:space="preserve"><value>Effetti attivi</value></data>
+  <data name="EffectsFilesDownloadedAndChanged" xml:space="preserve"><value>Cosa viene scaricato e modificato</value></data>
+  <data name="EffectsGamepanelDoesNotYet" xml:space="preserve"><value>Questo gioco non ha ancora un profilo ReShade gestito e verificato da GamePanel.</value></data>
+  <data name="EffectsGamepanelDownloadsReshadeFrom" xml:space="preserve"><value>Download esplicito ReShade 6.8.0 da reshade.me, verificato con SHA-256 fissati nella build. Il setup non viene eseguito. Si installano d3d9.dll x86, ReShade.ini, GamePanelPreset.ini e lo shader GamePanelFX/GamePanelSDR.fx. Nessun EXE del gioco viene modificato. Le DLL preesistenti bloccano l'installazione; gli ASI/widescreen fix restano da collaudare insieme al profilo.</value></data>
+  <data name="EffectsHdrAndWindows" xml:space="preserve"><value>HDR e Windows</value></data>
+  <data name="EffectsImage" xml:space="preserve"><value>Immagine</value></data>
+  <data name="EffectsImageAndFilters" xml:space="preserve"><value>La tua immagine. Il tuo stile.</value></data>
+  <data name="EffectsImageManagedByRemix" xml:space="preserve"><value>Immagine gestita da Remix</value></data>
+  <data name="EffectsImageProfileUnavailable" xml:space="preserve"><value>Profilo immagine non disponibile</value></data>
+  <data name="EffectsIncreaseTheDifferenceBetween" xml:space="preserve"><value>Curva più incisiva tra ombre e luci.</value></data>
+  <data name="EffectsIntensity" xml:space="preserve"><value>Intensità</value></data>
+  <data name="EffectsInternalDataKeptExternal" xml:space="preserve"><value>Dati interni conservati · copia esterna non aggiornata</value></data>
+  <data name="EffectsModifiedFilesKept" xml:space="preserve"><value>Rimangono perché modificati: </value></data>
+  <data name="EffectsModifiedFilesKept66" xml:space="preserve"><value> Conservati file modificati: </value></data>
+  <data name="EffectsOperationCanceledAndPrevious" xml:space="preserve"><value>Operazione annullata: stato precedente recuperato.</value></data>
+  <data name="EffectsOperationCompletedAndVerified" xml:space="preserve"><value>Operazione completata e verificata.</value></data>
+  <data name="EffectsOperationInterruptedIfA" xml:space="preserve"><value>Operazione interrotta. Se il journal è aperto, riprendi o annulla il recupero.</value></data>
+  <data name="EffectsOriginal" xml:space="preserve"><value>Originale</value></data>
+  <data name="EffectsPreparingProfileGameFiles" xml:space="preserve"><value>Preparazione profilo · nessuna modifica al gioco</value></data>
+  <data name="EffectsPreservesTheOriginalSaturation" xml:space="preserve"><value>50 mantiene la saturazione originale.</value></data>
+  <data name="EffectsPreviewReadyReviewThe" xml:space="preserve"><value>Anteprima pronta. Controlla l'elenco prima di confermare.</value></data>
+  <data name="EffectsPreviewReshadeRemoval" xml:space="preserve"><value>Anteprima rimozione ReShade</value></data>
+  <data name="EffectsPreviewUpdate" xml:space="preserve"><value>Prepara aggiornamento</value></data>
+  <data name="EffectsProfileAppliedLaunchOr" xml:space="preserve"><value>Profilo applicato. Avvia o riavvia il gioco per provarlo.</value></data>
+  <data name="EffectsProfileOperationCompleted" xml:space="preserve"><value>Operazione profilo completata</value></data>
+  <data name="EffectsProfileOperationCouldNot" xml:space="preserve"><value>Operazione profilo non completata</value></data>
+  <data name="EffectsProfileStatusCouldNot" xml:space="preserve"><value>Stato profilo non leggibile: </value></data>
+  <data name="EffectsRecoverDisplaySettingsFirst" xml:space="preserve"><value>Prima recupera Schermo</value></data>
+  <data name="EffectsRecoveringPreviousState" xml:space="preserve"><value>Recupero dello stato precedente</value></data>
+  <data name="EffectsReduceIfYouSee" xml:space="preserve"><value>Riduci se compaiono aloni sui dettagli.</value></data>
+  <data name="EffectsRemovalReady" xml:space="preserve"><value>Rimozione pronta</value></data>
+  <data name="EffectsRemove" xml:space="preserve"><value>Rimuovi</value></data>
+  <data name="EffectsReshadeRemoved" xml:space="preserve"><value>ReShade rimosso.</value></data>
+  <data name="EffectsReshadeSdrGeneralProfiles" xml:space="preserve"><value>ReShade SDR · profili generali per Direct3D 9 x86 · compatibilità da collaudare per gioco.</value></data>
+  <data name="EffectsResumeOperation" xml:space="preserve"><value>Riprendi operazione</value></data>
+  <data name="EffectsResumingInterruptedOperation" xml:space="preserve"><value>Ripresa operazione interrotta</value></data>
+  <data name="EffectsSelectABitDirect" xml:space="preserve"><value>Seleziona un gioco x86 Direct3D 9 per preparare un profilo SDR generale.</value></data>
+  <data name="EffectsSelectAndAnalyzeThe" xml:space="preserve"><value>Seleziona e analizza prima l'eseguibile del gioco.</value></data>
+  <data name="EffectsSettingsForTheSelected" xml:space="preserve"><value>Le regolazioni del renderer selezionato.</value></data>
+  <data name="EffectsSharp" xml:space="preserve"><value>Nitido</value></data>
+  <data name="EffectsSharpness" xml:space="preserve"><value>Nitidezza</value></data>
+  <data name="EffectsSlightlyDarkensTheEdges" xml:space="preserve"><value>Oscuramento leggero verso i bordi.</value></data>
+  <data name="EffectsStopOperation" xml:space="preserve"><value>Interrompi operazione</value></data>
+  <data name="EffectsTheFilesAlreadyMatch" xml:space="preserve"><value>I file sono già nello stato richiesto.</value></data>
+  <data name="EffectsThisProfileAdjustsSdr" xml:space="preserve"><value>Questo profilo è solo SDR: non converte il gioco in HDR e non abilita DLSS. ReShade può contattare GitHub per controllare aggiornamenti quando il gioco parte. Il suo certificato pubblicato non costituisce una firma attendibile per Windows: Smart App Control può bloccare i componenti. GamePanel non cambia protezioni o certificati del PC.</value></data>
+  <data name="EffectsUseTheProfileOn" xml:space="preserve"><value>Usa il profilo nella pagina DLSS. ReShade resta disponibile sul percorso originale del gioco.</value></data>
+  <data name="EffectsUsingTheProfileAnd" xml:space="preserve"><value>Uso e ritorno all'originale</value></data>
+  <data name="EffectsVignette" xml:space="preserve"><value>Vignettatura</value></data>
+  <data name="GraphicsAdvancedOriginalModArchive" xml:space="preserve"><value>Avanzate · archivio autore 0.4 e vecchio EXE CD</value></data>
+  <data name="GraphicsAvailableToolsDependOn" xml:space="preserve"><value>I percorsi disponibili seguono il gioco selezionato. Ogni modifica parte da un'anteprima; i profili restano associati alla sua cartella.</value></data>
+  <data name="GraphicsCheckDlss" xml:space="preserve"><value>Verifica DLSS</value></data>
+  <data name="GraphicsConfigureAGameProfile" xml:space="preserve"><value>Configura una volta. Poi gioca.</value></data>
+  <data name="GraphicsDisplayAndResolution" xml:space="preserve"><value>Schermo e risoluzione</value></data>
+  <data name="GraphicsDisplayManagedWidescreenFix" xml:space="preserve"><value>Schermo · Widescreen Fix gestito.</value></data>
+  <data name="GraphicsGamepanelShowsFeaturesCompatible" xml:space="preserve"><value>GamePanel mostra le funzioni compatibili con il titolo selezionato. I pacchetti specifici di altri giochi, come asfalto o modelli auto, non vengono proposti qui. La sezione DLSS indica i componenti rilevati e l'eventuale percorso di gestione disponibile.</value></data>
+  <data name="GraphicsGraphicsForYourGame" xml:space="preserve"><value>Un gioco. Le sue possibilità.</value></data>
+  <data name="GraphicsGraphicsSetupForThis" xml:space="preserve"><value>Percorso grafico della copia</value></data>
+  <data name="GraphicsImageAndFiltersManaged" xml:space="preserve"><value>Immagine e filtri · profilo ReShade gestito.</value></data>
+  <data name="GraphicsImportAGameFrom" xml:space="preserve"><value>Importa un gioco dalla libreria. Qui ritroverai i profili compatibili, i componenti presenti e gli strumenti disponibili per quel titolo.</value></data>
+  <data name="GraphicsManageYourRemixProfile" xml:space="preserve"><value>La tua copia. Il tuo profilo.</value></data>
+  <data name="GraphicsOpenLibrary" xml:space="preserve"><value>Apri libreria</value></data>
+  <data name="GraphicsPerGameConfiguration" xml:space="preserve"><value>CONFIGURAZIONE PER GIOCO</value></data>
+  <data name="GraphicsProfileAndDlss" xml:space="preserve"><value>Profilo e DLSS</value></data>
+  <data name="GraphicsProfilesAndComponents" xml:space="preserve"><value>Profili e componenti</value></data>
+  <data name="GraphicsResolutionCheckTheStatus" xml:space="preserve"><value>Risoluzione · stato da verificare nella pagina Schermo.</value></data>
+  <data name="GraphicsResolutionResumeTheOperation" xml:space="preserve"><value>Risoluzione · operazione da recuperare nella pagina Schermo.</value></data>
+  <data name="GraphicsRtxRemix" xml:space="preserve"><value>PERCORSO RTX REMIX</value></data>
+  <data name="GraphicsRtxRemixDetectedOpen" xml:space="preserve"><value>RTX Remix · percorso della copia rilevato. Profilo e ripristino sono nella sezione DLSS.</value></data>
+  <data name="GraphicsRtxRemixIsAlready" xml:space="preserve"><value>La copia Remix è già presente. Apri Profilo e DLSS per registrarla, conservare le impostazioni riuscite o applicare un profilo con anteprima e ripristino. Non serve estrarre di nuovo l'archivio.</value></data>
+  <data name="GraphicsSelectAGameIn" xml:space="preserve"><value>Seleziona un gioco dalla libreria per leggerne lo stato.</value></data>
+  <data name="GraphicsTexturesManagedDirectxComponent" xml:space="preserve"><value>Texture · componente DirectX gestito.</value></data>
+  <data name="GraphicsThisCopyUsesRtx" xml:space="preserve"><value>Questa copia usa RTX Remix. Le regolazioni DLSS e il profilo si gestiscono nella pagina dedicata. ReShade, TexWizard, catture DDS e correzioni ai modelli non fanno parte della procedura rapida di questa copia.</value></data>
+  <data name="GraphicsThisFolderHasNo" xml:space="preserve"><value>Nessun profilo grafico gestito in questa cartella. Apri Configura per vedere i percorsi disponibili; i componenti riconosciuti dall'analisi restano consultabili in Diagnosi.</value></data>
+  <data name="GraphicsToolsForThisGame" xml:space="preserve"><value>Strumenti per questo gioco</value></data>
+  <data name="HardwarePresentationCPU" xml:space="preserve"><value>PROCESSORE</value></data>
+  <data name="HardwarePresentationDetectionListsAvailableGpus" xml:space="preserve"><value>
+
+Il rilevamento elenca le schede disponibili e non misura quale sta usando il gioco. Gli identificativi della mod restano conservati.</value></data>
+  <data name="HardwarePresentationDisplayAndResolution" xml:space="preserve"><value>Schermo e risoluzione</value></data>
+  <data name="HardwarePresentationGpusDetectedByWindows" xml:space="preserve"><value>GPU rilevate in Windows</value></data>
+  <data name="HardwarePresentationGraphicsCard" xml:space="preserve"><value>SCHEDA GRAFICA</value></data>
+  <data name="HardwarePresentationInstalledRam" xml:space="preserve"><value>MEMORIA RAM INSTALLATA</value></data>
+  <data name="HardwarePresentationOpenSettingsSystemAbout" xml:space="preserve"><value>Apri Impostazioni → Sistema → Informazioni sul sistema.</value></data>
+  <data name="HardwarePresentationOpenSettingsSystemDisplay" xml:space="preserve"><value>Apri Impostazioni → Sistema → Schermo → Grafica.</value></data>
+  <data name="HardwarePresentationSystemAdapters" xml:space="preserve"><value>ADATTATORI DEL SISTEMA</value></data>
+  <data name="HardwarePresentationWindowsGraphicsPreferences" xml:space="preserve"><value>Preferenze GPU di Windows</value></data>
+  <data name="HardwarePresentationWindowsSettings" xml:space="preserve"><value>Impostazioni Windows</value></data>
+  <data name="HardwarePresentationWindowsSystemInformation" xml:space="preserve"><value>Informazioni di sistema Windows</value></data>
+  <data name="HardwarePresentationYourSystem" xml:space="preserve"><value>IL SISTEMA SU CUI GIOCHI</value></data>
+  <data name="HdrAdvancedColor" xml:space="preserve"><value>Colore avanzato: </value></data>
+  <data name="HdrAdvancedColorStatusAlone" xml:space="preserve"><value>Il dato di colore avanzato non certifica HDR nel gioco. GamePanel non forza formati HDR, driver o flag non documentati.</value></data>
+  <data name="HdrAdvancedColorStatusIs" xml:space="preserve"><value>Stato colore avanzato non disponibile per questo schermo. Verifica le impostazioni HDR di Windows.</value></data>
+  <data name="HdrAvailabilityDependsOnWindows" xml:space="preserve"><value>La disponibilità dipende da Windows, monitor e compatibilità del gioco. Nella pagina HDR di Windows puoi controllare l'opzione quando presente. GamePanel non ne dichiara l'attivazione per singolo gioco.</value></data>
+  <data name="HdrCheckHdr" xml:space="preserve"><value>Verifica HDR e schermo</value></data>
+  <data name="HdrConfigureReshade" xml:space="preserve"><value>Configura ReShade</value></data>
+  <data name="HdrGeneralPresetsForSharpness" xml:space="preserve"><value>Preset generali per nitidezza, colore e contrasto. Download verificato del componente ufficiale, anteprima e ripristino.</value></data>
+  <data name="HdrHdr" xml:space="preserve"><value>HDR e schermo</value></data>
+  <data name="HdrIfTheGameSupports" xml:space="preserve"><value>Quando il titolo offre un'opzione HDR, va abilitata e calibrata nelle sue impostazioni. La sola analisi dell'EXE non conferma che quel gioco la supporti.</value></data>
+  <data name="HdrKeepTheModS" xml:space="preserve"><value>Conserva il profilo di illuminazione della mod. Regola il renderer dal suo pannello; sovrapporre ReShade o altri percorsi HDR richiede un collaudo dedicato.</value></data>
+  <data name="HdrNativeInGameHdr" xml:space="preserve"><value>HDR nativo del gioco</value></data>
+  <data name="HdrNoDisplaySelected" xml:space="preserve"><value>Nessun monitor selezionato</value></data>
+  <data name="HdrOpenSettingsSystemDisplay" xml:space="preserve"><value>Apri Impostazioni → Sistema → Schermo → HDR.</value></data>
+  <data name="HdrOpenWindowsHdrSettings" xml:space="preserve"><value>Apri HDR nelle impostazioni Windows</value></data>
+  <data name="HdrReshadeAndSdrFilters" xml:space="preserve"><value>ReShade e filtri SDR</value></data>
+  <data name="HdrReshadeAndSdrPresets" xml:space="preserve"><value>ReShade e preset SDR</value></data>
+  <data name="HdrReviewNativeHdrAuto" xml:space="preserve"><value>HDR nativo, Auto HDR e filtri SDR sono percorsi distinti. Verifica il monitor selezionato e le opzioni disponibili in Windows e nel gioco.</value></data>
+  <data name="HdrSdrPresetsAreSeparate" xml:space="preserve"><value>Le possibilità del monitor, di Windows e del gioco restano distinte dai preset SDR.</value></data>
+  <data name="HdrSelectTheOriginalGame" xml:space="preserve"><value>Usa il percorso della copia originale. ReShade non viene aggiunto automaticamente al renderer Remix.</value></data>
+  <data name="HdrSharpnessSaturationAndContrast" xml:space="preserve"><value>Nitidezza, saturazione e contrasto regolano l'immagine SDR: non diventano HDR. Gli effetti basati sulla profondità richiedono un profilo dedicato e non vengono installati dal preset generale.</value></data>
+  <data name="HdrTheGeneralProfileRequires" xml:space="preserve"><value>Il profilo generale richiede un EXE x86 Direct3D 9. Per gli altri renderer serve un'integrazione dedicata.</value></data>
+  <data name="HdrThisCopyUsesRtx" xml:space="preserve"><value>La copia usa RTX Remix</value></data>
+  <data name="HdrUnreported" xml:space="preserve"><value>non segnalato</value></data>
+  <data name="HdrWindowsAutoHdr" xml:space="preserve"><value>Auto HDR di Windows</value></data>
+  <data name="HdrWindowsDetectionReadOnly" xml:space="preserve"><value>RILEVAMENTO WINDOWS · SOLA LETTURA</value></data>
+  <data name="LaunchDiagnosticsLaunchRequestedFromGamepanel" xml:space="preserve"><value>Avvio dal processo GamePanel; consultare Result per l’esito.</value></data>
+  <data name="LaunchDiagnosticsLaunchRequestedTheDiagnostic" xml:space="preserve"><value>Avvio richiesto; report diagnostico non salvato: </value></data>
+  <data name="LaunchDiagnosticsLaunchRequestedThroughThe" xml:space="preserve"><value>Avvio richiesto alla shell desktop; ambiente e privilegi effettivi del gioco non misurati dal report.</value></data>
+  <data name="LaunchDiagnosticsReadLimitExceeded" xml:space="preserve"><value>oltre limite di lettura</value></data>
+  <data name="LaunchDiagnosticsTheReportPathCannot" xml:space="preserve"><value>Collegamenti o dispositivi non ammessi nel percorso del report.</value></data>
+  <data name="LayoutAnalysisAndRecovery" xml:space="preserve"><value>ANALISI + RECUPERO</value></data>
+  <data name="LayoutBackUpTheFiles" xml:space="preserve"><value>Prima metti al sicuro i file</value></data>
+  <data name="LayoutDeclaredApi" xml:space="preserve"><value>API DICHIARATA</value></data>
+  <data name="LayoutDetectedComponents" xml:space="preserve"><value>COMPONENTI RILEVATI</value></data>
+  <data name="LayoutDisplayAndDetectedResolution" xml:space="preserve"><value>Schermo e risoluzione rilevata  →</value></data>
+  <data name="LayoutFileVersion" xml:space="preserve"><value>
+Versione file: </value></data>
+  <data name="LayoutGameAnalyzed" xml:space="preserve"><value>GIOCO ANALIZZATO</value></data>
+  <data name="LayoutGamepanelDoesNotInfer" xml:space="preserve"><value>
+La versione mostrata nel gioco e la patch installata non vengono dedotte da nomi di file, DLL o semplici numeri trovati nell'EXE.</value></data>
+  <data name="LayoutGraphicsForYourGame" xml:space="preserve"><value>La grafica del tuo gioco</value></data>
+  <data name="LayoutInDevelopment" xml:space="preserve"><value>IN SVILUPPO</value></data>
+  <data name="LayoutKeepAVerifiedRestore" xml:space="preserve"><value>Una copia di riferimento verificata prima di qualsiasi futura modifica.</value></data>
+  <data name="LayoutLaunchGame" xml:space="preserve"><value>Avvia il gioco</value></data>
+  <data name="LayoutLaunchMethod" xml:space="preserve"><value>Modalità di avvio</value></data>
+  <data name="LayoutLaunchThroughFileExplorer" xml:space="preserve"><value>Avvia tramite Esplora file</value></data>
+  <data name="LayoutNeedsReview" xml:space="preserve"><value>Da verificare</value></data>
+  <data name="LayoutNotDeclaredInThe" xml:space="preserve"><value>Non dichiarata nel file</value></data>
+  <data name="LayoutNotDetected" xml:space="preserve"><value>Da rilevare</value></data>
+  <data name="LayoutOpenBackups" xml:space="preserve"><value>Apri backup</value></data>
+  <data name="LayoutOpenGraphics" xml:space="preserve"><value>Apri grafica</value></data>
+  <data name="LayoutPossibleAntiCheatIndicators" xml:space="preserve"><value>Sono presenti possibili indicatori anti-cheat. Controlla la compatibilità prima delle future modifiche.</value></data>
+  <data name="LayoutPrepareYourNextSession" xml:space="preserve"><value>Prepara la prossima sessione</value></data>
+  <data name="LayoutProductVersion" xml:space="preserve"><value>Versione prodotto: </value></data>
+  <data name="LayoutReviewProfilesAndComponents" xml:space="preserve"><value>Profili e componenti disponibili per il gioco selezionato, con anteprima e ripristino.</value></data>
+  <data name="LayoutSelectAnExeTo" xml:space="preserve"><value>Seleziona un EXE per riconoscere i componenti e preparare un backup verificato.</value></data>
+  <data name="LayoutSetUpYourNext" xml:space="preserve"><value>IL TUO PROSSIMO SETUP PARTE QUI</value></data>
+  <data name="LayoutStartTheSelectedVersion" xml:space="preserve"><value>Avvia la variante selezionata con la configurazione attualmente presente.</value></data>
+  <data name="LayoutTheseValuesComeFrom" xml:space="preserve"><value>
+
+Questi valori provengono dai metadati del file.</value></data>
+  <data name="LayoutThisCopyOpensThrough" xml:space="preserve"><value>Questa copia viene avviata tramite il desktop di Esplora file, con la cartella del gioco e senza parametri aggiunti. La configurazione resta conservata. Il report dell'ultimo tentativo è in </value></data>
+  <data name="LayoutVersionDeclaredInThe" xml:space="preserve"><value>Versione dichiarata nell’EXE</value></data>
+  <data name="LayoutWindowsCouldNotRead" xml:space="preserve"><value>
+
+Questo EXE non espone metadati di versione leggibili da Windows. La versione che appare nel menu può provenire da una stringa interna o dai dati del gioco; alcuni EXE modificati non conservano la risorsa VERSIONINFO.</value></data>
+  <data name="LayoutYourGameYourSetup" xml:space="preserve"><value>Il tuo gioco.
+Il tuo setup.</value></data>
+  <data name="LayoutYourHardware" xml:space="preserve"><value>Il tuo hardware</value></data>
+  <data name="LayoutYourInstallationWasInspected" xml:space="preserve"><value>La tua copia è stata letta. Controlla i componenti rilevati e salva uno stato di riferimento.</value></data>
+  <data name="LibraryCancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="LibraryChooseTheOriginalGame" xml:space="preserve"><value>Scegli l'originale che deve contenere questa variante nella libreria. Il collegamento cambia solo la libreria, senza spostare file o modificare profili.</value></data>
+  <data name="LibraryConfirmLink" xml:space="preserve"><value>Conferma collegamento</value></data>
+  <data name="LibraryCopy" xml:space="preserve"><value>Copia: </value></data>
+  <data name="LibraryCopyLinkedChooseOriginal" xml:space="preserve"><value>Copia collegata. Scegli Originale o Remix nella scheda del gioco.</value></data>
+  <data name="LibraryEntryRemovedGameFiles" xml:space="preserve"><value>Voce rimossa. I file del gioco, i backup e i profili sono conservati.</value></data>
+  <data name="LibraryGameDeselectedYourLibrary" xml:space="preserve"><value>Gioco deselezionato. Libreria, profili e file restano conservati.</value></data>
+  <data name="LibraryImportTheOriginalGame" xml:space="preserve"><value>Importa prima il gioco originale da associare a questa copia.</value></data>
+  <data name="LibraryLinkCouldNotBe" xml:space="preserve"><value>Collegamento non salvato</value></data>
+  <data name="LibraryLinkRemixCopy" xml:space="preserve"><value>Collega copia Remix</value></data>
+  <data name="LibraryLinkTheRemixCopy" xml:space="preserve"><value>Collega la copia Remix</value></data>
+  <data name="LibraryNameCouldNotBe" xml:space="preserve"><value>Nome non salvato</value></data>
+  <data name="LibraryNameInTheLibrary" xml:space="preserve"><value>Nome nella libreria</value></data>
+  <data name="LibraryNameUpdated" xml:space="preserve"><value>Nome aggiornato.</value></data>
+  <data name="LibraryOriginalGame" xml:space="preserve"><value>GIOCO ORIGINALE</value></data>
+  <data name="LibraryRelink" xml:space="preserve"><value>Ricollega </value></data>
+  <data name="LibraryRenameGame" xml:space="preserve"><value>Rinomina gioco</value></data>
+  <data name="LibrarySave" xml:space="preserve"><value>Salva</value></data>
+  <data name="LibraryToItsExe" xml:space="preserve"><value> al suo EXE</value></data>
+  <data name="LibraryVariantUnlinkedFilesAnd" xml:space="preserve"><value>Variante separata. I file e i profili sono conservati.</value></data>
+  <data name="LibraryVersionSelectedAndAnalyzed" xml:space="preserve"><value>Versione selezionata e analizzata. Gioco, Grafica e DLSS seguono il percorso mostrato nella scheda.</value></data>
+  <data name="LibraryVersionSelectedButAnalysis" xml:space="preserve"><value>Versione selezionata, ma analisi non completata. Verifica il percorso prima dell'avvio.</value></data>
+  <data name="MonitorPresentationDetectDisplays" xml:space="preserve"><value>Rileva schermi</value></data>
+  <data name="MonitorPresentationGameResolution" xml:space="preserve"><value>RISOLUZIONE DEL GIOCO</value></data>
+  <data name="MonitorPresentationNoDisplayDetected" xml:space="preserve"><value>Nessuno schermo rilevato</value></data>
+  <data name="MonitorPresentationNotDetected" xml:space="preserve"><value>Da rilevare</value></data>
+  <data name="MonitorPresentationSelectedDisplay" xml:space="preserve"><value>MONITOR SELEZIONATO</value></data>
+  <data name="MonitorPresentationYourDisplay" xml:space="preserve"><value>Il tuo schermo</value></data>
+  <data name="OnlineCoversChooseTheCorrectGame" xml:space="preserve"><value>Scegli il gioco corretto per vedere la cover. Alcuni risultati possono essere loghi o immagini della voce.</value></data>
+  <data name="OnlineCoversClose" xml:space="preserve"><value>Chiudi</value></data>
+  <data name="OnlineCoversCoverCachedItsSource" xml:space="preserve"><value>Copertina salvata in cache. Fonte e immagine sono disponibili dal menu Copertina.</value></data>
+  <data name="OnlineCoversCoverCouldNotBe" xml:space="preserve"><value>Copertina non salvata: </value></data>
+  <data name="OnlineCoversDownloadingPreview" xml:space="preserve"><value>Scaricamento anteprima…</value></data>
+  <data name="OnlineCoversFindACover" xml:space="preserve"><value>Trova la copertina</value></data>
+  <data name="OnlineCoversImageUnavailable" xml:space="preserve"><value>Immagine non disponibile: </value></data>
+  <data name="OnlineCoversNoImagesFoundTry" xml:space="preserve"><value>Nessuna immagine trovata. Prova il titolo originale del gioco oppure importa una cover locale.</value></data>
+  <data name="OnlineCoversOnlineCover" xml:space="preserve"><value>Copertina online</value></data>
+  <data name="OnlineCoversReviewTheImageAnd" xml:space="preserve"><value>. Verifica l'immagine e consulta la pagina originale per le condizioni d'uso.</value></data>
+  <data name="OnlineCoversSearch" xml:space="preserve"><value>Cerca</value></data>
+  <data name="OnlineCoversSearching" xml:space="preserve"><value>Ricerca in corso…</value></data>
+  <data name="OnlineCoversSearchUnavailable" xml:space="preserve"><value>Ricerca non disponibile: </value></data>
+  <data name="OnlineCoversSearchWikipediaByTitle" xml:space="preserve"><value>Ricerca su Wikipedia per titolo. Viene inviato soltanto il testo di ricerca; EXE e percorsi locali restano sul PC. La cover scelta verrà salvata in cache per l'uso offline.</value></data>
+  <data name="OnlineCoversSourceWikipedia" xml:space="preserve"><value>Fonte: Wikipedia · </value></data>
+  <data name="OnlineCoversThePreviewWasCanceled" xml:space="preserve"><value>Anteprima interrotta o scaduta.</value></data>
+  <data name="OnlineCoversTheSearchWasCanceled" xml:space="preserve"><value>Ricerca interrotta o scaduta. Puoi usare un'immagine locale.</value></data>
+  <data name="OnlineCoversUseThisCover" xml:space="preserve"><value>Usa questa copertina</value></data>
+  <data name="ProgramBackupAndRestore" xml:space="preserve"><value>Backup e ripristino</value></data>
+  <data name="ProgramBackupCreatedAndVerified" xml:space="preserve"><value>Backup creato e verificato: {0} file. Il gioco non è stato modificato. {1}</value></data>
+  <data name="ProgramBackupLocationAndPermissions" xml:space="preserve"><value>Dove si trovano le copie e quali permessi servono</value></data>
+  <data name="ProgramBackupOperationCompleted" xml:space="preserve"><value>Operazione backup completata</value></data>
+  <data name="ProgramBackupOperationCouldNot" xml:space="preserve"><value>Operazione backup non completata</value></data>
+  <data name="ProgramBackupsForThisPath" xml:space="preserve"><value>Backup disponibili per questo percorso: {0}.</value></data>
+  <data name="ProgramBackupsVerifiedReviewThe" xml:space="preserve"><value>Integrità delle copie verificata. Controlla l'anteprima.</value></data>
+  <data name="ProgramBackUpTheExecutable" xml:space="preserve"><value>Salva l'EXE e i componenti riconosciuti. Salvataggi e asset del gioco sono esclusi.</value></data>
+  <data name="ProgramChecksAndLimitations" xml:space="preserve"><value>Controlli e limiti</value></data>
+  <data name="ProgramCompleteInterruptedRestore" xml:space="preserve"><value>Concludi ripristino interrotto</value></data>
+  <data name="ProgramCompleteOrCancelThe" xml:space="preserve"><value>Completa o annulla l'operazione risoluzione nella pagina Schermo prima di avviare il gioco.</value></data>
+  <data name="ProgramCompleteOrCancelThe56" xml:space="preserve"><value>Completa o annulla l'operazione del profilo in HDR / FX prima di avviare il gioco.</value></data>
+  <data name="ProgramConflictsFoundNoFiles" xml:space="preserve"><value>Conflitti rilevati: nessuna scrittura eseguita.</value></data>
+  <data name="ProgramCreateARestorePoint" xml:space="preserve"><value>Crea una copia di riferimento prima di modificare il profilo del gioco.</value></data>
+  <data name="ProgramCreateBackup" xml:space="preserve"><value>Crea backup</value></data>
+  <data name="ProgramCreatingBackup" xml:space="preserve"><value>Creazione del backup in corso</value></data>
+  <data name="ProgramDetectedComponents" xml:space="preserve"><value>Componenti riconosciuti</value></data>
+  <data name="ProgramDiagnostics" xml:space="preserve"><value>Diagnosi</value></data>
+  <data name="ProgramDisplayAdaptersCouldNot" xml:space="preserve"><value>Adattatori video non determinati.</value></data>
+  <data name="ProgramExecutableSha" xml:space="preserve"><value>SHA-256 dell'eseguibile</value></data>
+  <data name="ProgramExportCouldNotBe" xml:space="preserve"><value>Esportazione non completata</value></data>
+  <data name="ProgramExportLocalReport" xml:space="preserve"><value>Esporta analisi locale</value></data>
+  <data name="ProgramHowRecoveryWorks" xml:space="preserve"><value>Come funziona il recupero</value></data>
+  <data name="ProgramIdentifiesTheBytesThat" xml:space="preserve"><value>
+Identifica i byte letti; non è un certificato di sicurezza.</value></data>
+  <data name="ProgramInternalDataKeptExternal" xml:space="preserve"><value>Dati interni conservati · copia esterna non aggiornata</value></data>
+  <data name="ProgramKeepThisLocalBackup" xml:space="preserve"><value>
+
+Le copie sono locali: non eliminare questa cartella. La creazione richiede lettura dei file; il recupero richiede scrittura nella cartella del gioco. Windows può negarla per Program Files: in quel caso l'app segnala il problema e conserva il backup.</value></data>
+  <data name="ProgramLaunchCouldNotBe" xml:space="preserve"><value>Avvio non completato</value></data>
+  <data name="ProgramLaunchingThroughFileExplorer" xml:space="preserve"><value>L'avvio tramite Esplora file conserva il gioco senza parametri aggiuntivi. Per UG1 Remix usa il metodo INI nella pagina Schermo.</value></data>
+  <data name="ProgramLaunchRequestedLastLaunch" xml:space="preserve"><value>Avvio richiesto; ultimo accesso non salvato: </value></data>
+  <data name="ProgramLaunchRequestedThroughFile" xml:space="preserve"><value>Avvio richiesto tramite Esplora file</value></data>
+  <data name="ProgramLoadBackupsForThis" xml:space="preserve"><value>Carica backup del percorso</value></data>
+  <data name="ProgramLoadingBackups" xml:space="preserve"><value>Caricamento backup</value></data>
+  <data name="ProgramLocalReportExportedOn" xml:space="preserve"><value>Report locale, esportato soltanto su tua richiesta.</value></data>
+  <data name="ProgramMissingFilesToRestore" xml:space="preserve"><value>File mancanti da recuperare: {0}</value></data>
+  <data name="ProgramNoAnalysisAvailable" xml:space="preserve"><value>Nessuna analisi disponibile</value></data>
+  <data name="ProgramNoneFoundInThe" xml:space="preserve"><value>Nessuno nella scansione limitata.</value></data>
+  <data name="ProgramOperationInterrupted" xml:space="preserve"><value>Operazione interrotta</value></data>
+  <data name="ProgramOperationInterruptedReloadAnd" xml:space="preserve"><value>Operazione interrotta. Ricarica e verifica il backup prima di riprendere. Le copie incomplete non sono offerte per il ripristino.</value></data>
+  <data name="ProgramRecoveryRestoresMissingFiles" xml:space="preserve"><value>Si recuperano solo i file mancanti. Un file presente ma cambiato blocca l'operazione. Dopo un'interruzione, i file già recuperati restano e il recupero può essere ripreso. Il backup resta conservato.</value></data>
+  <data name="ProgramReportExportedContainsLocal" xml:space="preserve"><value>Report esportato · Contiene percorsi locali</value></data>
+  <data name="ProgramRestoreBlocked" xml:space="preserve"><value>Ripristino bloccato</value></data>
+  <data name="ProgramRestoreCompleteResultResult" xml:space="preserve"><value>Ripristino completato: {0} file recuperati, {1} file verificati. Rianalizza il gioco per aggiornare il report.</value></data>
+  <data name="ProgramRestoreOrResumeMissing" xml:space="preserve"><value>Ripristina / riprendi ({0} file)</value></data>
+  <data name="ProgramRestoringMissingFiles" xml:space="preserve"><value>Recupero dei file mancanti</value></data>
+  <data name="ProgramSaveTheReportOutside" xml:space="preserve"><value>Salva il report fuori dalla cartella del gioco, per esempio in Documenti.</value></data>
+  <data name="ProgramSelectAnExecutableOn" xml:space="preserve"><value>Seleziona un EXE dalla pagina Gioco.</value></data>
+  <data name="ProgramStopOperation" xml:space="preserve"><value>Interrompi operazione</value></data>
+  <data name="ProgramTheBackupsMatchTheir" xml:space="preserve"><value>Le copie salvate hanno hash validi e i file previsti sono già presenti e identici. Nessun ripristino necessario.</value></data>
+  <data name="ProgramTheExportedJsonContains" xml:space="preserve"><value>Il JSON esportato contiene il percorso locale dell'EXE e i nomi dei componenti. Controllalo prima di condividerlo. L'app non invia report. Il download esplicito ReShade contatta soltanto reshade.me; ReShade può cercare aggiornamenti quando avvii il gioco.</value></data>
+  <data name="ProgramTheReportMustHave" xml:space="preserve"><value>Il report deve avere estensione .json.</value></data>
+  <data name="ProgramTheseFilesDifferFrom" xml:space="preserve"><value>Questi file esistono e differiscono dalla copia di riferimento, oppure sono comparsi dopo il backup. Vanno verificati prima di procedere:
+
+</value></data>
+  <data name="ProgramVerificationComplete" xml:space="preserve"><value>Verifica completata</value></data>
+  <data name="ProgramVerifiedLocalCopiesAre" xml:space="preserve"><value>Copie locali verificate, conservate anche dopo la chiusura dell'app.</value></data>
+  <data name="ProgramVerifyingBackupsAndGame" xml:space="preserve"><value>Verifica delle copie e dei file del gioco</value></data>
+  <data name="ProgramWindowsDidNotReturn" xml:space="preserve"><value>Il sistema non ha restituito il processo avviato.</value></data>
+  <data name="ProgramYourRestorePoint" xml:space="preserve"><value>La tua copia di riferimento</value></data>
+  <data name="RemixAuditAnalyzeALocalArchive" xml:space="preserve"><value>L'analisi legge l'archivio locale ed esporta l'inventario. Non installa il renderer o le mod.</value></data>
+  <data name="RemixAuditAnalyzingLocalRemixArchive" xml:space="preserve"><value>Analisi locale dell'archivio Remix · nessuna estrazione o installazione</value></data>
+  <data name="RemixAuditArchiveDiffersFromThe" xml:space="preserve"><value>Archivio diverso dalla pubblicazione attesa: nessuna installazione.</value></data>
+  <data name="RemixAuditArchiveReadReportFiles" xml:space="preserve"><value>Archivio letto: {0} voci. </value></data>
+  <data name="RemixAuditChooseANewZip" xml:space="preserve"><value>Scegli un nuovo file ZIP per i componenti di verifica.</value></data>
+  <data name="RemixAuditExportRemixInventoryFor" xml:space="preserve"><value>Esporta inventario Remix per la verifica</value></data>
+  <data name="RemixAuditInventoryExportedShareThe" xml:space="preserve"><value> Inventario esportato: puoi allegare il JSON senza trasferire l'archivio completo.</value></data>
+  <data name="RemixAuditPreparingRemixComponentsFor" xml:space="preserve"><value>Preparazione componenti Remix per verifica · nessuna modifica al gioco</value></data>
+  <data name="RemixAuditRemixArchiveZZ" xml:space="preserve"><value>Archivio Remix (*.7z)|*.7z</value></data>
+  <data name="RemixAuditRtxRemixArchiveZ" xml:space="preserve"><value>Archivio RTX Remix (*.7z)|*.7z</value></data>
+  <data name="RemixAuditSaveSelectedComponentsFor" xml:space="preserve"><value>Salva i componenti selezionati per la verifica</value></data>
+  <data name="RemixAuditSaveThePackageOutside" xml:space="preserve"><value>Salva il pacchetto fuori dalla cartella del gioco, per esempio sul Desktop.</value></data>
+  <data name="RemixAuditSelectAJsonFile" xml:space="preserve"><value>Seleziona un file JSON per il report Remix.</value></data>
+  <data name="RemixAuditSelectTheSameUnderground" xml:space="preserve"><value>Seleziona lo stesso archivio Underground 2 Remix 0.4</value></data>
+  <data name="RemixAuditSelectUndergroundRemixZ" xml:space="preserve"><value>Seleziona Underground_2_Remix_0.4.7z scaricato dall'autore</value></data>
+  <data name="RemixAuditSizeAndMdMatch" xml:space="preserve"><value>Dimensione e MD5 corrispondono alla pubblicazione 0.4; compatibilità ancora da verificare.</value></data>
+  <data name="RemixAuditVerificationPackageCreatedResult" xml:space="preserve"><value>Pacchetto di verifica creato: {0} file, {1:0.0} MiB. </value></data>
+  <data name="RemixAuditVerificationPackageZipZip" xml:space="preserve"><value>Pacchetto di verifica (*.zip)|*.zip</value></data>
+  <data name="RemixAuditYouCanShareThis" xml:space="preserve"><value>Allega questo ZIP alla chat. Nessun componente è stato installato o eseguito.</value></data>
+  <data name="RemixPackageAddVerifiedSmolFixes" xml:space="preserve"><value>Aggiungi le correzioni Smol verificate: Golf, IS300 e Sentra</value></data>
+  <data name="RemixPackageAdvancedExportLocalPackage" xml:space="preserve"><value>Avanzate · esporta il pacchetto locale</value></data>
+  <data name="RemixPackageAGamepanelDownloadHas" xml:space="preserve"><value>Download GamePanel non ancora pubblicato: mancano l'archivio ospitato e la verifica finale della distribuzione dei componenti. L'importazione locale è disponibile.</value></data>
+  <data name="RemixPackageAGamepanelDownloadIs" xml:space="preserve"><value>Download GamePanel non disponibile: redistribuzione degli asset UG1 ancora da chiarire. Puoi usare un pacchetto locale o la cartella della tua mod.</value></data>
+  <data name="RemixPackageChooseALocalZip" xml:space="preserve"><value>Scegli un pacchetto locale ZIP o una cartella Remix già estratta, poi una nuova cartella vuota per la copia.</value></data>
+  <data name="RemixPackageChooseAnEmptyFolder" xml:space="preserve"><value>Scegli cartella vuota per la copia</value></data>
+  <data name="RemixPackageChooseOrCreateAn" xml:space="preserve"><value>Scegli o crea una cartella vuota esterna al gioco e al pacchetto</value></data>
+  <data name="RemixPackageConfigurationsDifferingFromThe" xml:space="preserve"><value>Configurazioni personalizzate rispetto all'inventario: {0}. Dopo la copia verifica risoluzione e DLSS.</value></data>
+  <data name="RemixPackageContinueWithTheRemix" xml:space="preserve"><value>Continua con la copia Remix</value></data>
+  <data name="RemixPackageCopyAnalyzedLibraryAssociation" xml:space="preserve"><value>Copia analizzata; collegamento in libreria da completare: </value></data>
+  <data name="RemixPackageCopyCreatedContinueTo" xml:space="preserve"><value>Copia creata. Continua per registrarla e configurare risoluzione e DLSS.</value></data>
+  <data name="RemixPackageCopyPreview" xml:space="preserve"><value>Anteprima della copia</value></data>
+  <data name="RemixPackageCopyReadyToConfigure" xml:space="preserve"><value>Copia pronta da configurare
+</value></data>
+  <data name="RemixPackageCreateAZipFrom" xml:space="preserve"><value>Crea uno ZIP dai soli file del catalogo locale selezionato. EXE del gioco, cache e journal sono esclusi; gli asset modificati della mod restano soggetti ai propri permessi. L'esportazione non pubblica né carica l'archivio online.</value></data>
+  <data name="RemixPackageCreateRemixCopy" xml:space="preserve"><value>Crea la copia Remix</value></data>
+  <data name="RemixPackageCreatingRemixCopyOriginal" xml:space="preserve"><value>Creazione della copia Remix · gioco originale conservato</value></data>
+  <data name="RemixPackageDownloadUnavailable" xml:space="preserve"><value>Download non ancora disponibile</value></data>
+  <data name="RemixPackageExportingSelectedRemixComponents" xml:space="preserve"><value>Esportazione dei soli componenti Remix selezionati</value></data>
+  <data name="RemixPackageExportVerifiedLocalZip" xml:space="preserve"><value>Esporta ZIP locale verificato</value></data>
+  <data name="RemixPackageFolderWithTrexRtx" xml:space="preserve"><value>Cartella con .trex, rtx-remix e configurazioni della mod</value></data>
+  <data name="RemixPackageForGithubReleasesYou" xml:space="preserve"><value>Hosting previsto: GitHub Releases. Dopo l'esportazione puoi preparare parti inferiori a 2 GiB e un manifest SHA-256. Il caricamento e la verifica dei permessi restano separati.</value></data>
+  <data name="RemixPackageFrontbLzcIsKept" xml:space="preserve"><value>FrontB.lzc viene mantenuto dalla copia originale. </value></data>
+  <data name="RemixPackageLocalGamepanelRemixPackage" xml:space="preserve"><value>Pacchetto locale GamePanel Remix · radice senza cartella wrapper</value></data>
+  <data name="RemixPackageLocalPackage" xml:space="preserve"><value>PACCHETTO LOCALE</value></data>
+  <data name="RemixPackageLocalZipCreated" xml:space="preserve"><value>ZIP locale creato: </value></data>
+  <data name="RemixPackageModSource" xml:space="preserve"><value>Fonte della mod</value></data>
+  <data name="RemixPackageNewPrivateLocalPackage" xml:space="preserve"><value>Nuovo pacchetto locale personale · non pubblicato</value></data>
+  <data name="RemixPackageNoDestinationSelected" xml:space="preserve"><value>Nessuna destinazione selezionata</value></data>
+  <data name="RemixPackageNoPackageSelected" xml:space="preserve"><value>Nessun pacchetto selezionato</value></data>
+  <data name="RemixPackageOpenTheAuthorS" xml:space="preserve"><value>Apri la fonte dell'autore</value></data>
+  <data name="RemixPackagePlanFilecountNFiles" xml:space="preserve"><value>{0:N0} file · {1} non compressi
+Spazio richiesto {2} · disponibile {3}
+Destinazione: {4}</value></data>
+  <data name="RemixPackagePreparedReleasePartsParts" xml:space="preserve"><value>Pronti {0} file in parti e il manifest: {1}
+Nessun upload effettuato. Prima di pubblicare completa permessi, licenze e prova della copia generata.</value></data>
+  <data name="RemixPackagePrepareFilesForGithub" xml:space="preserve"><value>Prepara file per GitHub Releases</value></data>
+  <data name="RemixPackagePrepareYourRemixCopy" xml:space="preserve"><value>Prepara la tua copia Remix</value></data>
+  <data name="RemixPackagePreparingGithubReleasesAssets" xml:space="preserve"><value>Preparazione degli allegati per GitHub Releases</value></data>
+  <data name="RemixPackagePreviewReadyTheGame" xml:space="preserve"><value>Anteprima pronta. Nessun file del gioco è stato modificato.</value></data>
+  <data name="RemixPackageRebuildZipFromDownloaded" xml:space="preserve"><value>Ricostruisci ZIP dalle parti scaricate</value></data>
+  <data name="RemixPackageRemixManifestManifestJson" xml:space="preserve"><value>Manifest Remix (*.manifest.json)|*.manifest.json</value></data>
+  <data name="RemixPackageRtxRemixConfiguration" xml:space="preserve"><value> · CONFIGURAZIONE RTX REMIX</value></data>
+  <data name="RemixPackageSelectRemixFolder" xml:space="preserve"><value>Seleziona cartella Remix</value></data>
+  <data name="RemixPackageSelectZipPackage" xml:space="preserve"><value>Seleziona pacchetto ZIP</value></data>
+  <data name="RemixPackageSeparateCopy" xml:space="preserve"><value>COPIA SEPARATA</value></data>
+  <data name="RemixPackageSettingsAreBasedOn" xml:space="preserve"><value>Configurazioni derivate dalla copia collaudata su RTX 5080 Laptop. La compatibilità su altri PC va verificata. Il gioco originale e il suo EXE restano dell'utente; la copia viene creata separatamente.</value></data>
+  <data name="RemixPackageTheAnalyzedCopyDoes" xml:space="preserve"><value>La copia analizzata non corrisponde agli EXE verificati per questa preparazione. I file originali non vengono sostituiti per forzare la compatibilità.</value></data>
+  <data name="RemixPackageTheIdentifiedGlobalAnd" xml:space="preserve"><value>Le modifiche Global/FrontEnd identificate fanno parte della copia. </value></data>
+  <data name="RemixPackageTheNewCopyMay" xml:space="preserve"><value>La nuova copia può condividere salvataggi e impostazioni globali del gioco. Il pacchetto locale viene identificato tramite hash: non è una garanzia di stabilità o una firma del produttore.</value></data>
+  <data name="RemixPackageThePackageSettingsAre" xml:space="preserve"><value>Le configurazioni del pacchetto vengono conservate, senza applicare preset UG2 a UG1. </value></data>
+  <data name="RemixPackageThisSeparateComponentIs" xml:space="preserve"><value>Componente separato presente nella configurazione collaudata. Deselezionarlo non rimuove eventuali modelli già presenti nel gioco originale.</value></data>
+  <data name="RemixPackageVerifyGamePackageAnd" xml:space="preserve"><value>1 · Verifica il gioco   →   2 · Pacchetto e copia   →   3 · Risoluzione, DLSS e avvio</value></data>
+  <data name="RemixPackageVerifyingAndCombiningLocal" xml:space="preserve"><value>Verifica e unione delle parti locali</value></data>
+  <data name="RemixPackageVerifyingRemixPackageAnd" xml:space="preserve"><value>Verifica pacchetto Remix e lettura dei file originali</value></data>
+  <data name="RemixPackageVerifyPackageAndPreview" xml:space="preserve"><value>Verifica pacchetto e prepara anteprima</value></data>
+  <data name="RemixPackageZipPackageZipZip" xml:space="preserve"><value>Pacchetto ZIP (*.zip)|*.zip</value></data>
+  <data name="RemixPackageZipRebuiltAndHashes" xml:space="preserve"><value>ZIP ricostruito e hash verificati. Ora verifica il pacchetto con il catalogo.</value></data>
+  <data name="RemixTrialAnticullAsiIsExcluded" xml:space="preserve"><value>AntiCull ASI escluso: non supporta l'EXE verificato. La visibilità va collaudata; salvataggi in Documenti e impostazioni globali possono essere condivisi. ReShade e i loader texture non vengono copiati. Restano necessari disco e requisiti del gioco originale.</value></data>
+  <data name="RemixTrialArchive" xml:space="preserve"><value>
+Archivio: </value></data>
+  <data name="RemixTrialAvailableWorkflowUnderground" xml:space="preserve"><value>PERCORSO DISPONIBILE · UNDERGROUND 2</value></data>
+  <data name="RemixTrialChooseAnEmptyFolder" xml:space="preserve"><value>Scegli una cartella vuota fuori dalla cartella del gioco originale.</value></data>
+  <data name="RemixTrialChooseOrCreateAn" xml:space="preserve"><value>Scegli o crea una cartella vuota per la copia, fuori dal gioco</value></data>
+  <data name="RemixTrialChooseTheLocalArchive" xml:space="preserve"><value>Scegli l'archivio locale 0.4 e una nuova cartella vuota fuori dal gioco. Prima vedrai l'anteprima.</value></data>
+  <data name="RemixTrialChooseYourRemixArchive" xml:space="preserve"><value>Scegli il tuo archivio Remix 0.4 e una cartella vuota. GamePanel prepara l'anteprima e crea una copia separata del gioco funzionante. Poi la registri in Profilo e DLSS.</value></data>
+  <data name="RemixTrialCompatibilityAndGameData" xml:space="preserve"><value>Compatibilità e dati del gioco</value></data>
+  <data name="RemixTrialContinueWithTheCopy" xml:space="preserve"><value>Continua con la copia</value></data>
+  <data name="RemixTrialCopyCreatedAnticullWas" xml:space="preserve"><value>Copia creata, da provare. AntiCull escluso; compatibilità e risultato grafico restano da collaudare.</value></data>
+  <data name="RemixTrialCopyCreatedConfigureThe" xml:space="preserve"><value>Copia creata · configura il profilo</value></data>
+  <data name="RemixTrialCopyDetails" xml:space="preserve"><value>Dettagli della copia</value></data>
+  <data name="RemixTrialCreateCopyAndApply" xml:space="preserve"><value>Crea copia e applica Remix</value></data>
+  <data name="RemixTrialCreatingTheCopyAnd" xml:space="preserve"><value>Creazione della copia e applicazione Remix · nessun avvio del gioco</value></data>
+  <data name="RemixTrialDestination" xml:space="preserve"><value>
+Destinazione: </value></data>
+  <data name="RemixTrialImportedGameArchiveAnd" xml:space="preserve"><value>1 · Gioco importato   →   2 · Archivio e copia   →   3 · Profilo e avvio</value></data>
+  <data name="RemixTrialOpenDisplay" xml:space="preserve"><value>Apri Schermo</value></data>
+  <data name="RemixTrialOriginalExe" xml:space="preserve"><value>EXE originale: </value></data>
+  <data name="RemixTrialPlanFilecountNPlanned" xml:space="preserve"><value>{0:N0} file previsti · gioco {1} · Remix estratto {2}
+Spazio richiesto con margine: {3} · disponibile: {4}</value></data>
+  <data name="RemixTrialPreparationDetails" xml:space="preserve"><value>Dettagli della preparazione</value></data>
+  <data name="RemixTrialPrepareAnRtxRemix" xml:space="preserve"><value>Prepara la copia RTX Remix</value></data>
+  <data name="RemixTrialPrepareComponentsAndCopy" xml:space="preserve"><value>Prepara componenti e copia</value></data>
+  <data name="RemixTrialPrepareTheManagedWidescreen" xml:space="preserve"><value>Prima prepara il Widescreen Fix gestito sul gioco originale, dalla pagina Schermo.</value></data>
+  <data name="RemixTrialPreparingRemixCopyReading" xml:space="preserve"><value>Preparazione copia Remix · lettura del gioco e dell'archivio locale</value></data>
+  <data name="RemixTrialPreviewNoFilesCopied" xml:space="preserve"><value>Anteprima · nessun file copiato</value></data>
+  <data name="RemixTrialPreviewReadyCheckThe" xml:space="preserve"><value>Anteprima pronta. Controlla destinazione, spazio e avvisi, poi scegli Crea copia e applica Remix.</value></data>
+  <data name="RemixTrialRemixArchiveZZ" xml:space="preserve"><value>Archivio Remix (*.7z)|*.7z</value></data>
+  <data name="RemixTrialResultFolderResultFilecount" xml:space="preserve"><value>{0}
+{1:N0} file · {2}
+EXE copia: {3}</value></data>
+  <data name="RemixTrialSelectLocalUndergroundRemix" xml:space="preserve"><value>Seleziona Underground_2_Remix_0.4.7z locale</value></data>
+  <data name="RemixTrialSelectTheCopyTo" xml:space="preserve"><value>Seleziona la copia per analizzarla e aggiungerla alla libreria. In Profilo e DLSS potrai registrarla e conservare le impostazioni del gioco.</value></data>
+  <data name="RemixTrialThisWorkflowSupportsThe" xml:space="preserve"><value>La preparazione Remix è disponibile per l’EXE CD verificato. Questa build dell’eseguibile richiede una verifica dedicata.</value></data>
+  <data name="ResolutionAdvancedGameConfiguration" xml:space="preserve"><value>Avanzate · configurazione del gioco</value></data>
+  <data name="ResolutionAnalyzeAGameTo" xml:space="preserve"><value>Analizza un gioco per salvare una richiesta di risoluzione o applicarla con un metodo compatibile.</value></data>
+  <data name="ResolutionApplicationMethod" xml:space="preserve"><value>Metodo di applicazione</value></data>
+  <data name="ResolutionApplicationMethod18" xml:space="preserve"><value>METODO DI APPLICAZIONE</value></data>
+  <data name="ResolutionApplyingResolution" xml:space="preserve"><value>Applicazione risoluzione</value></data>
+  <data name="ResolutionApplyToGame" xml:space="preserve"><value>Applica al gioco</value></data>
+  <data name="ResolutionCancelAndRestore" xml:space="preserve"><value>Annulla e ripristina</value></data>
+  <data name="ResolutionCheckResolutionProfile" xml:space="preserve"><value>Profilo risoluzione da verificare</value></data>
+  <data name="ResolutionChooseACompatibleMethod" xml:space="preserve"><value>Scegli il metodo compatibile</value></data>
+  <data name="ResolutionChooseADisplayResolution" xml:space="preserve"><value>Scegli una risoluzione del monitor e il metodo adatto al gioco.</value></data>
+  <data name="ResolutionChooseAFileThat" xml:space="preserve"><value>Scegli il file che contiene già le chiavi della risoluzione. I nomi variano tra giochi; la sezione può restare vuota per le chiavi senza sezione.</value></data>
+  <data name="ResolutionChooseAnExistingIni" xml:space="preserve"><value>Scegli un file INI o CFG già presente</value></data>
+  <data name="ResolutionChooseUgFixZip" xml:space="preserve"><value>Scegli ZIP del fix UG1</value></data>
+  <data name="ResolutionCloseTheGameThen" xml:space="preserve"><value>Chiudi il gioco, poi completa l'applicazione oppure ripristina i file precedenti.</value></data>
+  <data name="ResolutionCompleteOrCancelThe" xml:space="preserve"><value>Completa o annulla l'operazione grafica precedente prima di applicare la risoluzione.</value></data>
+  <data name="ResolutionCompleteResolutionChange" xml:space="preserve"><value>Completa risoluzione</value></data>
+  <data name="ResolutionConfigurationFile" xml:space="preserve"><value>FILE DI CONFIGURAZIONE</value></data>
+  <data name="ResolutionConfigurationFilesIniCfg" xml:space="preserve"><value>Configurazioni (*.ini;*.cfg)|*.ini;*.cfg</value></data>
+  <data name="ResolutionConfigure" xml:space="preserve"><value>Configura · </value></data>
+  <data name="ResolutionConfirmRemovalAndRestore" xml:space="preserve"><value>Conferma rimozione e ripristino</value></data>
+  <data name="ResolutionCustomIniCfgConfiguration" xml:space="preserve"><value>Configurazione INI/CFG · personalizzata</value></data>
+  <data name="ResolutionDetectAnActiveDisplay" xml:space="preserve"><value>Rileva prima uno schermo attivo.</value></data>
+  <data name="ResolutionFilesModifiedOutsideGamepanel" xml:space="preserve"><value>File cambiati fuori da GamePanel, che resteranno conservati:
+</value></data>
+  <data name="ResolutionGameResolution" xml:space="preserve"><value>RISOLUZIONE DEL GIOCO</value></data>
+  <data name="ResolutionGameResolutionConfiguration" xml:space="preserve"><value>Configurazione di risoluzione del gioco</value></data>
+  <data name="ResolutionHeightKey" xml:space="preserve"><value>Chiave altezza</value></data>
+  <data name="ResolutionInstallsTheVerifiedUg" xml:space="preserve"><value>Installa il Widescreen Fix UG1 verificato e salva le dimensioni in RES.cfg2. EXE, ReShade, lingua e salvataggi restano separati. La combinazione sul tuo PC richiede una prova nel gioco.</value></data>
+  <data name="ResolutionOfficialNfsundergroundWidescreenfixZip" xml:space="preserve"><value>Archivio ufficiale NFSUnderground.WidescreenFix.zip</value></data>
+  <data name="ResolutionOnlyTheLaunchProfile" xml:space="preserve"><value>Verrà salvato solo il profilo di avvio di questo gioco. Nessun file del gioco viene modificato.</value></data>
+  <data name="ResolutionPerGameResolution" xml:space="preserve"><value>Risoluzione per gioco</value></data>
+  <data name="ResolutionPreparingGameResolution" xml:space="preserve"><value>Preparazione risoluzione del gioco</value></data>
+  <data name="ResolutionPreviewConfiguration" xml:space="preserve"><value>Prepara configurazione</value></data>
+  <data name="ResolutionPreviewPlanOptionsWidth" xml:space="preserve"><value>Anteprima · {0} × {1}</value></data>
+  <data name="ResolutionPreviewProfileRemoval" xml:space="preserve"><value>Prepara rimozione profilo</value></data>
+  <data name="ResolutionPreviewReadyReviewChanges" xml:space="preserve"><value>Anteprima pronta. Controlla le modifiche prima di applicare.</value></data>
+  <data name="ResolutionPreviewResolutionAndUg" xml:space="preserve"><value>Prepara risoluzione e fix UG1</value></data>
+  <data name="ResolutionPreviousSettingsRestored" xml:space="preserve"><value>Impostazioni precedenti ripristinate.</value></data>
+  <data name="ResolutionProfileAppliedLaunchThe" xml:space="preserve"><value>Profilo applicato. Avvia il gioco e verifica la risoluzione nelle sue opzioni video.</value></data>
+  <data name="ResolutionProfileRemovedFilesModified" xml:space="preserve"><value>Profilo rimosso. I file cambiati fuori da GamePanel sono stati conservati.</value></data>
+  <data name="ResolutionRecoveringResolution" xml:space="preserve"><value>Recupero risoluzione</value></data>
+  <data name="ResolutionRemoveOrRestore" xml:space="preserve"><value>Rimuovi / ripristina · </value></data>
+  <data name="ResolutionResolutionOperationInterrupted" xml:space="preserve"><value>Operazione risoluzione interrotta</value></data>
+  <data name="ResolutionResolutionProfileCompleted" xml:space="preserve"><value>Profilo risoluzione completato.</value></data>
+  <data name="ResolutionResolutionRecovery" xml:space="preserve"><value>Ripristino della risoluzione</value></data>
+  <data name="ResolutionSavedProfileResolutionstateOptions" xml:space="preserve"><value>Profilo salvato: {0} × {1}. È un'impostazione richiesta, non una misura del rendering in esecuzione.</value></data>
+  <data name="ResolutionSection" xml:space="preserve"><value>Sezione</value></data>
+  <data name="ResolutionSelectAConfigurationFile" xml:space="preserve"><value>Seleziona configurazione</value></data>
+  <data name="ResolutionTheGameEngineMust" xml:space="preserve"><value>Il motore e il gioco devono accettare questi parametri. La richiesta viene usata solo quando avvii questo EXE da GamePanel; il gioco può ignorarla o limitarla.</value></data>
+  <data name="ResolutionTheSelectedDisplaySupplies" xml:space="preserve"><value>Le impostazioni seguono il monitor selezionato. Il metodo applica impostazioni o parametri del gioco; non cambia la risoluzione di Windows e non sposta automaticamente la finestra su un altro monitor.</value></data>
+  <data name="ResolutionUgRemixUsesIts" xml:space="preserve"><value>UG1 Remix usa il proprio Widescreen Fix: vengono aggiornate soltanto ResX e ResY nell'INI esistente. Non viene installato il fix del gioco originale. Per conservare una risoluzione già funzionante, non applicare un nuovo profilo.</value></data>
+  <data name="ResolutionUndergroundVerifiedFix" xml:space="preserve"><value>Underground 1 · fix verificato</value></data>
+  <data name="ResolutionUnityLaunchArguments" xml:space="preserve"><value>Unity · parametri di avvio</value></data>
+  <data name="ResolutionUnrealLaunchArguments" xml:space="preserve"><value>Unreal · parametri di avvio</value></data>
+  <data name="ResolutionWidthKey" xml:space="preserve"><value>Chiave larghezza</value></data>
+  <data name="ResolutionZipArchiveZipZip" xml:space="preserve"><value>Archivio ZIP (*.zip)|*.zip</value></data>
+  <data name="ScreenAfterApplyingTheFix" xml:space="preserve"><value>Dopo l'applicazione</value></data>
+  <data name="ScreenAnalyzeUndergroundToPrepare" xml:space="preserve"><value>Analizza Underground 2 per preparare il Widescreen Fix.</value></data>
+  <data name="ScreenAndConfirmDisplayDetection" xml:space="preserve"><value> e conferma. Il rilevamento dello schermo non cambia Windows né forza la risoluzione del gioco. Il fix aggiunge le modalità disponibili al menu; il log conferma quella effettivamente usata.</value></data>
+  <data name="ScreenAnImageOrAsset" xml:space="preserve"><value>Un'operazione immagine o asset è interrotta. Riprendila o annullala nella relativa pagina.</value></data>
+  <data name="ScreenApplyingWidescreenFix" xml:space="preserve"><value>Applicazione Widescreen Fix</value></data>
+  <data name="ScreenApplyWidescreenFix" xml:space="preserve"><value>Applica Widescreen Fix</value></data>
+  <data name="ScreenAvailability" xml:space="preserve"><value>Disponibilità</value></data>
+  <data name="ScreenCancelDisplayOperation" xml:space="preserve"><value>Annulla operazione schermo</value></data>
+  <data name="ScreenCompareTheVideoMenu" xml:space="preserve"><value> Confronta la risoluzione del menu video con lo schermo scelto.</value></data>
+  <data name="ScreenCompatibilityAndExistingFiles" xml:space="preserve"><value>Compatibilità e file esistenti</value></data>
+  <data name="ScreenConfirmFixRemoval" xml:space="preserve"><value>Conferma rimozione fix</value></data>
+  <data name="ScreenDisplay" xml:space="preserve"><value>Schermo</value></data>
+  <data name="ScreenDisplayOperationCanceled" xml:space="preserve"><value>Operazione schermo annullata.</value></data>
+  <data name="ScreenDisplayOperationCompleted" xml:space="preserve"><value>Operazione schermo completata.</value></data>
+  <data name="ScreenDownloadFixAndPreview" xml:space="preserve"><value>Scarica fix e prepara anteprima</value></data>
+  <data name="ScreenFilesAffectedByThe" xml:space="preserve"><value>Cosa cambia e cosa resta originale</value></data>
+  <data name="ScreenFixInstalledSelectThe" xml:space="preserve"><value>Fix installato. Ora scegli nelle opzioni video la risoluzione dello schermo rilevato.</value></data>
+  <data name="ScreenGamepanelShaderCompiled" xml:space="preserve"><value>
+Shader GamePanel compilato.</value></data>
+  <data name="ScreenGameResolution" xml:space="preserve"><value>Risoluzione del gioco</value></data>
+  <data name="ScreenInstallationReady" xml:space="preserve"><value>Installazione pronta</value></data>
+  <data name="ScreenLatestReshadeLog" xml:space="preserve"><value>Ultimo log ReShade · </value></data>
+  <data name="ScreenLaunchTheGameOn" xml:space="preserve"><value>Avvia il gioco sullo schermo scelto e apri le sue opzioni video. Seleziona </value></data>
+  <data name="ScreenLogCouldNotBe" xml:space="preserve"><value>Log non verificabile: </value></data>
+  <data name="ScreenMatchesTheSelectedDisplay" xml:space="preserve"><value> Corrisponde allo schermo scelto.</value></data>
+  <data name="ScreenModifiedFilesKept" xml:space="preserve"><value>
+Conservati perché modificati: </value></data>
+  <data name="ScreenModifiedIniKept" xml:space="preserve"><value> INI modificato conservato.</value></data>
+  <data name="ScreenMonitorResolutionAndApplication" xml:space="preserve"><value>Monitor, risoluzione e metodo di applicazione per il gioco selezionato.</value></data>
+  <data name="ScreenPreparingWidescreenFix" xml:space="preserve"><value>Preparazione Widescreen Fix</value></data>
+  <data name="ScreenPreviewReadyTheGame" xml:space="preserve"><value>Anteprima pronta. Nessun file del gioco modificato.</value></data>
+  <data name="ScreenPreviewWidescreenFixRemoval" xml:space="preserve"><value>Prepara rimozione Widescreen Fix</value></data>
+  <data name="ScreenReadResolutionFromLast" xml:space="preserve"><value>Leggi risoluzione dell'ultimo avvio</value></data>
+  <data name="ScreenReadTheLocalLog" xml:space="preserve"><value>Letto il log locale dell'ultimo avvio; non è una misura in tempo reale.</value></data>
+  <data name="ScreenRecoveringDisplayProfile" xml:space="preserve"><value>Recupero profilo schermo</value></data>
+  <data name="ScreenRecoverTheProfileFirst" xml:space="preserve"><value>Prima recupera il profilo</value></data>
+  <data name="ScreenRemovalReady" xml:space="preserve"><value>Rimozione pronta</value></data>
+  <data name="ScreenRemove" xml:space="preserve"><value>Rimuovi</value></data>
+  <data name="ScreenRemoveTheTexturePacks" xml:space="preserve"><value>Rimuovi prima i pacchetti texture nella pagina Texture e modelli. Il loro runtime usa l'ASI loader di questo fix.</value></data>
+  <data name="ScreenResolutionCouldNotBe" xml:space="preserve"><value>Risoluzione non determinata nel log.</value></data>
+  <data name="ScreenResolutionForTheRemix" xml:space="preserve"><value>Risoluzione della variante Remix</value></data>
+  <data name="ScreenResumeDisplayOperation" xml:space="preserve"><value>Riprendi operazione schermo</value></data>
+  <data name="ScreenSelectAGameFrom" xml:space="preserve"><value>Seleziona un gioco dalla libreria.</value></data>
+  <data name="ScreenSharedTextureLoader" xml:space="preserve"><value>Loader condiviso dalle texture</value></data>
+  <data name="ScreenTheLogDoesNot" xml:space="preserve"><value>
+Compilazione shader non confermata dal log.</value></data>
+  <data name="ScreenTheProfileMethodDetermines" xml:space="preserve"><value>Il metodo del profilo determina come viene richiesta la risoluzione. I giochi possono ignorare parametri non supportati: verifica sempre il risultato nelle opzioni video.</value></data>
+  <data name="ScreenTheRecommendedResolution" xml:space="preserve"><value>la risoluzione consigliata</value></data>
+  <data name="ScreenThisCopyRetainsThe" xml:space="preserve"><value>La copia conserva il Widescreen Fix fornito con la mod. Su UG1 Remix il profilo modifica le dimensioni nell’INI esistente; verifica il risultato nel gioco.</value></data>
+  <data name="ScreenWidescreenFixRemoved" xml:space="preserve"><value>Widescreen Fix rimosso.</value></data>
+  <data name="UpdatesCancelAnalysis" xml:space="preserve"><value>Annulla analisi</value></data>
+  <data name="UpdatesCancelDownload" xml:space="preserve"><value>Annulla download</value></data>
+  <data name="UpdatesChecking" xml:space="preserve"><value>Controllo…</value></data>
+  <data name="UpdatesCouldNotCheckFor" xml:space="preserve"><value>Impossibile controllare gli aggiornamenti.
+
+</value></data>
+  <data name="UpdatesDownloadCanceledAppUnchanged" xml:space="preserve"><value>Download annullato · app invariata</value></data>
+  <data name="UpdatesFinishTheCurrentOperation" xml:space="preserve"><value>Termina l'operazione in corso e ripeti il controllo.</value></data>
+  <data name="UpdatesGamepanelResultUpdateVersion" xml:space="preserve"><value>È disponibile GamePanel {0}.
+
+Vuoi scaricarlo e aggiornare questa copia? GamePanel si chiuderà e verrà riaperto. Libreria, backup e componenti scaricati restano nei dati utente.</value></data>
+  <data name="UpdatesGamepanelUpdate" xml:space="preserve"><value>GamePanel · aggiornamento</value></data>
+  <data name="UpdatesGamepanelUpdateAvailable" xml:space="preserve"><value>GamePanel · aggiornamento disponibile</value></data>
+  <data name="UpdatesGamepanelUpdates" xml:space="preserve"><value>GamePanel · aggiornamenti</value></data>
+  <data name="UpdatesIfTheGamepanelFolder" xml:space="preserve"><value>
+
+Se la cartella di GamePanel è protetta, riaprilo come amministratore per aggiornare questa copia.</value></data>
+  <data name="UpdatesOpenTheMicrosoftStore" xml:space="preserve"><value>Apri Microsoft Store e controlla gli aggiornamenti dalla Libreria.
+
+</value></data>
+  <data name="UpdatesPreparingUpdate" xml:space="preserve"><value>Preparazione aggiornamento </value></data>
+  <data name="UpdatesTheAppAndUser" xml:space="preserve"><value>
+
+L'app e i dati utente non sono stati sostituiti.</value></data>
+  <data name="UpdatesTheCheckWasCanceled" xml:space="preserve"><value>Controllo interrotto o connessione scaduta. Nessuna modifica all'app.</value></data>
+  <data name="UpdatesThereAreNoEligible" xml:space="preserve"><value>Non ci sono ancora release aggiornabili pubblicate su GitHub.</value></data>
+  <data name="UpdatesTheUpdaterCouldNot" xml:space="preserve"><value>L'updater non è stato avviato.</value></data>
+  <data name="UpdatesThisCopyReceivesUpdates" xml:space="preserve"><value>Questa copia si aggiorna dal canale di installazione del pacchetto, non tramite l'updater portatile.</value></data>
+  <data name="UpdatesUpdateCouldNotBe" xml:space="preserve"><value>Aggiornamento non applicato</value></data>
+  <data name="UpdatesYourAppIsUp" xml:space="preserve"><value>Software già aggiornato.</value></data>
+  <data name="UxGithubProfile" xml:space="preserve"><value>Profilo GitHub</value></data>
+  <data name="ResolutionProfileSummary" xml:space="preserve"><value>Risoluzione · {0} × {1} · profilo del gioco salvato nella pagina Schermo.</value></data>
+  <data name="ExternalCopyVerified" xml:space="preserve"><value>Copia esterna aggiornata e verificata: {0} file.</value></data>
+  <data name="ExternalArchiveVerified" xml:space="preserve"><value>Archivio esterno verificato: {0} file · {1:F1} MiB. Puoi conservarlo per una reinstallazione.
+</value></data>
+  <data name="ArchiveImportVerified" xml:space="preserve"><value>Importazione verificata: {0} file. I percorsi dei giochi sono quelli originali: ricollegali dalla libreria se sono cambiati. </value></data>
+  <data name="ConfirmDeleteBackup" xml:space="preserve"><value>Eliminare il backup del {0:dd MMM yyyy · HH:mm}?
+
+Viene eliminata soltanto questa copia di ripristino. I file del gioco restano conservati. L'operazione non è annullabile.</value></data>
+  <data name="HdrSupported" xml:space="preserve"><value>supportato</value></data>
+  <data name="HdrStatusOn" xml:space="preserve"><value>attivo</value></data>
+  <data name="HdrStatusOff" xml:space="preserve"><value>disattivato</value></data>
+  <data name="AssetsRemoveOrRestore" xml:space="preserve"><value>Rimuovi / ripristina</value></data>
+  <data name="AssetsAddFile" xml:space="preserve"><value>Aggiungi</value></data>
+  <data name="AssetsReplaceFile" xml:space="preserve"><value>Sostituisci</value></data>
+  <data name="WidescreenFixSourceAndCompatibility" xml:space="preserve"><value>Il pacchetto originale proviene dal repository ufficiale ThirteenAG, con dimensione e SHA-256 fissati. Il fix usa un ASI loader separato da ReShade. DLL dinput8/version/winmm/dsound preesistenti, cartelle scripts con mod o wrapper sconosciuti bloccano l'installazione. La build reale di speed2.exe va collaudata: il fix modifica il gioco in memoria e non riscrive l'EXE. La combinazione ReShade + fix non è ancora collaudata sul tuo PC.</value></data>
+  <data name="WidescreenFixFilesAndSettings" xml:space="preserve"><value>Si installano quattro file: dinput8.dll, scripts/NFSUnderground2.WidescreenFix.asi, il relativo .dat e .ini. La configurazione abilita correzioni HUD/FOV e nasconde il bordo di 1 pixel legato a MSAA. Le opzioni per lettore ottico, salvataggi/registro, camera e controller sono disabilitate. Non sono inclusi texture pack, modelli nuovi, ray tracing, DLSS o HDR. La firma di GamePanel e la fiducia Windows dei componenti rimangono da risolvere.</value></data>
 </root>
