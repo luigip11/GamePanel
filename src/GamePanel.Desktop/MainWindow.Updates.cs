@@ -14,7 +14,7 @@ internal sealed partial class MainWindow
     private Button _updatesButton = null!;
     private bool _checkingUpdates;
     private CancellationTokenSource? _checkUpdatesCancellation;
-    private static string UpdatesLabel => AppDistribution.HasPackageIdentity ? "Aggiornamenti Store" : "Controlla aggiornamenti";
+    private static string UpdatesLabel => AppDistribution.HasPackageIdentity ? UiLanguage.Text("StoreUpdates") : UiLanguage.Text("CheckUpdates");
     private async Task CheckSoftwareUpdatesAsync()
     {
         if (_checkingUpdates || _busy) return;

@@ -10,15 +10,17 @@ namespace GamePanel.Desktop;
 
 internal sealed partial class MainWindow
 {
-    private readonly TextBlock _sectionName = DesignSystem.Label("PANORAMICA", 11, Muted, true);
-    private readonly TextBlock _gameContext = DesignSystem.Label("Nessun gioco selezionato", 13, Ink, true);
-    private readonly TextBlock _inputHint = DesignSystem.Label("Incolla il percorso del gioco oppure scegli il suo EXE", 13, Muted);
+    private readonly TextBlock _sectionName = DesignSystem.Label(UiLanguage.Text("Overview"), 11, Muted, true);
+    private readonly TextBlock _gameContext = DesignSystem.Label(UiLanguage.Text("NoGame"), 13, Ink, true);
+    private readonly TextBlock _inputHint = DesignSystem.Label(UiLanguage.Text("PathHint"), 13, Muted);
     private ScrollViewer _pageScroll = null!;
     private StackPanel _importFields = null!;
     private Expander _gamePathExpander = null!;
+    private Expander _advancedNavigation = null!;
+    private int _lastRenderedPage = -1;
     private bool _hadAnalyzedGame;
-    private static readonly string[] PageTitles = ["Gioco", "DLSS", "ReShade / SDR", "Ripristino", "Diagnosi", "Libreria", "Schermo", "Grafica", "HDR e schermo"];
-    private static readonly string[] PageIcons = ["game", "chip", "sun", "shield", "scan", "folder", "screen", "texture", "sun"];
+    private static readonly string[] PageTitles = [UiLanguage.Text("PageGame"), "DLSS", "ReShade / SDR", UiLanguage.Text("PageBackups"), UiLanguage.Text("PageDiagnostics"), UiLanguage.Text("PageLibrary"), UiLanguage.Text("PageDisplay"), UiLanguage.Text("PageGraphics"), UiLanguage.Text("PageHdr"), UiLanguage.Text("PageSettings")];
+    private static readonly string[] PageIcons = ["game", "chip", "palette", "shield", "scan", "folder", "screen", "texture", "sun", "settings"];
 
     private void BuildShell()
     {
@@ -42,13 +44,13 @@ internal sealed partial class MainWindow
         var sidebar = new DockPanel { Background = DesignSystem.Sidebar, LastChildFill = true };
         shell.Children.Add(sidebar);
         var bottom = new StackPanel { Margin = new Thickness(20, 12, 20, 22) };
-        bottom.Children.Add(DesignSystem.Chip(AppVersion.Current.PreRelease?.Replace('.', ' ').ToUpperInvariant() ?? "STABILE", Accent));
+        bottom.Children.Add(DesignSystem.Chip(AppVersion.Current.PreRelease?.Replace('.', ' ').ToUpperInvariant() ?? UiLanguage.Text("Stable"), Accent));
         _updatesButton = Button(UpdatesLabel, async (_, _) => await CheckSoftwareUpdatesAsync());
         SmallAction(_updatesButton, UpdatesLabel, "refresh");
         _updatesButton.FontSize = 11; _updatesButton.Padding = new Thickness(9, 9, 9, 9); _updatesButton.Margin = new Thickness(0, 10, 0, 0);
         _updatesButton.ToolTip = AppDistribution.HasPackageIdentity
-            ? "Apri la Libreria di Microsoft Store per gestire gli aggiornamenti."
-            : "Controlla le release GitHub di GamePanel. Scarica e sostituisce l'app solo dopo la tua conferma.";
+            ? UiLanguage.Text("StoreUpdateHint")
+            : UiLanguage.Text("PortableUpdateHint");
         System.Windows.Automation.AutomationProperties.SetAutomationId(_updatesButton, "CheckSoftwareUpdates"); bottom.Children.Add(_updatesButton);
         DockPanel.SetDock(bottom, Dock.Bottom); sidebar.Children.Add(bottom);
         var menu = new StackPanel { Margin = new Thickness(14, 28, 14, 0) };
@@ -57,16 +59,30 @@ internal sealed partial class MainWindow
         brandRow.Children.Add(new Border { Width = 5, Height = 26, Background = Accent, CornerRadius = new CornerRadius(2), Margin = new Thickness(0, 0, 10, 0) });
         brandRow.Children.Add(new TextBlock { Text = "GAMEPANEL", FontSize = 24, Foreground = Ink, FontWeight = FontWeights.Bold, FontFamily = new FontFamily("Bahnschrift SemiCondensed") });
         brand.Children.Add(brandRow);
-        brand.Children.Add(Text("IL TUO SETUP, UN SOLO POSTO", 9, Muted)); menu.Children.Add(brand);
+        brand.Children.Add(Text(UiLanguage.Text("BrandTag"), 9, Muted)); menu.Children.Add(brand);
         var libraryLabel = Text("WORKSPACE", 10, Muted, FontWeights.SemiBold); libraryLabel.Margin = new Thickness(12, 0, 0, 12); menu.Children.Add(libraryLabel);
-        var advancedMenu = new StackPanel();
-        var advancedNav = new Expander { Header = "Avanzate", Foreground = Muted, Content = advancedMenu, Margin = new Thickness(0, 10, 0, 0) };
-        System.Windows.Automation.AutomationProperties.SetAutomationId(advancedNav, "AdvancedNavigation");
-        foreach (var i in new[] { 5, 0, 7, 1, 2, 8, 6, 3, 4 })
+        var advancedMenu = new StackPanel { Margin = new Thickness(14, 0, 0, 0) };
+        var advancedLabel = UiLanguage.Text("GraphicsAdvanced");
+        var advancedHeader = new StackPanel { Orientation = Orientation.Horizontal };
+        var advancedIcon = DesignSystem.Icon("settings", Muted, 19);
+        advancedIcon.Margin = new Thickness(0, 0, 9, 0);
+        advancedHeader.Children.Add(advancedIcon);
+        advancedHeader.Children.Add(Text(advancedLabel, 13, Ink, FontWeights.SemiBold));
+        _advancedNavigation = new Expander
+        {
+            Header = advancedHeader, Foreground = Muted, Content = advancedMenu,
+            Margin = new Thickness(0, 2, 0, 7)
+        };
+        System.Windows.Automation.AutomationProperties.SetAutomationId(_advancedNavigation, "AdvancedNavigation");
+        System.Windows.Automation.AutomationProperties.SetName(_advancedNavigation, advancedLabel);
+        StyleAdvanced(_advancedNavigation, sidebar: true);
+
+        foreach (var i in new[] { 5, 0, 7, 1, 2, 8, 6, 3, 4, 9 })
         {
             var page = i;
             var nav = Button("", (_, _) => { _page = page; Render(); _pageScroll.ScrollToTop(); });
-            nav.Content = NavigationContent(i, i == 0);
+            nav.Content = NavigationContent(i, i == _page);
+            System.Windows.Automation.AutomationProperties.SetName(nav, PageTitles[i]);
             nav.Margin = new Thickness(0, 0, 0, 5); nav.Padding = new Thickness(12, 10, 12, 10);
             nav.HorizontalContentAlignment = HorizontalAlignment.Stretch;
             if (i == 3) System.Windows.Automation.AutomationProperties.SetAutomationId(nav, "BackupsPage");
@@ -78,13 +94,15 @@ internal sealed partial class MainWindow
             if (i == 7) System.Windows.Automation.AutomationProperties.SetAutomationId(nav, "AssetsPage");
             if (i == 8) System.Windows.Automation.AutomationProperties.SetAutomationId(nav, "HdrOptionsPage");
             if (i == 4) System.Windows.Automation.AutomationProperties.SetAutomationId(nav, "DiagnosticsPage");
+            if (i == 9) System.Windows.Automation.AutomationProperties.SetAutomationId(nav, "SettingsPage");
             _navigation.Add(i, nav);
-            if (i is 5 or 0 or 7 or 1) menu.Children.Add(nav); else advancedMenu.Children.Add(nav);
+            if (IsAdvancedGraphicsPage(i))
+            {
+                if (i == 1) menu.Children.Add(_advancedNavigation);
+                advancedMenu.Children.Add(nav);
+            }
+            else menu.Children.Add(nav);
         }
-        StyleAdvanced(advancedNav);
-        menu.Children.Add(advancedNav);
-        menu.Children.Add(new Border { Height = 1, Background = DesignSystem.Line, Margin = new Thickness(12, 12, 12, 12) });
-        var note = Text("Giochi e profili salvati.", 11, Muted); note.Margin = new Thickness(12, 0, 12, 0); note.LineHeight = 16; menu.Children.Add(note);
         sidebar.Children.Add(new ScrollViewer { Content = menu, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
 
         var main = new DockPanel(); Grid.SetColumn(main, 1); shell.Children.Add(main);
@@ -100,7 +118,7 @@ internal sealed partial class MainWindow
         var repository = Button("Luigi · @luigip11", (_, _) => OpenProjectRepository());
         SmallAction(repository, "Luigi · @luigip11", "git"); repository.MinHeight = 24; repository.Padding = new Thickness(4, 2, 4, 2); repository.Margin = new Thickness(0);
         repository.Background = Brushes.Transparent; repository.BorderBrush = Brushes.Transparent;
-        repository.ToolTip = "Autore: Luigi · Apri il profilo GitHub";
+        repository.ToolTip = UiLanguage.Text("AuthorHint");
         System.Windows.Automation.AutomationProperties.SetAutomationId(repository, "ProjectRepository"); footerInfo.Children.Add(repository);
         Grid.SetColumn(footerInfo, 1); footerGrid.Children.Add(footerInfo);
         System.Windows.Automation.AutomationProperties.SetAutomationId(_status, "OperationStatus");
@@ -116,10 +134,10 @@ internal sealed partial class MainWindow
         gameLabel.Children.Add(DesignSystem.Icon("game", DesignSystem.Blue, 17)); _gameContext.Margin = new Thickness(9, 0, 0, 0); gameLabel.Children.Add(_gameContext);
         Grid.SetColumn(gameLabel, 1); context.Children.Add(gameLabel); header.Children.Add(context);
         _importFields = new StackPanel();
-        _gamePathExpander = new Expander { Header = "Importa o cambia eseguibile", Content = _importFields, Foreground = Muted, IsExpanded = true, Margin = new Thickness(0, 12, 0, 0) };
+        _gamePathExpander = new Expander { Header = UiLanguage.Text("ChangeExe"), Content = _importFields, Foreground = Muted, IsExpanded = true, Margin = new Thickness(0, 12, 0, 0) };
         System.Windows.Automation.AutomationProperties.SetAutomationId(_gamePathExpander, "GamePathExpander");
         header.Children.Add(_gamePathExpander);
-        var pathLabel = new Label { Content = "ESEGUIBILE DEL GIOCO", Target = _path, Foreground = Muted, FontSize = 10, FontWeight = FontWeights.SemiBold, Padding = new Thickness(0), Margin = new Thickness(0, 22, 0, 8) };
+        var pathLabel = new Label { Content = UiLanguage.Text("ExeLabel"), Target = _path, Foreground = Muted, FontSize = 10, FontWeight = FontWeights.SemiBold, Padding = new Thickness(0), Margin = new Thickness(0, 22, 0, 8) };
         _importFields.Children.Add(pathLabel);
         var pathRow = new Grid();
         pathRow.ColumnDefinitions.Add(new ColumnDefinition());
@@ -132,19 +150,19 @@ internal sealed partial class MainWindow
         _inputHint.Margin = new Thickness(14, 0, 8, 0); _inputHint.VerticalAlignment = VerticalAlignment.Center; _inputHint.IsHitTestVisible = false;
         field.Children.Add(_path); field.Children.Add(_inputHint); pathRow.Children.Add(field);
         System.Windows.Automation.AutomationProperties.SetAutomationId(_path, "ExecutablePath");
-        _select = Button("Scegli EXE", async (_, _) => await SelectAsync());
-        _select.Margin = new Thickness(8, 0, 0, 0); _select.MinHeight = 46; _select.ToolTip = "Seleziona l'eseguibile del gioco";
+        _select = Button(UiLanguage.Text("BrowseExe"), async (_, _) => await SelectAsync());
+        _select.Margin = new Thickness(8, 0, 0, 0); _select.MinHeight = 46; _select.ToolTip = UiLanguage.Text("SelectExeHint");
         Grid.SetColumn(_select, 1); pathRow.Children.Add(_select);
-        _analyze = Button("Analizza gioco  →", async (_, _) => await InspectAsync(_path.Text));
+        _analyze = Button(UiLanguage.Text("AnalyzeGame"), async (_, _) => await InspectAsync(_path.Text));
         _analyze.Margin = new Thickness(8, 0, 0, 0); _analyze.MinHeight = 46;
         _analyze.Background = Accent; _analyze.Foreground = BackgroundBrush; _analyze.BorderBrush = Accent; _analyze.IsEnabled = false;
         System.Windows.Automation.AutomationProperties.SetAutomationId(_analyze, "AnalyzePath");
         Grid.SetColumn(_analyze, 2); pathRow.Children.Add(_analyze); _importFields.Children.Add(pathRow);
         var tools = new Grid { Margin = new Thickness(0, 10, 0, 0) }; tools.ColumnDefinitions.Add(new ColumnDefinition()); tools.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        var tip = Text("Incolla un percorso, anche tra virgolette, oppure trascina l'EXE.", 11, Muted); tip.VerticalAlignment = VerticalAlignment.Center; tools.Children.Add(tip);
+        var tip = Text(UiLanguage.Text("PasteExe"), 11, Muted); tip.VerticalAlignment = VerticalAlignment.Center; tools.Children.Add(tip);
         var toolActions = new StackPanel { Orientation = Orientation.Horizontal };
-        _export = Button("Esporta analisi", (_, _) => Export()); _export.IsEnabled = false; _export.FontSize = 11; _export.Padding = new Thickness(10, 6, 10, 6); _export.Margin = new Thickness(0); _export.Background = Brushes.Transparent;
-        _cancel = Button("Annulla analisi", (_, _) => _cancellation?.Cancel()); _cancel.FontSize = 11; _cancel.Padding = new Thickness(10, 6, 10, 6); _cancel.Margin = new Thickness(8, 0, 0, 0); _cancel.Visibility = Visibility.Collapsed;
+        _export = Button(UiLanguage.Text("ExportReport"), (_, _) => Export()); _export.IsEnabled = false; _export.FontSize = 11; _export.Padding = new Thickness(10, 6, 10, 6); _export.Margin = new Thickness(0); _export.Background = Brushes.Transparent;
+        _cancel = Button(UiLanguage.Text("CancelAnalysis"), (_, _) => _cancellation?.Cancel()); _cancel.FontSize = 11; _cancel.Padding = new Thickness(10, 6, 10, 6); _cancel.Margin = new Thickness(8, 0, 0, 0); _cancel.Visibility = Visibility.Collapsed;
         toolActions.Children.Add(_export); Grid.SetColumn(_cancel, 2); context.Children.Add(_cancel);
         System.Windows.Automation.AutomationProperties.SetAutomationId(_cancel, "CancelOperation"); Grid.SetColumn(toolActions, 1); tools.Children.Add(toolActions); _importFields.Children.Add(tools);
         DockPanel.SetDock(header, Dock.Top); main.Children.Add(header);
@@ -154,18 +172,20 @@ internal sealed partial class MainWindow
         main.Children.Add(_pageScroll);
     }
 
+    private static bool IsAdvancedGraphicsPage(int page) => page is 1 or 2 or 8 or 6;
+
     private static FrameworkElement NavigationContent(int page, bool active)
     {
         var row = new Grid(); row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(28) }); row.ColumnDefinitions.Add(new ColumnDefinition()); row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         row.Children.Add(DesignSystem.Icon(PageIcons[page], active ? Accent : Muted, 19));
-        var label = Text(page == 2 ? "ReShade / SDR" : page == 6 ? "Schermo" : PageTitles[page], 13, active ? Ink : Muted, active ? FontWeights.SemiBold : FontWeights.Normal); label.VerticalAlignment = VerticalAlignment.Center; Grid.SetColumn(label, 1); row.Children.Add(label);
+        var label = Text(PageTitles[page], 13, active ? Ink : Muted, active ? FontWeights.SemiBold : FontWeights.Normal); label.VerticalAlignment = VerticalAlignment.Center; Grid.SetColumn(label, 1); row.Children.Add(label);
 
         return row;
     }
 
     private string GameName()
     {
-        if (_report is null) return "Nessun gioco selezionato";
+        if (_report is null) return UiLanguage.Text("NoGame");
         var saved = _library.Games.FirstOrDefault(g => string.Equals(g.ExecutablePath, _report.ExecutablePath, StringComparison.OrdinalIgnoreCase));
         if (saved is not null) return saved.Title;
         var name = Path.GetFileName(Path.GetDirectoryName(_report.ExecutablePath));

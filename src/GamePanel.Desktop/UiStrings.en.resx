@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Advanced" xml:space="preserve"><value>Advanced</value></data>
+  <data name="Alphabetical" xml:space="preserve"><value>Alphabetical</value></data>
+  <data name="AnalysisCanceled" xml:space="preserve"><value>Analysis canceled</value></data>
+  <data name="AnalysisFailed" xml:space="preserve"><value>Analysis could not be completed</value></data>
+  <data name="Analyze" xml:space="preserve"><value>Analyze</value></data>
+  <data name="AnalyzeGame" xml:space="preserve"><value>Analyze game  →</value></data>
+  <data name="Analyzed" xml:space="preserve"><value>Analysis complete · Files read without changes</value></data>
+  <data name="Analyzing" xml:space="preserve"><value>Analyzing files · The game is not running</value></data>
+  <data name="ArchiveScope" xml:space="preserve"><value>The archive contains your GamePanel library, covers, preferences, and backups. It does not include full games or all their save files.</value></data>
+  <data name="ArchiveZipFilter" xml:space="preserve"><value>GamePanel data archive (*.zip)|*.zip</value></data>
+  <data name="AuthorHint" xml:space="preserve"><value>Author: Luigi · Open GitHub profile</value></data>
+  <data name="BrandTag" xml:space="preserve"><value>YOUR GAMES AND GRAPHICS SETTINGS</value></data>
+  <data name="BrowseExe" xml:space="preserve"><value>Browse for EXE</value></data>
+  <data name="CancelAnalysis" xml:space="preserve"><value>Cancel analysis</value></data>
+  <data name="ChangeExe" xml:space="preserve"><value>Import or change executable</value></data>
+  <data name="ChangedPath" xml:space="preserve"><value>Path changed · Select Analyze game</value></data>
+  <data name="CheckGamePath" xml:space="preserve"><value>Check that the path points to the game's executable. Use Browse for EXE to select it.</value></data>
+  <data name="CheckGamePermission" xml:space="preserve"><value>Windows denied access. Check permissions for the selected file.</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="ChooseCopy" xml:space="preserve"><value>Choose an external copy</value></data>
+  <data name="ConfirmImportZip" xml:space="preserve"><value>Import the library and backups from this archive? Existing files with different contents will be kept. This action does not launch games or modify their folders. Only import archives from a source you trust.</value></data>
+  <data name="ConfirmPortableImport" xml:space="preserve"><value>Close the other copy of GamePanel. Import keeps the source and does not overwrite files with different contents. If you already have a different library, import stops to keep it intact.</value></data>
+  <data name="CopyLocation" xml:space="preserve"><value>External copy: </value></data>
+  <data name="CopyNotConfigured" xml:space="preserve"><value>EXTERNAL COPY NOT SET UP</value></data>
+  <data name="DeselectGame" xml:space="preserve"><value>Deselect game</value></data>
+  <data name="EnteredPath" xml:space="preserve"><value>
+
+Entered path:
+</value></data>
+  <data name="ExeLabel" xml:space="preserve"><value>GAME EXECUTABLE</value></data>
+  <data name="ExecutableFilter" xml:space="preserve"><value>Windows executables (*.exe)|*.exe</value></data>
+  <data name="ExportData" xml:space="preserve"><value>Export data and backups</value></data>
+  <data name="ExportReport" xml:space="preserve"><value>Export report</value></data>
+  <data name="FileDenied" xml:space="preserve"><value>Access to the file was denied</value></data>
+  <data name="FileNotFound" xml:space="preserve"><value>File not found</value></data>
+  <data name="GraphicsAdvanced" xml:space="preserve"><value>Advanced graphics</value></data>
+  <data name="GameCount" xml:space="preserve"><value>Games in the library: {0}</value></data>
+  <data name="GameSaved" xml:space="preserve"><value>Game saved. It will be here when you reopen GamePanel.</value></data>
+  <data name="ImportData" xml:space="preserve"><value>Import a data archive</value></data>
+  <data name="ImportDataProgress" xml:space="preserve"><value>Verifying and importing data</value></data>
+  <data name="ImportDataTitle" xml:space="preserve"><value>GamePanel · import data</value></data>
+  <data name="ImportGameIcon" xml:space="preserve"><value>+  Import a game</value></data>
+  <data name="ImportGameLabel" xml:space="preserve"><value>Import a game</value></data>
+  <data name="ImportedBadge" xml:space="preserve"><value>IMPORTED GAME</value></data>
+  <data name="InterfaceLanguage" xml:space="preserve"><value>Interface language</value></data>
+  <data name="KeepData" xml:space="preserve"><value>Keep your library and backups</value></data>
+  <data name="KeepDataPortable" xml:space="preserve"><value>Keep a separate copy before switching PCs or moving to the Store app. </value></data>
+  <data name="KeepDataStore" xml:space="preserve"><value>Uninstalling or resetting the Store app can remove its data, including backups. </value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>Language</value></data>
+  <data name="LanguageRestart" xml:space="preserve"><value>Changes apply the next time you open GamePanel.</value></data>
+  <data name="LanguageSaveError" xml:space="preserve"><value>Could not save your language. Your previous selection was kept.</value></data>
+  <data name="LastLaunched" xml:space="preserve"><value>Last launched · </value></data>
+  <data name="LaunchGame" xml:space="preserve"><value>Launch</value></data>
+  <data name="LibraryReadError" xml:space="preserve"><value>The library could not be read. The existing file was kept: </value></data>
+  <data name="LibraryWriteError" xml:space="preserve"><value>Analysis completed, but the library could not be updated: </value></data>
+  <data name="LinkRemix" xml:space="preserve"><value>Link as Remix</value></data>
+  <data name="MigrateData" xml:space="preserve"><value>Import data from the portable app</value></data>
+  <data name="MissingBadge" xml:space="preserve"><value>CHECK GAME PATH</value></data>
+  <data name="MissingPath" xml:space="preserve"><value> · path missing</value></data>
+  <data name="NeverLaunched" xml:space="preserve"><value>Never launched from GamePanel</value></data>
+  <data name="Newest" xml:space="preserve"><value>Most recent</value></data>
+  <data name="NoGame" xml:space="preserve"><value>No game selected</value></data>
+  <data name="NoSearchResults" xml:space="preserve"><value>No games match the search.</value></data>
+  <data name="Oldest" xml:space="preserve"><value>Least recent</value></data>
+  <data name="OnboardingDetail" xml:space="preserve"><value>Choose the .exe of a game already installed on this PC.</value></data>
+  <data name="OnboardingRecoveryHint" xml:space="preserve"><value>You can import a GamePanel ZIP archive or recover data from the portable app.</value></data>
+  <data name="OnboardingTitle" xml:space="preserve"><value>Add your first game</value></data>
+  <data name="OpenBackups" xml:space="preserve"><value>Open data protection and backups</value></data>
+  <data name="OriginalVariant" xml:space="preserve"><value>Original</value></data>
+  <data name="Overview" xml:space="preserve"><value>OVERVIEW</value></data>
+  <data name="PageBackups" xml:space="preserve"><value>Backups</value></data>
+  <data name="PageDiagnostics" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="PageDisplay" xml:space="preserve"><value>Display</value></data>
+  <data name="PageGame" xml:space="preserve"><value>Game</value></data>
+  <data name="PageGraphics" xml:space="preserve"><value>Graphics</value></data>
+  <data name="PageHdr" xml:space="preserve"><value>HDR</value></data>
+  <data name="PageLibrary" xml:space="preserve"><value>Library</value></data>
+  <data name="PageSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="PasteExe" xml:space="preserve"><value>Paste a path, with or without quotes, or drop the EXE here.</value></data>
+  <data name="PasteFullPath" xml:space="preserve"><value>Paste the full path to the EXE, with or without Windows quotes.</value></data>
+  <data name="PathHint" xml:space="preserve"><value>Paste the game path or browse for its EXE</value></data>
+  <data name="PickExternalZip" xml:space="preserve"><value>Choose a ZIP outside AppData and the app folder. GamePanel updates it after new backups and when it closes normally. </value></data>
+  <data name="PickGameExe" xml:space="preserve"><value>Select the game's executable</value></data>
+  <data name="PickImportZip" xml:space="preserve"><value>Import a GamePanel data archive</value></data>
+  <data name="PickPortableData" xml:space="preserve"><value>Select the portable app's data folder (it contains Library and Backups)</value></data>
+  <data name="PortableDataTitle" xml:space="preserve"><value>GamePanel · portable app</value></data>
+  <data name="PortableImportProgress" xml:space="preserve"><value>Importing data from the portable app</value></data>
+  <data name="PortableUpdateHint" xml:space="preserve"><value>Check GamePanel releases on GitHub. Downloads and installation require your confirmation.</value></data>
+  <data name="ProtectLibrary" xml:space="preserve"><value>Protect your library</value></data>
+  <data name="ProtectLibraryHint" xml:space="preserve"><value>Uninstalling or resetting the Store app can remove its data. Open Backups to set up an external copy or import data from the portable app.</value></data>
+  <data name="Ready" xml:space="preserve"><value>Ready · local analysis</value></data>
+  <data name="Relink" xml:space="preserve"><value>Relink EXE</value></data>
+  <data name="RemoveGame" xml:space="preserve"><value>Remove from library</value></data>
+  <data name="RemoveVersion" xml:space="preserve"><value>Remove selected version</value></data>
+  <data name="Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="RestoreLibrary" xml:space="preserve"><value>Restore an existing library</value></data>
+  <data name="SavedGames" xml:space="preserve"><value>Imported games are saved for this Windows account.</value></data>
+  <data name="SearchLibrary" xml:space="preserve"><value>SEARCH THE LIBRARY</value></data>
+  <data name="SearchLibraryHint" xml:space="preserve"><value>Search games by name or path</value></data>
+  <data name="SelectExeHint" xml:space="preserve"><value>Select the game executable</value></data>
+  <data name="SelectVersion" xml:space="preserve"><value>VERSION TO LAUNCH</value></data>
+  <data name="SettingsHint" xml:space="preserve"><value>Choose the language GamePanel uses.</value></data>
+  <data name="SortGames" xml:space="preserve"><value>Sort games in the library</value></data>
+  <data name="Stable" xml:space="preserve"><value>STABLE</value></data>
+  <data name="StoreUpdateHint" xml:space="preserve"><value>Open the Microsoft Store Library to manage updates.</value></data>
+  <data name="StoreUpdates" xml:space="preserve"><value>Store updates</value></data>
+  <data name="SystemLanguage" xml:space="preserve"><value>System (recommended)</value></data>
+  <data name="UnknownExe" xml:space="preserve"><value>Unrecognized file format</value></data>
+  <data name="Unlink" xml:space="preserve"><value>Unlink variant</value></data>
+  <data name="VerifyZipFirst" xml:space="preserve"><value>Complete and verify the export before removing the app.</value></data>
+  <data name="VersionMissing" xml:space="preserve"><value>EXE version · not specified</value></data>
+  <data name="VersionPrefix" xml:space="preserve"><value>EXE version · </value></data>
+  <data name="YourLibrary" xml:space="preserve"><value>Your library</value></data>
+</root>
