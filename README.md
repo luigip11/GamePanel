@@ -30,12 +30,18 @@ Per recuperare libreria e backup da una precedente installazione, segui la [guid
 
 ## Schermate
 
-**[Scarica le schermate aggiornate della build Windows](https://github.com/luigip11/GamePanel/actions/runs/52512417709/artifacts/18139484730)**. Sono catture dell’app WPF su un ambiente di prova con dati dimostrativi.
+Catture dell’app Windows con dati dimostrativi.
 
-- `00-library-en.png` mostra il primo avvio in inglese e le due azioni della libreria vuota.
-- `00-language-settings.png` mostra il selettore della lingua.
-- `00-graphics-navigation.png` mostra il menu Grafica avanzata aperto e il controllo dell’eseguibile nella pagina Grafica.
+**Primo avvio in inglese**
+
+![Libreria vuota con le azioni per importare un gioco e recuperare una libreria](docs/images/preview-library-en.png)
+
+**Menu Grafica avanzata**
+
+![Menu Grafica avanzata aperto e controllo dell’eseguibile nella pagina Grafica](docs/images/preview-graphics-navigation.png)
+
+**Impostazioni della lingua**
+
+![Pagina Impostazioni con il selettore della lingua](docs/images/preview-language-settings.png)
 
 Sono passati il [collaudo Windows portabile](https://github.com/luigip11/GamePanel/actions/runs/52512417709) e la [verifica di installazione MSIX](https://github.com/luigip11/GamePanel/actions/runs/52512417459). La build provata conserva il numero di versione alpha.17.
-
-[Preparazione dell’aggiornamento Microsoft Store](docs/store/1.0.0-submission.md).
